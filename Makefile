@@ -1,5 +1,5 @@
-APP = Stats
-BUNDLE_ID = eu.exelban.$(APP)
+APP = Glassline
+BUNDLE_ID = com.glassline.monitor
 
 BUILD_PATH = $(PWD)/build
 APP_PATH = "$(BUILD_PATH)/$(APP).app"
@@ -9,12 +9,13 @@ WIDGET_PATH = "$(BUILD_PATH)/$(APP).app/Contents/PlugIns/WidgetsExtension.appex"
 .SILENT: archive notarize sign verify prepare-dmg prepare-dSYM clean next-version check history disk smc leveldb
 .PHONY: build archive notarize sign verify prepare-dmg prepare-dSYM clean next-version check history open smc leveldb test-smc
 
-build: test-smc clean next-version archive notarize sign verify prepare-dmg prepare-dSYM open
+build:
+	xcodebuild -project Stats.xcodeproj -scheme $(APP) -configuration Release -destination 'platform=macOS' -derivedDataPath "$(BUILD_PATH)" build
 
 # --- MAIN WORLFLOW FUNCTIONS --- #
 
 archive: test-smc clean
-	osascript -e 'display notification "Exporting application archive..." with title "Build the Stats"'
+	osascript -e 'display notification "Exporting application archive..." with title "Build Glassline"'
 	echo "Exporting application archive..."
 
 	xcodebuild \
@@ -35,22 +36,22 @@ archive: test-smc clean
 	echo "Project archived successfully"
 
 notarize:
-	osascript -e 'display notification "Submitting app for notarization..." with title "Build the Stats"'
+	osascript -e 'display notification "Submitting app for notarization..." with title "Build Glassline"'
 	echo "Submitting app for notarization..."
 
 	xcrun notarytool submit --keychain-profile "AC_PASSWORD" --wait $(ZIP_PATH)
 
-	echo "Stats successfully notarized"
+	echo "Glassline successfully notarized"
 
 sign:
-	osascript -e 'display notification "Stampling the Stats..." with title "Build the Stats"'
+	osascript -e 'display notification "Stapling Glassline..." with title "Build Glassline"'
 	echo "Going to staple an application..."
 
 	xcrun stapler staple $(APP_PATH)
 	spctl -a -t exec -vvv $(APP_PATH)
 
-	osascript -e 'display notification "Stats successfully stapled" with title "Build the Stats"'
-	echo "Stats successfully stapled"
+	osascript -e 'display notification "Glassline successfully stapled" with title "Build Glassline"'
+	echo "Glassline successfully stapled"
 
 verify:
 	echo "Verifying widget extension..."
@@ -93,8 +94,8 @@ prepare-dmg:
 	    --window-pos 200 120 \
 	    --window-size 500 320 \
 	    --icon-size 80 \
-	    --icon "Stats.app" 125 175 \
-	    --hide-extension "Stats.app" \
+	    --icon "Glassline.app" 125 175 \
+	    --hide-extension "Glassline.app" \
 	    --app-drop-link 375 175 \
 	    --no-internet-enable \
 	    $(PWD)/$(APP).dmg \
@@ -104,7 +105,7 @@ prepare-dmg:
 
 prepare-dSYM:
 	echo "Zipping dSYMs..."
-	cd $(BUILD_PATH)/Stats.xcarchive/dSYMs && zip -r $(PWD)/dSYMs.zip .
+	cd $(BUILD_PATH)/Glassline.xcarchive/dSYMs && zip -r $(PWD)/dSYMs.zip .
 	echo "Created zip with dSYMs"
 
 # --- HELPERS --- #
@@ -115,7 +116,7 @@ test-smc:
 clean:
 	rm -rf $(BUILD_PATH)
 	if [ -a $(PWD)/dSYMs.zip ]; then rm $(PWD)/dSYMs.zip; fi;
-	if [ -a $(PWD)/Stats.dmg ]; then rm $(PWD)/Stats.dmg; fi;
+	if [ -a $(PWD)/Glassline.dmg ]; then rm $(PWD)/Glassline.dmg; fi;
 
 next-version:
 	versionNumber=$$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$(PWD)/Stats/Supporting Files/Info.plist") ;\
@@ -131,7 +132,7 @@ history:
 	xcrun notarytool history --keychain-profile "AC_PASSWORD"
 
 open:
-	osascript -e 'display notification "Stats signed and ready for distribution" with title "Build the Stats"'
+	osascript -e 'display notification "Glassline signed and ready for distribution" with title "Build Glassline"'
 	echo "Opening working folder..."
 	open $(PWD)
 

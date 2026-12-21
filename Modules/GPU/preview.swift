@@ -245,7 +245,7 @@ internal class Preview: PreviewWrapper {
         for i in 0..<view.count {
             if list.indices.contains(i) {
                 let process = list[i]
-                view.set(i, process, [String(format: "%.1f%%", process.usage)], usage: ColorValue(min(process.usage / 100, 1), color: .systemBlue))
+                view.set(i, process, [String(format: "%.1f%%", process.usage)], usage: ColorValue(min(process.usage / 100, 1), color: .labelColor))
             } else {
                 view.set(i, nil, [])
             }
@@ -285,7 +285,7 @@ internal class Preview: PreviewWrapper {
             if let utilization = value.utilization {
                 self.circle?.toolTip = "\(localizedString("GPU utilization")): \(Int(utilization.rounded(toPlaces: 2) * 100))%"
                 self.circle?.setValue(utilization)
-                self.bar?.setValue(ColorValue(utilization, color: .systemBlue))
+                self.bar?.setValue(ColorValue(utilization, color: .labelColor))
             }
             self.memoryField?.stringValue = value.memory.map { Units(bytes: Int64($0)).getReadableMemory(style: .memory) } ?? "n/a"
             self.aneField?.stringValue = value.aneUtilization.map { "\(Int(($0 * 100).rounded()))%" } ?? "n/a"

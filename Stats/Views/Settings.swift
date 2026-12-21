@@ -19,7 +19,7 @@ public extension NSToolbarItem.Identifier {
 
 class SettingsWindow: NSWindow, NSWindowDelegate, NSToolbarDelegate {
     private static let size: CGSize = CGSize(width: 720, height: 480)
-    private static let frameAutosaveName = "eu.exelban.Stats.Settings.WindowFrame"
+    private static let frameAutosaveName = "com.glassline.monitor.Settings.WindowFrame"
     
     internal var onClose: (() -> Void)?
     
@@ -65,11 +65,11 @@ class SettingsWindow: NSWindow, NSWindowDelegate, NSToolbarDelegate {
         
         contentItem.minimumThickness = 540
         
-        let newToolbar = NSToolbar(identifier: "eu.exelban.Stats.Settings.Toolbar")
+        let newToolbar = NSToolbar(identifier: "com.glassline.monitor.Settings.Toolbar")
         newToolbar.allowsUserCustomization = false
         newToolbar.autosavesConfiguration = true
         newToolbar.displayMode = .default
-        newToolbar.showsBaselineSeparator = true
+        newToolbar.showsBaselineSeparator = false
         newToolbar.delegate = self
         
         self.toolbar = newToolbar
@@ -167,7 +167,11 @@ class SettingsWindow: NSWindow, NSWindowDelegate, NSToolbarDelegate {
             
             let toolbarItem = NSToolbarItem(itemIdentifier: itemIdentifier)
             toolbarItem.view = button
-            toolbarItem.isBordered = false
+            if #available(macOS 26.0, *) {
+                toolbarItem.isBordered = true
+            } else {
+                toolbarItem.isBordered = false
+            }
             
             return toolbarItem
         case .toggleButton:
@@ -337,6 +341,7 @@ private class SidebarView: NSStackView {
         set { Store.shared.set(key: "pause", value: newValue) }
     }
     
+    private var pauseTitle: String { localizedString(self.pauseState ? "Resume the Stats" : "Pause the Stats") }
     private var dashboardIcon: NSImage { NSImage(systemSymbolName: "circle.grid.3x3.fill", accessibilityDescription: nil)! }
     private var settingsIcon: NSImage { iconFromSymbol(name: "gear", scale: .large) }
     private var bugIcon: NSImage { iconFromSymbol(name: "ladybug", scale: .large) }
@@ -365,13 +370,15 @@ private class SidebarView: NSStackView {
         self.supportPopover.contentViewController = self.supportView()
         
         let additionalButtons: NSStackView = NSStackView(frame: NSRect(x: 0, y: 0, width: frame.width, height: 45))
-        additionalButtons.heightAnchor.constraint(equalToConstant: 45).isActive = true
+        if #unavailable(macOS 26.0) {
+            additionalButtons.heightAnchor.constraint(equalToConstant: 45).isActive = true
+        }
         additionalButtons.orientation = .horizontal
         additionalButtons.distribution = .fillEqually
         additionalButtons.alignment = .centerY
         additionalButtons.spacing = 0
         
-        let pauseButton = self.makeButton(title: localizedString("Pause the Stats"), image: self.pauseState ? self.resumeIcon : self.pauseIcon, action: #selector(self.togglePause))
+        let pauseButton = self.makeButton(title: self.pauseTitle, image: self.pauseState ? self.resumeIcon : self.pauseIcon, action: #selector(self.togglePause))
         self.pauseButton = pauseButton
         
         additionalButtons.addArrangedSubview(self.makeButton(title: localizedString("Settings"), image: self.settingsIcon, action: #selector(self.openSettings)))
@@ -381,7 +388,17 @@ private class SidebarView: NSStackView {
         additionalButtons.addArrangedSubview(self.makeButton(title: localizedString("Close application"), image: self.closeIcon, action: #selector(self.closeApp)))
         
         self.addArrangedSubview(self.scrollView)
-        self.addArrangedSubview(additionalButtons)
+        if #available(macOS 26.0, *) {
+            let actions = NSGlassEffectView()
+            actions.cornerRadius = 20
+            actions.contentView = additionalButtons
+            actions.widthAnchor.constraint(equalToConstant: 165).isActive = true
+            actions.heightAnchor.constraint(equalToConstant: 40).isActive = true
+            self.addArrangedSubview(actions)
+            self.edgeInsets.bottom = 5
+        } else {
+            self.addArrangedSubview(additionalButtons)
+        }
         
         NotificationCenter.default.addObserver(self, selector: #selector(self.listenForPause), name: .pause, object: nil)
     }
@@ -417,6 +434,8 @@ private class SidebarView: NSStackView {
     private func makeButton(title: String, image: NSImage, action: Selector) -> NSButton {
         let button = NSButton()
         button.title = title
+        button.setAccessibilityLabel(title)
+        button.imagePosition = .imageOnly
         button.toolTip = title
         button.bezelStyle = .regularSquare
         button.translatesAutoresizingMaskIntoConstraints = false
@@ -448,7 +467,7 @@ private class SidebarView: NSStackView {
         view.edgeInsets = NSEdgeInsets(top: 0, left: 15, bottom: 0, right: 0)
         view.orientation = .horizontal
         
-        let systemStats = SupportButtonView(name: "System Stats", image: "Stats", action: {
+        let systemStats = SupportButtonView(name: "System Stats", image: "Glassline", action: {
             NSWorkspace.shared.open(URL(string: "https://www.system-stats.com")!)
         })
         let github = SupportButtonView(name: "GitHub Sponsors", image: "github", action: {
@@ -479,7 +498,7 @@ private class SidebarView: NSStackView {
     }
     
     @objc private func reportBug() {
-        NSWorkspace.shared.open(URL(string: "https://github.com/exelban/stats/issues/new?template=bug_report.yml")!)
+        NSWorkspace.shared.open(URL(string: "https://github.com/harshith-vaddiparthy/glassline/issues/new?template=bug_report.yml")!)
     }
     
     @objc private func donate(_ sender: NSButton) {
@@ -492,13 +511,12 @@ private class SidebarView: NSStackView {
     
     @objc private func togglePause() {
         self.pauseState = !self.pauseState
-        self.pauseButton?.toolTip = localizedString(self.pauseState ? "Resume the Stats" : "Pause the Stats")
-        self.pauseButton?.image = self.pauseState ? self.resumeIcon : self.pauseIcon
         NotificationCenter.default.post(name: .pause, object: nil, userInfo: ["state": self.pauseState])
     }
     
     @objc func listenForPause() {
-        self.pauseButton?.toolTip = localizedString(self.pauseState ? "Resume the Stats" : "Pause the Stats")
+        self.pauseButton?.setAccessibilityLabel(self.pauseTitle)
+        self.pauseButton?.toolTip = self.pauseTitle
         self.pauseButton?.image = self.pauseState ? self.resumeIcon : self.pauseIcon
     }
 }
@@ -516,7 +534,8 @@ private class MenuItem: NSView {
         super.init(frame: NSRect.zero)
         
         self.wantsLayer = true
-        self.layer?.cornerRadius = 5
+        self.layer?.cornerRadius = 10
+        self.layer?.cornerCurve = .continuous
         
         var toolTip = ""
         if title == "Settings" {
@@ -565,16 +584,26 @@ private class MenuItem: NSView {
         
         NotificationCenter.default.post(name: .openModuleSettings, object: nil, userInfo: ["module": self.title])
         
-        self.layer?.backgroundColor = NSColor.selectedContentBackgroundColor.cgColor
-        self.imageView?.contentTintColor = .white
-        self.titleView?.textColor = .white
+        self.refreshSelection()
+    }
+    
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        self.refreshSelection()
+    }
+    
+    private func refreshSelection() {
+        self.effectiveAppearance.performAsCurrentDrawingAppearance {
+            self.layer?.backgroundColor = self.active ? NSColor.labelColor.withAlphaComponent(0.12).cgColor : nil
+        }
+        self.imageView?.contentTintColor = self.active ? .labelColor : .secondaryLabelColor
+        self.titleView?.font = .systemFont(ofSize: 13, weight: self.active ? .semibold : .regular)
+        self.setAccessibilitySelected(self.active)
     }
     
     fileprivate func reset() {
-        self.layer?.backgroundColor = .clear
-        self.imageView?.contentTintColor = .labelColor
-        self.titleView?.textColor = .labelColor
         self.active = false
+        self.refreshSelection()
     }
 }
 

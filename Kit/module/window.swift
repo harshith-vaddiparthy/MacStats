@@ -480,26 +480,35 @@ open class Window: NSStackView {
     }
 }
 
+// The selector keeps its own hit testing and drag order on both render paths.
+public func selectorBackground() -> NSView {
+    if #available(macOS 26.0, *) {
+        let glass = NSGlassEffectView(frame: .zero)
+        glass.style = .regular
+        glass.cornerRadius = 12
+        #if compiler(>=6.4)
+        if #available(macOS 27.0, *) {
+            glass.effectIsInteractive = true
+        }
+        #endif
+        return glass
+    }
+    
+    let effect = NSVisualEffectView(frame: .zero)
+    effect.blendingMode = .withinWindow
+    effect.material = .contentBackground
+    effect.state = .active
+    effect.wantsLayer = true
+    effect.layer?.cornerRadius = 5
+    return effect
+}
+
 private class WidgetSelectorView: NSStackView {
     private var module: String
     private var stateCallback: () -> Void = {}
     private var moved: Bool = false
     
-    private var background: NSVisualEffectView = {
-        let view = NSVisualEffectView(frame: .zero)
-        view.blendingMode = .withinWindow
-        view.translatesAutoresizingMaskIntoConstraints = false
-        if #available(macOS 26.0, *) {
-            view.material = .titlebar
-        } else {
-            view.material = .contentBackground
-        }
-        view.state = .active
-        view.wantsLayer = true
-        view.layer?.cornerRadius = 5
-        return view
-    }()
-    
+    private let background = selectorBackground()
     private var separator: NSView?
     
     fileprivate init(module: String, widgets: [SWidget], stateCallback: @escaping () -> Void) {
@@ -558,13 +567,17 @@ private class WidgetSelectorView: NSStackView {
         }
         
         self.addArrangedSubview(NSView())
+        self.background.translatesAutoresizingMaskIntoConstraints = false
         self.addSubview(self.background, positioned: .below, relativeTo: .none)
         
         NSLayoutConstraint.activate([
             self.heightAnchor.constraint(equalToConstant: Constants.Widget.height + (Constants.Settings.margin*2)),
             separator.widthAnchor.constraint(equalToConstant: 1),
             separator.heightAnchor.constraint(equalTo: self.heightAnchor, constant: -18),
-            self.background.widthAnchor.constraint(equalTo: self.widthAnchor)
+            self.background.leadingAnchor.constraint(equalTo: self.leadingAnchor),
+            self.background.trailingAnchor.constraint(equalTo: self.trailingAnchor),
+            self.background.topAnchor.constraint(equalTo: self.topAnchor),
+            self.background.bottomAnchor.constraint(equalTo: self.bottomAnchor)
         ])
     }
     
@@ -573,7 +586,6 @@ private class WidgetSelectorView: NSStackView {
     }
     
     override func updateLayer() {
-        self.background.setFrameSize(self.frame.size)
         self.separator?.layer?.backgroundColor = NSColor.separatorColor.withAlphaComponent(self.isDarkMode ? 0.35 : 0.15).cgColor
     }
     
@@ -710,8 +722,9 @@ private class WidgetPreview: NSStackView {
         super.init(frame: NSRect(x: 0, y: 0, width: 0, height: Constants.Widget.height))
         
         self.wantsLayer = true
-        self.layer?.cornerRadius = 2
-        self.layer?.borderColor = NSColor(red: 221/255, green: 221/255, blue: 221/255, alpha: 1).cgColor
+        self.layer?.cornerRadius = 5
+        self.layer?.cornerCurve = .continuous
+        self.layer?.borderColor = NSColor.separatorColor.cgColor
         self.layer?.borderWidth = 1
         self.layer?.backgroundColor = NSColor.white.cgColor
         
@@ -823,7 +836,8 @@ private class WidgetSettings: NSStackView {
         imageContainer.spacing = 0
         imageContainer.wantsLayer = true
         imageContainer.layer?.backgroundColor = NSColor.white.cgColor
-        imageContainer.layer?.cornerRadius = 2
+        imageContainer.layer?.cornerRadius = 5
+        imageContainer.layer?.cornerCurve = .continuous
         imageContainer.edgeInsets = NSEdgeInsets(
             top: 2,
             left: 2,

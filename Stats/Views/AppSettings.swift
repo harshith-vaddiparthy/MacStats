@@ -14,7 +14,7 @@ import Kit
 
 class ApplicationSettings: NSStackView {
     private var updateIntervalValue: String {
-        Store.shared.string(key: "update-interval", defaultValue: AppUpdateInterval.silent.rawValue)
+        Store.shared.string(key: "update-interval", defaultValue: AppUpdateInterval.never.rawValue)
     }
     
     private var temperatureUnitsValue: String {
@@ -49,11 +49,11 @@ class ApplicationSettings: NSStackView {
     
     private var systemWidgetsUpdatesState: Bool {
         get {
-            let userDefaults = UserDefaults(suiteName: "\(Bundle.main.object(forInfoDictionaryKey: "TeamId") as! String).eu.exelban.Stats.widgets")
+            let userDefaults = UserDefaults(suiteName: Bundle.main.object(forInfoDictionaryKey: "WidgetSuite") as? String)
             return userDefaults?.bool(forKey: "systemWidgetsUpdates_state") ?? false
         }
         set {
-            let userDefaults = UserDefaults(suiteName: "\(Bundle.main.object(forInfoDictionaryKey: "TeamId") as! String).eu.exelban.Stats.widgets")
+            let userDefaults = UserDefaults(suiteName: Bundle.main.object(forInfoDictionaryKey: "WidgetSuite") as? String)
             userDefaults?.set(newValue, forKey: "systemWidgetsUpdates_state")
         }
     }
@@ -72,7 +72,6 @@ class ApplicationSettings: NSStackView {
     private var fanHelperView: PreferencesSection?
     private var remoteView: PreferencesSection?
     
-    private var updateWindow: UpdateWindow?
     private let moduleSelector: ModuleSelectorView = ModuleSelectorView()
     
     private var CPUeButton: NSButton?
@@ -301,12 +300,12 @@ class ApplicationSettings: NSStackView {
         container.yPlacement = .center
         container.xPlacement = .center
         
-        let iconView: NSImageView = NSImageView(image: NSImage(named: NSImage.Name("Stats"))!)
+        let iconView: NSImageView = NSImageView(image: NSApp.applicationIconImage)
         
         let statsName: NSTextField = TextView(frame: NSRect(x: 0, y: 0, width: view.frame.width, height: 22))
         statsName.alignment = .center
         statsName.font = NSFont.systemFont(ofSize: 20, weight: .regular)
-        statsName.stringValue = "Stats"
+        statsName.stringValue = "Glassline"
         statsName.isSelectable = true
         
         let versionNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
@@ -321,7 +320,11 @@ class ApplicationSettings: NSStackView {
         
         let updateButton: NSButton = NSButton()
         updateButton.title = localizedString("Check for update")
-        updateButton.bezelStyle = .rounded
+        if #available(macOS 26.0, *) {
+            updateButton.bezelStyle = .glass
+        } else {
+            updateButton.bezelStyle = .rounded
+        }
         updateButton.target = self
         updateButton.action = #selector(self.updateAction)
         
@@ -342,27 +345,9 @@ class ApplicationSettings: NSStackView {
     // MARK: - actions
     
     @objc private func updateAction() {
-        updater.check(force: true, completion: { result, error in
-            if error != nil {
-                debug("error updater.check(): \(error!.localizedDescription)")
-                return
-            }
-            
-            guard let version: version_s = result else {
-                debug("download error(): no version found")
-                return
-            }
-            
-            DispatchQueue.main.async(execute: {
-                if self.updateWindow == nil {
-                    let w = UpdateWindow()
-                    w.onClose = { [weak self = self] in self?.updateWindow = nil }
-                    self.updateWindow = w
-                }
-                self.updateWindow?.open(version, settingButton: true)
-                return
-            })
-        })
+        if let releases = URL(string: "https://github.com/harshith-vaddiparthy/glassline/releases") {
+            NSWorkspace.shared.open(releases)
+        }
     }
     
     @objc private func toggleUpdateInterval(_ sender: NSMenuItem) {
@@ -455,7 +440,7 @@ class ApplicationSettings: NSStackView {
     
     @objc private func exportSettings() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "Stats.plist"
+        panel.nameFieldStringValue = "Glassline.plist"
         panel.showsTagField = false
         panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.modalPanelWindow)))
         panel.begin { (result) in
@@ -659,15 +644,7 @@ private class ModuleSelectorView: NSStackView {
         )
         self.spacing = Constants.Settings.margin
         
-        let background: NSVisualEffectView = {
-            let view = NSVisualEffectView(frame: NSRect.zero)
-            view.blendingMode = .withinWindow
-            view.material = .contentBackground
-            view.state = .active
-            view.wantsLayer = true
-            view.layer?.cornerRadius = 5
-            return view
-        }()
+        let background = selectorBackground()
         
         var w = self.spacing
         modules.filter({ $0.available }).sorted(by: { $0.combinedPosition < $1.combinedPosition }).forEach { (m: Module) in

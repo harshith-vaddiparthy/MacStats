@@ -386,9 +386,8 @@ public func separatorView(_ title: String, origin: NSPoint = NSPoint(x: 0, y: 0)
     let labelView = NSTextField(labelWithString: title)
     labelView.translatesAutoresizingMaskIntoConstraints = false
     labelView.alignment = .center
-    labelView.font = .systemFont(ofSize: 11)
+    labelView.font = .systemFont(ofSize: 11, weight: .medium)
     labelView.textColor = .secondaryLabelColor
-    labelView.alphaValue = 0.65
     labelView.setContentHuggingPriority(.required, for: .horizontal)
     labelView.setContentCompressionResistancePriority(.required, for: .horizontal)
     
@@ -848,6 +847,15 @@ public class ColorView: NSView {
 
 public func localizedString(_ key: String, _ params: String..., comment: String = "") -> String {
     var string = NSLocalizedString(key, comment: comment)
+    // These existing translations include the application name. System Stats is a separate service.
+    switch key {
+    case "Stats Setup", "Welcome to Stats", "welcome_message", "Pause the Stats", "Resume the Stats",
+         "Click to install the new version of Stats", "Stats was updated to v", "Stats will restart automatically",
+         "The latest version of Stats installed", "To control the fans, enable Stats in System Settings ▸ Login Items.",
+         "Open System Settings ▸ Login Items, make sure Stats is allowed in the background, then try again.":
+        string = string.replacingOccurrences(of: "Stats", with: "Glassline")
+    default: break
+    }
     if !params.isEmpty {
         for (index, param) in params.enumerated() {
             string = string.replacingOccurrences(of: "%\(index)", with: param)
@@ -1045,8 +1053,8 @@ public enum SMCHelperInstallState {
 public class SMCHelper {
     public static let shared = SMCHelper()
     
-    private let id: String = "eu.exelban.Stats.SMC.Helper"
-    private let plistName: String = "eu.exelban.Stats.SMC.Helper.plist"
+    private let id: String = "com.glassline.monitor.SMC.Helper"
+    private let plistName: String = "com.glassline.monitor.SMC.Helper.plist"
     
     public var isInstalled: Bool {
         if #available(macOS 13, *) {
@@ -1111,7 +1119,7 @@ public class SMCHelper {
             }
         }
         
-        let helperURL = Bundle.main.bundleURL.appendingPathComponent("Contents/Library/LaunchServices/eu.exelban.Stats.SMC.Helper")
+        let helperURL = Bundle.main.bundleURL.appendingPathComponent("Contents/Library/LaunchServices/com.glassline.monitor.SMC.Helper")
         guard let helperBundleInfo = CFBundleCopyInfoDictionaryForURL(helperURL as CFURL) as? [String: Any],
               let helperVersion = helperBundleInfo["CFBundleShortVersionString"] as? String else {
             print("SMC helper update check skipped: cannot read bundled helper version at \(helperURL.path)")
@@ -1237,7 +1245,7 @@ public class SMCHelper {
         }
         
         var error: Unmanaged<CFError>?
-        if SMJobBless(kSMDomainSystemLaunchd, "eu.exelban.Stats.SMC.Helper" as CFString, authRef, &error) == false {
+        if SMJobBless(kSMDomainSystemLaunchd, "com.glassline.monitor.SMC.Helper" as CFString, authRef, &error) == false {
             let blessError = error!.takeRetainedValue() as Error
             print("Error while installing the Helper: \(blessError.localizedDescription)")
             completion(.failed)
@@ -1253,7 +1261,7 @@ public class SMCHelper {
             return self.connection
         }
         
-        let connection = NSXPCConnection(machServiceName: "eu.exelban.Stats.SMC.Helper", options: .privileged)
+        let connection = NSXPCConnection(machServiceName: "com.glassline.monitor.SMC.Helper", options: .privileged)
         connection.exportedObject = self
         connection.remoteObjectInterface = NSXPCInterface(with: HelperProtocol.self)
         connection.invalidationHandler = { [weak self] in
@@ -2141,7 +2149,7 @@ public class GPUStressTest {
 public final class SystemWidgetUpdates {
     public static let shared = SystemWidgetUpdates()
     
-    private let queue = DispatchQueue(label: "eu.exelban.Stats.SystemWidgetUpdates", qos: .utility)
+    private let queue = DispatchQueue(label: "com.glassline.monitor.SystemWidgetUpdates", qos: .utility)
     private let encoder = JSONEncoder()
     private let interval: TimeInterval
     private var pending: [String: () -> [String]] = [:]
@@ -2395,9 +2403,8 @@ public class SeparatorView: NSStackView {
         
         let labelView: NSTextField = NSTextField(labelWithString: label)
         labelView.alignment = .center
-        labelView.font = .systemFont(ofSize: 11)
+        labelView.font = .systemFont(ofSize: 11, weight: .medium)
         labelView.textColor = .secondaryLabelColor
-        labelView.alphaValue = 0.65
         labelView.setContentHuggingPriority(.required, for: .horizontal)
         labelView.setContentCompressionResistancePriority(.required, for: .horizontal)
         

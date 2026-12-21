@@ -15,7 +15,7 @@ public class Store {
     public static let shared = Store()
     private let defaults = UserDefaults.standard
     private var cache: [String: Any] = [:]
-    private let cacheQueue = DispatchQueue(label: "eu.exelban.Stats.Store.cache", attributes: .concurrent)
+    private let cacheQueue = DispatchQueue(label: "com.glassline.monitor.Store.cache", attributes: .concurrent)
     
     public init() {
         self.loadCache()
@@ -60,7 +60,7 @@ public class Store {
     }
     
     public func string(key: String, defaultValue value: String) -> String {
-        return self.getValue(for: key, type: String.self) ?? value
+        return self.getValue(for: key, type: String.self) ?? SColor.chartDefaults[key] ?? value
     }
     
     public func int(key: String, defaultValue value: Int) -> Int {

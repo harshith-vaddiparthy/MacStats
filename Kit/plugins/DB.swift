@@ -78,11 +78,11 @@ public class DB {
     public static let shared = DB()
     
     private var lldb: LLDB? = nil
-    private let queue = DispatchQueue(label: "eu.exelban.db")
+    private let queue = DispatchQueue(label: "com.glassline.monitor.db")
     private let ttl: Int = 60*60
     private var compactionTimer: DispatchSourceTimer?
     
-    private let historyQueue = DispatchQueue(label: "eu.exelban.db.history")
+    private let historyQueue = DispatchQueue(label: "com.glassline.monitor.db.history")
     private let historyRetention: TimeInterval = 24*60*60
     private var historyTimer: DispatchSourceTimer?
     // Only unsaved samples are kept in memory; stored history is merged when reading or saving.
@@ -103,8 +103,8 @@ public class DB {
     
     init() {
         let fileManager = FileManager.default
-        let supportPath = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!.appendingPathComponent("Stats")
-        let tmpPath = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("Stats")
+        let supportPath = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!.appendingPathComponent("Glassline")
+        let tmpPath = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("Glassline")
         
         for path in [supportPath, tmpPath] {
             try? fileManager.createDirectory(at: path, withIntermediateDirectories: true, attributes: nil)
@@ -327,7 +327,7 @@ public class DB {
         let elapsed = Date().timeIntervalSince1970 - lastCheck
         let delay = elapsed >= 0 && elapsed < interval ? interval - elapsed : 0
         
-        let queue = DispatchQueue(label: "eu.exelban.db.compaction", qos: .utility)
+        let queue = DispatchQueue(label: "com.glassline.monitor.db.compaction", qos: .utility)
         let timer = DispatchSource.makeTimerSource(queue: queue)
         timer.schedule(wallDeadline: .now() + delay, repeating: interval, leeway: .seconds(60))
         timer.setEventHandler { [weak self] in

@@ -17,9 +17,9 @@
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
-	<string>862</string>
+	<string>1</string>
 	<key>Description</key>
-	<string>Simple macOS system monitor in your menu bar</string>
+	<string>Glassline system monitor for macOS</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
@@ -36,7 +36,7 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>This permission allows obtaining battery level of Bluetooth devices</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2020 Serhiy Mytrovtsiy. All rights reserved.</string>
+	<string>Glassline contributors. Based on Stats © 2019 Serhiy Mytrovtsiy. MIT License.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>This permission allows displaying the connected Wi-Fi network name and BSSID.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
@@ -47,10 +47,10 @@
 	<string>alert</string>
 	<key>SMPrivilegedExecutables</key>
 	<dict>
-		<key>eu.exelban.Stats.SMC.Helper</key>
-		<string>anchor apple generic and identifier "eu.exelban.Stats.SMC.Helper" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = RP2S87B72W)</string>
+		<key>com.glassline.monitor.SMC.Helper</key>
+		<string>anchor apple generic and identifier "com.glassline.monitor.SMC.Helper" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = $(DEVELOPMENT_TEAM))</string>
 	</dict>
-	<key>TeamId</key>
-	<string>RP2S87B72W</string>
+	<key>WidgetSuite</key>
+	<string>$(TeamIdentifierPrefix)com.glassline.monitor.widgets</string>
 </dict>
 </plist>

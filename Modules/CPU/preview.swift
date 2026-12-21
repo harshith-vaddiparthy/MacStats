@@ -24,14 +24,15 @@ internal class Preview: PreviewWrapper {
     private var initializedFrequency: Bool = false
     private var initializedProcesses: Bool = false
     
-    private var systemColorState: SColor = .secondRed
-    private var systemColor: NSColor { self.systemColorState.additional as? NSColor ?? NSColor.systemRed }
-    private var userColorState: SColor = .secondBlue
-    private var userColor: NSColor { self.userColorState.additional as? NSColor ?? NSColor.systemBlue }
-    private var idleColorState: SColor = .lightGray
-    private var idleColor: NSColor { self.idleColorState.additional as? NSColor ?? NSColor.lightGray }
-    private var chartColorState: SColor = .systemAccent
-    private var chartColor: NSColor { self.chartColorState.additional as? NSColor ?? NSColor.systemBlue }
+    private var systemColor: NSColor { self.previewColor("systemColor") }
+    private var userColor: NSColor { self.previewColor("userColor") }
+    private var idleColor: NSColor { self.previewColor("idleColor") }
+    private var chartColor: NSColor { self.previewColor("chartColor") }
+    
+    private func previewColor(_ name: String) -> NSColor {
+        let key = Store.shared.string(key: "\(self.module.stringValue)_\(name)", defaultValue: SColor.monochrome.key)
+        return SColor.fromString(key).additional as? NSColor ?? .labelColor
+    }
     
     private var eCoresColor: NSColor {
         let color = SColor.teal

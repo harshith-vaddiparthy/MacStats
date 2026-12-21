@@ -163,6 +163,7 @@ public class PopupWindow: NSPanel, NSWindowDelegate {
         self.hidesOnDeactivate = false
         self.collectionBehavior = .moveToActiveSpace
         self.backgroundColor = .clear
+        self.isOpaque = false
         self.hasShadow = true
         self.setIsVisible(false)
         self.delegate = self
@@ -242,8 +243,8 @@ internal class PopupViewController: NSViewController {
 internal class PopupView: NSView {
     private var view: Popup_p? = nil
     
-    private var foreground: NSVisualEffectView
-    private var background: NSView
+    private let surface: NSView
+    private let panelContent: NSView
     
     private let header: HeaderView
     private let body: NSScrollView
@@ -270,17 +271,24 @@ internal class PopupView: NSView {
         self.windowHeight = NSScreen.main?.visibleFrame.height
         self.containerHeight = self.body.documentView?.frame.height
         
-        self.foreground = NSVisualEffectView(frame: frame)
-        self.foreground.material = .titlebar
-        self.foreground.blendingMode = .behindWindow
-        self.foreground.state = .active
-        self.foreground.wantsLayer = true
-        self.foreground.layer?.backgroundColor = NSColor.red.cgColor
-        self.foreground.layer?.cornerRadius = 6
-        
-        self.background = NSView(frame: frame)
-        self.background.wantsLayer = true
-        self.foreground.addSubview(self.background)
+        // Keep the original header and scroller in one floating material.
+        self.panelContent = NSView(frame: frame)
+        if #available(macOS 26.0, *) {
+            let glass = NSGlassEffectView(frame: frame)
+            glass.style = .regular
+            glass.tintColor = NSColor.windowBackgroundColor.withAlphaComponent(0.22)
+            glass.cornerRadius = 18
+            glass.contentView = self.panelContent
+            self.surface = glass
+        } else {
+            let effect = NSVisualEffectView(frame: frame)
+            effect.material = .popover
+            effect.blendingMode = .behindWindow
+            effect.state = .active
+            effect.addSubview(self.panelContent)
+            self.panelContent.autoresizingMask = [.width, .height]
+            self.surface = effect
+        }
         
         super.init(frame: frame)
         
@@ -292,17 +300,13 @@ internal class PopupView: NSView {
         self.body.autohidesScrollers = true
         self.body.horizontalScrollElasticity = .none
         
-        self.addSubview(self.foreground, positioned: .below, relativeTo: .none)
-        self.addSubview(self.header)
-        self.addSubview(self.body)
+        self.addSubview(self.surface)
+        self.panelContent.addSubview(self.header)
+        self.panelContent.addSubview(self.body)
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-    
-    override func updateLayer() {
-        self.background.layer?.backgroundColor = self.isDarkMode ? .clear : NSColor.white.cgColor
     }
     
     fileprivate func setView(_ view: Popup_p?) {
@@ -325,8 +329,7 @@ internal class PopupView: NSView {
         }
         
         self.setFrameSize(size)
-        self.foreground.setFrameSize(size)
-        self.background.setFrameSize(size)
+        self.surface.setFrameSize(size)
         self.resizeBody(size, scrollVisible: isScrollVisible)
         self.header.setFrameOrigin(NSPoint(x: 0, y: size.height - Constants.Popup.headerHeight))
         
@@ -386,8 +389,7 @@ internal class PopupView: NSView {
         }
         
         self.window?.setContentSize(windowSize)
-        self.foreground.setFrameSize(windowSize)
-        self.background.setFrameSize(windowSize)
+        self.surface.setFrameSize(windowSize)
         self.resizeBody(windowSize, scrollVisible: isScrollVisible)
         self.header.setFrameOrigin(NSPoint(
             x: self.header.frame.origin.x,
@@ -443,7 +445,7 @@ internal class HeaderView: NSStackView {
         activity.bezelStyle = .regularSquare
         activity.translatesAutoresizingMaskIntoConstraints = false
         activity.imageScaling = .scaleNone
-        activity.contentTintColor = .lightGray
+        activity.contentTintColor = .secondaryLabelColor
         activity.isBordered = false
         activity.target = self
         activity.focusRingType = .none
@@ -459,7 +461,7 @@ internal class HeaderView: NSStackView {
         title.backgroundColor = .clear
         title.canDrawSubviewsIntoLayer = true
         title.alignment = .center
-        title.font = NSFont.systemFont(ofSize: 16, weight: .regular)
+        title.font = NSFont.systemFont(ofSize: 16, weight: .semibold)
         title.stringValue = ""
         self.titleView = title
         
@@ -470,7 +472,7 @@ internal class HeaderView: NSStackView {
         settings.translatesAutoresizingMaskIntoConstraints = false
         settings.imageScaling = .scaleNone
         settings.image = iconFromSymbol(name: "command", scale: .large)
-        settings.contentTintColor = .lightGray
+        settings.contentTintColor = .secondaryLabelColor
         settings.isBordered = false
         settings.action = #selector(self.openSettings)
         settings.target = self

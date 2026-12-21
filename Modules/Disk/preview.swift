@@ -47,6 +47,10 @@ internal class Preview: PreviewWrapper {
         Store.shared.int(key: "\(self.module.stringValue)_processes", defaultValue: 5)
     }
     
+    private var usedColor: NSColor {
+        let key = Store.shared.string(key: "Disk_mainColor", defaultValue: SColor.monochrome.key)
+        return SColor.fromString(key).additional as? NSColor ?? .labelColor
+    }
     private var readColorState: SColor = .secondBlue
     private var readColor: NSColor { self.readColorState.additional as? NSColor ?? NSColor.systemRed }
     private var writeColorState: SColor = .secondRed
@@ -280,7 +284,7 @@ internal class Preview: PreviewWrapper {
             levels.orientation = .horizontal
             levels.distribution = .fill
             
-            self.usedField = previewRow(levels, space: false, color: NSColor.systemBlue, title: "\(localizedString("Used")):", value: "")
+            self.usedField = previewRow(levels, space: false, color: self.usedColor, title: "\(localizedString("Used")):", value: "")
             levels.addArrangedSubview(NSView())
             self.freeField = previewRow(levels, space: false, color: NSColor.lightGray, title: "\(localizedString("Free")):", value: "")
             
@@ -420,7 +424,9 @@ internal class Preview: PreviewWrapper {
                 self.freeField?.stringValue = DiskSize(free).getReadableMemory()
                 
                 self.circle?.setValue(update.percentage)
-                self.bar?.setValue(ColorValue(update.percentage, color: update.percentage.usageColor()))
+                let segment = ColorValue(update.percentage, color: self.usedColor)
+                self.circle?.setSegments([segment])
+                self.bar?.setValue(segment)
                 
                 self.uri = update.path
                 

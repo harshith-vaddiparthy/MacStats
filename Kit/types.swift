@@ -207,6 +207,26 @@ public struct SColor: KeyValue_p, Equatable {
     
     private static let customPrefix = "custom:"
     
+    static let steel = SColor.custom(NSColor(srgbRed: 0.55, green: 0.59, blue: 0.62, alpha: 1))
+    static let titanium = SColor.custom(NSColor(srgbRed: 0.66, green: 0.59, blue: 0.49, alpha: 1))
+    
+    // Shared by the popups, previews and menu bar. Saved module colors take priority.
+    static let chartDefaults: [String: String] = {
+        let graphite = SColor.custom(NSColor(srgbRed: 0.36, green: 0.39, blue: 0.42, alpha: 1)).key
+        let steel = SColor.steel.key
+        let silver = SColor.custom(NSColor(srgbRed: 0.72, green: 0.73, blue: 0.74, alpha: 1)).key
+        let titanium = SColor.titanium.key
+        return [
+            "CPU_systemColor": titanium, "CPU_userColor": steel, "CPU_idleColor": silver,
+            "CPU_eCoresColor": steel, "CPU_pCoresColor": graphite, "CPU_sCoresColor": titanium,
+            "CPU_chartColor": SColor.monochrome.key,
+            "RAM_appColor": graphite, "RAM_wiredColor": steel, "RAM_compressedColor": titanium,
+            "RAM_freeColor": silver, "RAM_chartColor": SColor.monochrome.key,
+            "Disk_mainColor": steel, "Disk_valueColor": steel, "Disk_readColor": steel, "Disk_writeColor": titanium,
+            "Network_downloadColor": steel, "Network_uploadColor": titanium
+        ]
+    }()
+    
     public static func == (lhs: SColor, rhs: SColor) -> Bool {
         return lhs.key == rhs.key
     }

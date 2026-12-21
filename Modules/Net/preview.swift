@@ -534,11 +534,11 @@ private class BandwidthPreview: NSView {
         tile.addSubview(iconView)
         
         self.valueView.font = .monospacedDigitSystemFont(ofSize: 26, weight: .bold)
-        self.valueView.textColor = color
+        self.valueView.textColor = .labelColor
         self.valueView.lineBreakMode = .byTruncatingTail
         self.valueView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         self.unitView.font = .systemFont(ofSize: 14, weight: .semibold)
-        self.unitView.textColor = color
+        self.unitView.textColor = .secondaryLabelColor
         
         let speed = NSStackView(views: [self.valueView, self.unitView])
         speed.alignment = .firstBaseline

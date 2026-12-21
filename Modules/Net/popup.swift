@@ -1009,7 +1009,7 @@ private class BandwidthRow: NSView {
     public func setColor(_ color: NSColor) {
         self.iconView.contentTintColor = color
         self.iconTile.layer?.backgroundColor = color.withAlphaComponent(0.1).cgColor
-        self.valueView.textColor = color
-        self.unitView.textColor = color
+        self.valueView.textColor = .labelColor
+        self.unitView.textColor = .secondaryLabelColor
     }
 }

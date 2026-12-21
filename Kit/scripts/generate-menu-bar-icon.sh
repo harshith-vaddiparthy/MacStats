@@ -11,11 +11,8 @@ if [[ ! -x "$ICON_TOOL" ]]; then
 fi
 
 # Icon Composer rewrites documents during export, so use a build copy.
-ditto "${SRCROOT}/Stats/Supporting Files/Stats.icon" "$ICON_COPY"
+ditto "${SRCROOT}/Stats/Supporting Files/Glassline.icon" "$ICON_COPY"
 mkdir -p "$ICON_RESOURCES"
-
-plutil -replace fill -json '{"linear-gradient":["srgb:0.98039,0.98039,0.98039,1.00000","srgb:0.90980,0.90980,0.90980,1.00000"]}' "$ICON_COPY/icon.json"
-sed -i '' 's/#404040/#D8D8D8/g' "$ICON_COPY/Assets/grid.svg"
 
 for ICON_SCALE in 1 2; do
     ICON_OUTPUT="${ICON_RESOURCES}/MenuBarIcon.png"
