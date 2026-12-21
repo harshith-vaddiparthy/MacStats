@@ -619,7 +619,7 @@ private class SetupView_end: NSStackView {
         let message: NSTextField = TextView(frame: NSRect(x: 0, y: 0, width: container.frame.width, height: 16))
         message.alignment = .center
         message.font = NSFont.systemFont(ofSize: 13, weight: .regular)
-        message.stringValue = "Glassline is ready.\nThe links below support the original Stats project."
+        message.stringValue = localizedString("finish_setup_message")
         message.toolTip = message.stringValue
         message.isSelectable = false
         

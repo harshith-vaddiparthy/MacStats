@@ -104,7 +104,7 @@ private class SupportView: NSStackView {
         textField.wantsLayer = false
         textField.alignment = .center
         textField.font = NSFont.systemFont(ofSize: 14)
-        textField.stringValue = "Glassline is built on Stats by Serhiy Mytrovtsiy.\nThese links support the original Stats project."
+        textField.stringValue = localizedString("Support text")
         textField.isSelectable = false
         container.addArrangedSubview(NSView())
         container.addArrangedSubview(textField)
