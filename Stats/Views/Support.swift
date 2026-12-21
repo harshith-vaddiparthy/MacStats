@@ -30,7 +30,7 @@ internal class SupportWindow: NSWindow, NSWindowDelegate {
             defer: true
         )
         
-        self.title = "Support Stats"
+        self.title = "Support Stats development"
         self.titleVisibility = .hidden
         self.contentViewController = self.viewController
         self.titlebarAppearsTransparent = true
@@ -104,7 +104,7 @@ private class SupportView: NSStackView {
         textField.wantsLayer = false
         textField.alignment = .center
         textField.font = NSFont.systemFont(ofSize: 14)
-        textField.stringValue = localizedString("Support text")
+        textField.stringValue = "Glassline is built on Stats by Serhiy Mytrovtsiy.\nThese links support the original Stats project."
         textField.isSelectable = false
         container.addArrangedSubview(NSView())
         container.addArrangedSubview(textField)
@@ -116,7 +116,7 @@ private class SupportView: NSStackView {
         support.spacing = 20
         support.orientation = .horizontal
         
-        let systemStats = SupportButtonView(name: "System Stats", image: "Stats", action: {
+        let systemStats = SupportButtonView(name: "System Stats", image: "Glassline", action: {
             NSWorkspace.shared.open(URL(string: "https://www.system-stats.com")!)
         })
         let github = SupportButtonView(name: "GitHub Sponsors", image: "github", action: {

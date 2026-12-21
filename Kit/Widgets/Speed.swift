@@ -23,8 +23,8 @@ public class SpeedWidget: WidgetWrapper {
     private var iconAlignmentState: String = "left"
     private var displayValueState: String = "oi"
     
-    private var inputColorState: SColor = .secondBlue
-    private var outputColorState: SColor = .secondRed
+    private var inputColorState: SColor = .steel
+    private var outputColorState: SColor = .titanium
     
     private var symbols: (input: String, output: String) = ("I", "O")
     private var words: (input: String, output: String) = ("Input", "Output")

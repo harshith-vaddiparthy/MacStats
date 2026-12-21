@@ -72,8 +72,14 @@ class BluetoothTests: XCTestCase {
         XCTAssertNil(DevicesReader.accessoryDeviceIndex(accessory, devices: [keyboard], hidDevices: []))
     }
     
-    func testDeviceReplacementAtSameCount() {
+    @MainActor
+    func testDeviceReplacementAtSameCount() async {
         let popup = Popup()
+        popup.prepareForDisplay()
+        let panel = PopupWindow(title: "Bluetooth", module: .bluetooth, view: popup) { _ in }
+        panel.setFrameOrigin(NSPoint(x: -10000, y: -10000))
+        panel.orderBack(nil)
+        defer { panel.orderOut(nil) }
         let settings = Settings()
         let notifications = Notifications(.bluetooth)
         let transitions = [["bluetooth", "mouse"], ["usb", "mouse"], ["bluetooth", "mouse"], ["mouse"], [], ["usb"]]
@@ -90,6 +96,10 @@ class BluetoothTests: XCTestCase {
         for addresses in transitions {
             let list = addresses.map({ self.device(address: $0, name: $0) })
             popup.batteryCallback(list)
+            // PopupWrapper queues display updates on the main queue.
+            await withCheckedContinuation { continuation in
+                DispatchQueue.main.async { continuation.resume() }
+            }
             settings.setList(list)
             notifications.callback(list)
             

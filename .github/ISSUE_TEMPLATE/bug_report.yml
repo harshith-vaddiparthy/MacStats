@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a new problem with Stats after checking the FAQ and existing issues.
+description: Report a new problem with Glassline after checking the FAQ and existing issues.
 
 body:
   - type: markdown
@@ -16,9 +16,9 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I read the [FAQ](https://github.com/exelban/stats#faqs) and searched [open and closed issues](https://github.com/exelban/stats/issues?q=is%3Aissue) and found no existing report or answer covering this problem.
+        - label: I read the [FAQ](https://github.com/exelban/stats#faqs) and searched [open and closed issues](https://github.com/harshith-vaddiparthy/glassline/issues?q=is%3Aissue) and found no existing report or answer covering this problem.
           required: true
-        - label: I reproduced the problem with the [latest Stats release](https://github.com/exelban/stats/releases/latest) on a [supported, stable macOS release](https://github.com/exelban/stats#requirements).
+        - label: I reproduced the problem with the [latest Glassline build](https://github.com/harshith-vaddiparthy/glassline) on a [supported, stable macOS release](https://github.com/exelban/stats#requirements).
           required: true
 
   - type: textarea
@@ -35,7 +35,7 @@ body:
       label: Steps to reproduce
       description: Give the steps needed to reproduce the problem. If the trigger is unknown, describe what you were doing when it happened.
       placeholder: |
-        1. Open Stats...
+        1. Open Glassline...
         2. Enable or configure...
         3. Perform...
         4. Observe...
@@ -46,9 +46,9 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Enter the exact Stats and macOS versions (not just "latest"), plus your Mac model and chip or processor.
+      description: Enter the exact Glassline and macOS versions (not just "latest"), plus your Mac model and chip or processor.
       placeholder: |
-        Stats version:
+        Glassline version:
         macOS version:
         Mac model and chip:
     validations:
@@ -61,4 +61,4 @@ body:
       description: |
         Add screenshots, recordings, relevant settings, or troubleshooting results if useful.
 
-        If Stats crashed, attach the complete report as a `.txt` or `.zip` file, or paste it in a fenced code block. Find it in [Console > Crash Reports](https://support.apple.com/guide/console/reports-cnsl664be99a/mac).
+        If Glassline crashed, attach the complete report as a `.txt` or `.zip` file, or paste it in a fenced code block. Find it in [Console > Crash Reports](https://support.apple.com/guide/console/reports-cnsl664be99a/mac).

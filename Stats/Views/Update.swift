@@ -30,7 +30,7 @@ internal class UpdateWindow: NSWindow, NSWindowDelegate {
             defer: true
         )
         
-        self.title = "Stats"
+        self.title = "Glassline"
         self.contentViewController = self.viewController
         self.titlebarAppearsTransparent = true
         self.isReleasedWhenClosed = false
@@ -139,7 +139,7 @@ private class UpdateView: NSView {
         header.spacing = 10
         header.distribution = .equalCentering
         
-        let icon: NSImageView = NSImageView(image: NSImage(named: NSImage.Name("Stats"))!)
+        let icon: NSImageView = NSImageView(image: NSApp.applicationIconImage)
         icon.setFrameSize(NSSize(width: 44, height: 44))
         icon.widthAnchor.constraint(equalToConstant: 44).isActive = true
         let title: NSTextField = TextView()
@@ -294,7 +294,7 @@ private class UpdateView: NSView {
     
     @objc private func changelog() {
         if let version = self.version {
-            NSWorkspace.shared.open(URL(string: "https://github.com/exelban/stats/releases/tag/\(version.latest)")!)
+            NSWorkspace.shared.open(URL(string: "https://github.com/harshith-vaddiparthy/glassline/releases/tag/\(version.latest)")!)
         }
     }
     
@@ -346,7 +346,7 @@ private class UpdateView: NSView {
                         if let version = self.version {
                             self.newVersion(version)
                         }
-                        showAlert("Error update Stats", error, .critical)
+                        showAlert("Error updating Glassline", error, .critical)
                     }
                 }
             }

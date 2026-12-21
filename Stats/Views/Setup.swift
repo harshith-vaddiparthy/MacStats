@@ -128,6 +128,10 @@ private class SetupContainer: NSStackView {
         next.title = localizedString("Next")
         next.toolTip = localizedString("Next page")
         next.action = #selector(self.next)
+        if #available(macOS 26.0, *) {
+            prev.bezelStyle = .glass
+            next.bezelStyle = .glass
+        }
         next.target = self
         self.nextBtn = next
         
@@ -196,7 +200,7 @@ private class SetupView_welcome: NSStackView {
         title.toolTip = localizedString("Welcome to Stats")
         title.isSelectable = false
         
-        let icon: NSImageView = NSImageView(image: NSImage(named: NSImage.Name("Stats"))!)
+        let icon: NSImageView = NSImageView(image: NSApp.applicationIconImage)
         icon.heightAnchor.constraint(equalToConstant: 120).isActive = true
         
         let message: NSTextField = TextView()
@@ -505,8 +509,8 @@ private class SetupView_startAtLogin: NSStackView {
 private class SetupView_update: NSStackView {
     private var value: AppUpdateInterval {
         get {
-            let value = Store.shared.string(key: "update-interval", defaultValue: AppUpdateInterval.silent.rawValue)
-            return AppUpdateInterval(rawValue: value) ?? AppUpdateInterval.silent
+            let value = Store.shared.string(key: "update-interval", defaultValue: AppUpdateInterval.never.rawValue)
+            return AppUpdateInterval(rawValue: value) ?? AppUpdateInterval.never
         }
     }
     
@@ -615,8 +619,8 @@ private class SetupView_end: NSStackView {
         let message: NSTextField = TextView(frame: NSRect(x: 0, y: 0, width: container.frame.width, height: 16))
         message.alignment = .center
         message.font = NSFont.systemFont(ofSize: 13, weight: .regular)
-        message.stringValue = localizedString("finish_setup_message")
-        message.toolTip = localizedString("finish_setup_message")
+        message.stringValue = "Glassline is ready.\nThe links below support the original Stats project."
+        message.toolTip = message.stringValue
         message.isSelectable = false
         
         let support: NSStackView = NSStackView(frame: NSRect(x: 0, y: 0, width: 160, height: 50))
@@ -624,7 +628,7 @@ private class SetupView_end: NSStackView {
         support.spacing = 12
         support.orientation = .horizontal
         
-        let systemStats = SupportButtonView(name: "System Stats", image: "Stats", action: {
+        let systemStats = SupportButtonView(name: "System Stats", image: "Glassline", action: {
             NSWorkspace.shared.open(URL(string: "https://www.system-stats.com")!)
         })
         let github = SupportButtonView(name: "GitHub Sponsors", image: "github", action: {
@@ -675,7 +679,7 @@ internal class SupportButtonView: NSButton {
         self.bezelStyle = .regularSquare
         self.translatesAutoresizingMaskIntoConstraints = false
         self.imageScaling = .scaleProportionallyDown
-        self.image = Bundle(for: type(of: self)).image(forResource: image)!
+        self.image = image == "Glassline" ? NSApp.applicationIconImage : Bundle(for: type(of: self)).image(forResource: image)
         self.isBordered = false
         self.target = self
         self.focusRingType = .none

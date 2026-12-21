@@ -22,7 +22,7 @@ import Bluetooth
 import Clock
 import Remote
 
-let updater = Updater(github: "exelban/stats", url: "https://api.mac-stats.com/release/latest")
+let updater = Updater(github: "harshith-vaddiparthy/glassline")
 var modules: [Module] = [
     CPU(),
     GPU(),
@@ -47,9 +47,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
     internal var combinedView: CombinedView = CombinedView()
     internal var modulesMounted: Bool = false
     
-    internal let updateActivity = NSBackgroundActivityScheduler(identifier: "eu.exelban.Stats.updateCheck")
-    internal let supportActivity = NSBackgroundActivityScheduler(identifier: "eu.exelban.Stats.support")
-    internal let supportRetryActivity = NSBackgroundActivityScheduler(identifier: "eu.exelban.Stats.supportRetry")
+    internal let updateActivity = NSBackgroundActivityScheduler(identifier: "com.glassline.monitor.updateCheck")
+    internal let supportActivity = NSBackgroundActivityScheduler(identifier: "com.glassline.monitor.support")
+    internal let supportRetryActivity = NSBackgroundActivityScheduler(identifier: "com.glassline.monitor.supportRetry")
     
     internal var clickInNotification: Bool = false
     
@@ -92,7 +92,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         NotificationCenter.default.addObserver(self, selector: #selector(self.handleRemoteUpdate), name: .remoteUpdate, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(self.handlePopupVisibility), name: .popupVisibilityChanged, object: nil)
         
-        info("Stats started in \((startingPoint.timeIntervalSinceNow * -1).rounded(toPlaces: 4)) seconds")
+        info("Glassline started in \((startingPoint.timeIntervalSinceNow * -1).rounded(toPlaces: 4)) seconds")
         self.startTS = Date()
     }
     
@@ -216,7 +216,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
                 updater.download(url, completion: { path in
                     updater.install(path: path) { error in
                         if let error {
-                            showAlert("Error update Stats", error, .critical)
+                            showAlert("Error updating Glassline", error, .critical)
                         }
                     }
                 })

@@ -1,8 +1,8 @@
 {
   "fill": {
     "linear-gradient": [
-      "srgb:0.19608,0.19608,0.19608,1.00000",
-      "srgb:0.12549,0.12549,0.12549,1.00000"
+      "srgb:0.217,0.224,0.236,1.00000",
+      "srgb:0.040,0.043,0.050,1.00000"
     ]
   },
   "groups": [
@@ -11,26 +11,13 @@
       "blur-material": null,
       "hidden": false,
       "lighting": "individual",
-      "name": "Wave",
+      "name": "Needle",
       "layers": [
         {
+          "name": "Needle",
+          "image-name": "Needle.svg",
           "glass": true,
           "hidden": false,
-          "image-name": "wave-red.svg",
-          "name": "wave-red",
-          "position": {
-            "scale": 1,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          }
-        },
-        {
-          "glass": true,
-          "hidden": false,
-          "image-name": "wave-blue.svg",
-          "name": "wave-blue",
           "position": {
             "scale": 1,
             "translation-in-points": [
@@ -49,7 +36,7 @@
       },
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.43
       },
       "specular": true,
       "translucency": {
@@ -62,13 +49,13 @@
       "blur-material": null,
       "hidden": false,
       "lighting": "individual",
-      "name": "Grid",
+      "name": "Scale",
       "layers": [
         {
-          "glass": false,
+          "name": "Scale",
+          "image-name": "Scale.svg",
+          "glass": true,
           "hidden": false,
-          "image-name": "grid.svg",
-          "name": "grid",
           "position": {
             "scale": 1,
             "translation-in-points": [
@@ -86,8 +73,46 @@
         ]
       },
       "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+        "kind": "neutral",
+        "opacity": 0.18
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "blend-mode": "normal",
+      "blur-material": null,
+      "hidden": false,
+      "lighting": "individual",
+      "name": "Bezel",
+      "layers": [
+        {
+          "name": "Bezel",
+          "image-name": "Bezel.svg",
+          "glass": false,
+          "hidden": false,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "position": {
+        "scale": 1,
+        "translation-in-points": [
+          0,
+          0
+        ]
+      },
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.32
       },
       "specular": false,
       "translucency": {

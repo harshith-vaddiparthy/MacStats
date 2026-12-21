@@ -17,8 +17,8 @@ public class NetworkChart: WidgetWrapper {
     private var labelState: Bool = false
     private var gradientFillState: Bool = true
     private var historyCount: Int = 60
-    private var downloadColor: SColor = .secondBlue
-    private var uploadColor: SColor = .secondRed
+    private var downloadColor: SColor = .steel
+    private var uploadColor: SColor = .titanium
     private var scaleState: Scale = .linear
     private var reverseOrderState: Bool = false
     
@@ -126,8 +126,8 @@ public class NetworkChart: WidgetWrapper {
         var reverseOrderState: Bool = false
         var originWidth: CGFloat = 0
         var labelString: [NSAttributedString] = []
-        var downloadColor: SColor = .secondBlue
-        var uploadColor: SColor = .secondRed
+        var downloadColor: SColor = .steel
+        var uploadColor: SColor = .titanium
         self.queue.sync {
             points = self.points
             labelState = self.labelState
