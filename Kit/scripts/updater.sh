@@ -1,8 +1,8 @@
 #!/bin/bash
 set -eu
 
-DMG_PATH="$HOME/Downloads/Glassline.dmg"
-MOUNT_PATH="/tmp/Glassline"
+DMG_PATH="$HOME/Downloads/MacStats.dmg"
+MOUNT_PATH="/tmp/MacStats"
 APPLICATION_PATH="/Applications/"
 LAUNCH_UID=""
 OLD_PID=""
@@ -19,8 +19,8 @@ while [[ "$#" -gt 0 ]]; do case "$1" in
   *) echo "Unknown parameter passed: $1"; exit 1;;
 esac; shift; done
 
-APP_DST="${APPLICATION_PATH%/}/Glassline.app"
-APP_SRC="${MOUNT_PATH%/}/Glassline.app"
+APP_DST="${APPLICATION_PATH%/}/MacStats.app"
+APP_SRC="${MOUNT_PATH%/}/MacStats.app"
 
 # When the script runs as root (admin auth path) but a target UID was passed,
 # run the command as the original user in their login session.
@@ -35,20 +35,20 @@ run_as_user() {
 install_app() {
     local parent staging old
     parent="$(/usr/bin/dirname "$APP_DST")"
-    staging="$(/usr/bin/mktemp -d "$parent/.Glassline-update.XXXXXX")"
+    staging="$(/usr/bin/mktemp -d "$parent/.MacStats-update.XXXXXX")"
 
     if command -v ditto >/dev/null 2>&1; then
-        ditto "$APP_SRC" "$staging/Glassline.app"
+        ditto "$APP_SRC" "$staging/MacStats.app"
     else
-        cp -Rf "$APP_SRC" "$staging/Glassline.app"
+        cp -Rf "$APP_SRC" "$staging/MacStats.app"
     fi
 
     old=""
     if [[ -e "$APP_DST" ]]; then
-        old="$(/usr/bin/mktemp -d "$parent/.Glassline-old.XXXXXX")"
-        mv "$APP_DST" "$old/Glassline.app"
+        old="$(/usr/bin/mktemp -d "$parent/.MacStats-old.XXXXXX")"
+        mv "$APP_DST" "$old/MacStats.app"
     fi
-    mv "$staging/Glassline.app" "$APP_DST"
+    mv "$staging/MacStats.app" "$APP_DST"
 
     rm -rf "$staging"
     if [[ -n "$old" ]]; then
@@ -66,7 +66,7 @@ if [[ "$STEP" == "3" ]]; then
 fi
 
 # Older versions start this script without passing their PID.
-if [[ -z "$OLD_PID" && "$(/bin/ps -p "$PPID" -o comm=)" == "$APP_DST/Contents/MacOS/Glassline" ]]; then
+if [[ -z "$OLD_PID" && "$(/bin/ps -p "$PPID" -o comm=)" == "$APP_DST/Contents/MacOS/MacStats" ]]; then
     OLD_PID="$PPID"
 fi
 

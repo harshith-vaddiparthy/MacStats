@@ -205,7 +205,7 @@ public class Updater {
         
         print("DMG is mounted at \(mountPoint)")
         
-        let mountedApp = (mountPoint as NSString).appendingPathComponent("Glassline.app")
+        let mountedApp = (mountPoint as NSString).appendingPathComponent("MacStats.app")
         if let err = self.validateAppSignature(at: mountedApp) {
             _ = self.runProcess("/usr/bin/hdiutil", ["detach", mountPoint, "-force"])
             try? FileManager.default.removeItem(atPath: mountPoint)
@@ -217,7 +217,7 @@ public class Updater {
         print("DMG signature validated")
         
         let scriptSrc = (mountedApp as NSString).appendingPathComponent("Contents/Resources/Scripts/updater.sh")
-        let scriptDst = (NSTemporaryDirectory() as NSString).appendingPathComponent("glassline-updater-\(UUID().uuidString).sh")
+        let scriptDst = (NSTemporaryDirectory() as NSString).appendingPathComponent("macstats-updater-\(UUID().uuidString).sh")
         do {
             if FileManager.default.fileExists(atPath: scriptDst) {
                 try FileManager.default.removeItem(atPath: scriptDst)
@@ -265,7 +265,7 @@ public class Updater {
     }
     
     private func makeUniqueMountPoint() throws -> String {
-        let template = (NSTemporaryDirectory() as NSString).appendingPathComponent("Glassline-update-XXXXXX")
+        let template = (NSTemporaryDirectory() as NSString).appendingPathComponent("MacStats-update-XXXXXX")
         var bytes = Array(template.utf8).map { Int8($0) } + [Int8(0)]
         guard let dir = mkdtemp(&bytes) else {
             throw NSError(domain: "Updater", code: Int(errno), userInfo: [NSLocalizedDescriptionKey: String(cString: strerror(errno))])

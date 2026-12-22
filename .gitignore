@@ -5,11 +5,11 @@ Carthage
 build
 xcuserdata
 
-Glassline.dmg
-Glassline.app
+MacStats.dmg
+MacStats.app
 create-dmg
 dSYMs.zip
-Glassline.dmg.zip
+MacStats.dmg.zip
 SMC/smc
 
 Cartfile.resolved

@@ -433,7 +433,7 @@ struct io {
 }
 
 public class ProcessReader: Reader<[Disk_process]> {
-    private let queue = DispatchQueue(label: "com.glassline.monitor.Disk.processReader")
+    private let queue = DispatchQueue(label: "vc.harshith.macstats.Disk.processReader")
     
     private var _list: [Int32: io] = [:]
     private var list: [Int32: io] {

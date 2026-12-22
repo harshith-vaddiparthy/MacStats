@@ -1,5 +1,5 @@
-APP = Glassline
-BUNDLE_ID = com.glassline.monitor
+APP = MacStats
+BUNDLE_ID = vc.harshith.macstats
 
 BUILD_PATH = $(PWD)/build
 APP_PATH = "$(BUILD_PATH)/$(APP).app"
@@ -10,12 +10,12 @@ WIDGET_PATH = "$(BUILD_PATH)/$(APP).app/Contents/PlugIns/WidgetsExtension.appex"
 .PHONY: build archive notarize sign verify prepare-dmg prepare-dSYM clean next-version check history open smc leveldb test-smc
 
 build:
-	xcodebuild -project Stats.xcodeproj -scheme $(APP) -configuration Release -destination 'platform=macOS' -derivedDataPath "$(BUILD_PATH)" build
+	xcodebuild -project MacStats.xcodeproj -scheme $(APP) -configuration Release -destination 'platform=macOS' -derivedDataPath "$(BUILD_PATH)" build
 
 # --- MAIN WORLFLOW FUNCTIONS --- #
 
 archive: test-smc clean
-	osascript -e 'display notification "Exporting application archive..." with title "Build Glassline"'
+	osascript -e 'display notification "Exporting application archive..." with title "Build MacStats"'
 	echo "Exporting application archive..."
 
 	xcodebuild \
@@ -36,22 +36,22 @@ archive: test-smc clean
 	echo "Project archived successfully"
 
 notarize:
-	osascript -e 'display notification "Submitting app for notarization..." with title "Build Glassline"'
+	osascript -e 'display notification "Submitting app for notarization..." with title "Build MacStats"'
 	echo "Submitting app for notarization..."
 
 	xcrun notarytool submit --keychain-profile "AC_PASSWORD" --wait $(ZIP_PATH)
 
-	echo "Glassline successfully notarized"
+	echo "MacStats successfully notarized"
 
 sign:
-	osascript -e 'display notification "Stapling Glassline..." with title "Build Glassline"'
+	osascript -e 'display notification "Stapling MacStats..." with title "Build MacStats"'
 	echo "Going to staple an application..."
 
 	xcrun stapler staple $(APP_PATH)
 	spctl -a -t exec -vvv $(APP_PATH)
 
-	osascript -e 'display notification "Glassline successfully stapled" with title "Build Glassline"'
-	echo "Glassline successfully stapled"
+	osascript -e 'display notification "MacStats successfully stapled" with title "Build MacStats"'
+	echo "MacStats successfully stapled"
 
 verify:
 	echo "Verifying widget extension..."
@@ -61,7 +61,7 @@ verify:
 		exit 1; \
 	fi
 
-	marketingVersion=$$(/usr/libexec/PlistBuddy -c "print :objects:9A141107229E721200D29793:buildSettings:MARKETING_VERSION" "$(PWD)/Stats.xcodeproj/project.pbxproj") ;\
+	marketingVersion=$$(/usr/libexec/PlistBuddy -c "print :objects:9A141107229E721200D29793:buildSettings:MARKETING_VERSION" "$(PWD)/MacStats.xcodeproj/project.pbxproj") ;\
 	appShort=$$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$(BUILD_PATH)/$(APP).app/Contents/Info.plist") ;\
 	appBuild=$$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$(BUILD_PATH)/$(APP).app/Contents/Info.plist") ;\
 	widgetShort=$$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$(BUILD_PATH)/$(APP).app/Contents/PlugIns/WidgetsExtension.appex/Contents/Info.plist") ;\
@@ -90,12 +90,12 @@ prepare-dmg:
 
 	./create-dmg/create-dmg \
 	    --volname $(APP) \
-	    --background "./Stats/Supporting Files/background.png" \
+	    --background "./MacStats/Supporting Files/background.png" \
 	    --window-pos 200 120 \
 	    --window-size 500 320 \
 	    --icon-size 80 \
-	    --icon "Glassline.app" 125 175 \
-	    --hide-extension "Glassline.app" \
+	    --icon "MacStats.app" 125 175 \
+	    --hide-extension "MacStats.app" \
 	    --app-drop-link 375 175 \
 	    --no-internet-enable \
 	    $(PWD)/$(APP).dmg \
@@ -105,7 +105,7 @@ prepare-dmg:
 
 prepare-dSYM:
 	echo "Zipping dSYMs..."
-	cd $(BUILD_PATH)/Glassline.xcarchive/dSYMs && zip -r $(PWD)/dSYMs.zip .
+	cd $(BUILD_PATH)/MacStats.xcarchive/dSYMs && zip -r $(PWD)/dSYMs.zip .
 	echo "Created zip with dSYMs"
 
 # --- HELPERS --- #
@@ -116,14 +116,14 @@ test-smc:
 clean:
 	rm -rf $(BUILD_PATH)
 	if [ -a $(PWD)/dSYMs.zip ]; then rm $(PWD)/dSYMs.zip; fi;
-	if [ -a $(PWD)/Glassline.dmg ]; then rm $(PWD)/Glassline.dmg; fi;
+	if [ -a $(PWD)/MacStats.dmg ]; then rm $(PWD)/MacStats.dmg; fi;
 
 next-version:
-	versionNumber=$$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$(PWD)/Stats/Supporting Files/Info.plist") ;\
+	versionNumber=$$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$(PWD)/MacStats/Supporting Files/Info.plist") ;\
 	echo "Actual version is: $$versionNumber" ;\
 	versionNumber=$$((versionNumber + 1)) ;\
 	echo "Next version is: $$versionNumber" ;\
-	/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $$versionNumber" "$(PWD)/Stats/Supporting Files/Info.plist" ;\
+	/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $$versionNumber" "$(PWD)/MacStats/Supporting Files/Info.plist" ;\
 
 check:
 	xcrun notarytool log 2d0045cc-8f0d-4f4c-ba6f-728895fd064a --keychain-profile "AC_PASSWORD"
@@ -132,7 +132,7 @@ history:
 	xcrun notarytool history --keychain-profile "AC_PASSWORD"
 
 open:
-	osascript -e 'display notification "Glassline signed and ready for distribution" with title "Build Glassline"'
+	osascript -e 'display notification "MacStats signed and ready for distribution" with title "Build MacStats"'
 	echo "Opening working folder..."
 	open $(PWD)
 

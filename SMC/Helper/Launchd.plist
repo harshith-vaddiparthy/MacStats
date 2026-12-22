@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.glassline.monitor.SMC.Helper</string>
+	<string>vc.harshith.macstats.SMC.Helper</string>
 	<key>MachServices</key>
 	<dict>
-		<key>com.glassline.monitor.SMC.Helper</key>
+		<key>vc.harshith.macstats.SMC.Helper</key>
 		<true/>
 	</dict>
 </dict>

@@ -11,7 +11,7 @@ if [[ ! -x "$ICON_TOOL" ]]; then
 fi
 
 # Icon Composer rewrites documents during export, so use a build copy.
-ditto "${SRCROOT}/Stats/Supporting Files/Glassline.icon" "$ICON_COPY"
+ditto "${SRCROOT}/MacStats/Supporting Files/MacStats.icon" "$ICON_COPY"
 mkdir -p "$ICON_RESOURCES"
 
 for ICON_SCALE in 1 2; do

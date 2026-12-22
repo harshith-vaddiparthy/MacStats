@@ -29,5 +29,5 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - run: xcodebuild -scheme Glassline -destination 'platform=macOS' -configuration Release archive CODE_SIGNING_ALLOWED=NO
+      - run: xcodebuild -scheme MacStats -destination 'platform=macOS' -configuration Release archive CODE_SIGNING_ALLOWED=NO
         if: steps.release.outputs.skip != 'true'

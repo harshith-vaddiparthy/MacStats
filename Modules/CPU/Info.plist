@@ -21,6 +21,6 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2020 Serhiy Mytrovtsiy. All rights reserved.</string>
 	<key>WidgetSuite</key>
-	<string>$(TeamIdentifierPrefix)com.glassline.monitor.widgets</string>
+	<string>$(TeamIdentifierPrefix)vc.harshith.macstats.widgets</string>
 </dict>
 </plist>
