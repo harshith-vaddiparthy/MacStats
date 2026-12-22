@@ -5,14 +5,14 @@ on:
     paths:
       - '.github/workflows/linter.yaml'
       - '.swiftlint.yml'
-      - 'Stats.xcodeproj/**'
+      - 'MacStats.xcodeproj/**'
       - 'Kit/scripts/run-smc-tests.py'
       - '**/*.swift'
   pull_request:
     paths:
       - '.github/workflows/linter.yaml'
       - '.swiftlint.yml'
-      - 'Stats.xcodeproj/**'
+      - 'MacStats.xcodeproj/**'
       - 'Kit/scripts/run-smc-tests.py'
       - '**/*.swift'
 
@@ -33,7 +33,7 @@ jobs:
       - name: Build app and test targets for analysis
         shell: bash
         run: |
-          xcodebuild -scheme Glassline -destination 'platform=macOS' -configuration Debug \
+          xcodebuild -scheme MacStats -destination 'platform=macOS' -configuration Debug \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" build-for-testing CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/build.log"
       - run: swiftlint analyze --strict --compiler-log-path "$RUNNER_TEMP/build.log" --reporter github-actions-logging
       - name: Analyze standalone SMC tests

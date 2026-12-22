@@ -1,75 +1,86 @@
-# Glassline
+<p align="center">
+  <img src=".github/pr-screenshots/macstats/macstats-icon.png" width="112" alt="MacStats silver gauge">
+</p>
 
-A personal macOS menu bar monitor based on [Stats 3.1.5](https://github.com/exelban/stats/tree/v3.1.5) by Serhiy Mytrovtsiy and contributors.
+<h1 align="center">MacStats</h1>
 
-The original module panels, dashboard and widget layouts use AppKit Liquid Glass on macOS 26 and later. Appearance follows the Mac, including automatic changes between Light and Dark. Settings, history, login items and widgets use Glassline’s own identifiers.
+<p align="center">CPU load, memory use and free disk space in the Mac menu bar.</p>
 
-## Build on a Mac
+<p align="center">
+  <a href="https://www.harshith.com/macstats">Explore MacStats</a> · <a href="#build-and-run">Build and run</a> · <a href="#using-macstats">Using MacStats</a> · <a href="LICENSE">MIT license</a>
+</p>
 
-Open `Stats.xcodeproj` in Xcode, choose the **Glassline** scheme and run on **My Mac**. For a local Release build, run `make build` with Xcode selected. Find the app at `build/Build/Products/Release/Glassline.app`.
+<p align="center">
+  <img src=".github/pr-screenshots/macstats/macstats-light.png" width="265" alt="CPU panel in Light appearance with per-core activity and frequency">
+  <img src=".github/pr-screenshots/macstats/macstats-dark.png" width="265" alt="CPU panel in Dark appearance with the same menu bar controls">
+</p>
 
-This private build uses local ad hoc signing. Manual update checks open the [repository releases](https://github.com/harshith-vaddiparthy/glassline/releases). Automatic checks default to off and require a readable release feed.
+I built MacStats on top of [Stats](https://github.com/exelban/stats) and use it to keep an eye on my Mac during builds. You can use, modify and share it under the [MIT license](LICENSE). Choose the readings you want in the menu bar. Click a reading to see the history, the processes behind it, and the controls for that module. The CPU panels above show two separate samples with the process list hidden.
 
-## Requirements
+## Using MacStats
 
-Use Xcode 26 or later with the macOS SDK and Icon Composer. Xcode 27 enables interactive glass on macOS 27. Earlier macOS versions use AppKit fallback materials.
+### When a Mac feels slow
 
-## Features
-The menu bar modules report the following readings.
+1. Click **CPU**. Compare the current load with the history graph. A tall spike at the start of an export can drop away as soon as the work finishes.
+2. Check the per-core bars and the process list. The Activity Monitor button opens the macOS tool for a closer look.
+3. Click **RAM** to see how much memory applications, wired memory, and compressed memory occupy. Check memory pressure before deciding which apps to close.
 
- - CPU utilization
- - GPU utilization
- - Memory usage
- - Disk utilization
- - Network usage
- - Battery level
- - Fan's control (not maintained)
- - Sensors information (Temperature/Voltage/Power)
- - Bluetooth devices
- - Multiple time zone clock
+### Before a large export
 
-## FAQs
+Open **Disk** and check the destination volume’s free space. Watch read and write activity while the export runs. Click **Network** if you also want to see transfer rates during an upload.
 
-### How do you change the order of the menu bar icons?
-macOS decides the order of the menu bar items not `Glassline` - it may change after the first reboot after installing Glassline.
+### Set up your menu bar
 
-To change the order of any menu bar icon - macOS Mojave (version 10.14) and up.
+- Open a module and use the upper-right control to reach its settings. Switch modules on or off, select a percentage or graph, and drag widgets into your preferred order.
+- Choose **Combined modules** in Settings to group readings under one menu item. Open MacStats from Applications to get back to Settings.
+- Choose whether to start at login. Light, Dark, and Auto follow macOS. The panels use native AppKit Liquid Glass on macOS 26 and later. Older systems use standard AppKit materials.
 
-1. Hold down ⌘ (command key).
-2. Drag the icon to the desired position on the menu bar.
-3. Release ⌘ (command key)
+Other modules include GPU, battery, sensors, Bluetooth accessories and clocks. Available readings depend on the hardware and the permissions granted.
 
-### Glassline icons do not appear in the menu bar
-macOS 26 introduced a new privacy control under System Settings → Menu Bar. Apps must be explicitly allowed there to display menu bar items. If Glassline is running with at least one module active and one widget enabled, but none of its icons show up in the menu bar, this is almost certainly the cause. More details you can find [here](https://github.com/exelban/stats/issues/3120).
+## Build and run
 
-**Solution:** open **System Settings → Menu Bar** and toggle **Glassline** ON.
+Download the [source ZIP](https://github.com/harshith-vaddiparthy/MacStats/archive/refs/tags/v1.1.0.zip) and unpack it, or clone the repository below. You’ll need a Mac and Xcode 26 or later with Icon Composer. The main app targets macOS 12 or later. Xcode 27 enables interactive glass on macOS 27.
 
-### Desktop widgets not showing the data
-Due to a problem with high data load in the system process (`chronod`) responsible for communication between the app and widgets, communication is disabled by default on the Glassline side. To enable it, the `macOS widgets` option must be enabled in the Glassline settings. More details you can find [here](https://github.com/exelban/stats/issues/2733).
+```sh
+git clone https://github.com/harshith-vaddiparthy/MacStats.git
+cd MacStats
+make build
+open build/Build/Products/Release/MacStats.app
+```
 
-**Solution:** open **Glassline Settings** and toggle **macOS widgets** ON.
+For development, open [MacStats.xcodeproj](MacStats.xcodeproj), select the **MacStats** scheme and **My Mac**, then press **⌘R**. For everyday use, copy the built app into Applications before enabling launch at login.
 
-### Wi-Fi network name shows Unknown
-macOS requires Location Services permission to read the Wi-Fi network name. If access for Glassline is disabled, the network name may show as `Unknown` without a permission popup.
+The default build is signed locally. Manual update checks open [this repository’s releases](https://github.com/harshith-vaddiparthy/MacStats/releases). Automatic checks default to off.
 
-**Solution:** open **System Settings → Privacy & Security → Location Services**, make sure Location Services is enabled, and toggle **Glassline** ON. Then quit and reopen Glassline.
+## Test
 
-### Power usage
+```sh
+xcodebuild -project MacStats.xcodeproj -scheme MacStats -destination 'platform=macOS' test
+make test-smc
+python3 Kit/scripts/i18n.py
+python3 Kit/scripts/i18n.py scan
+```
 
-Turn off modules you rarely use. Sensors and Bluetooth can require more frequent hardware polling.
+## Troubleshooting
 
-### Fan control
+| Symptom | What to check |
+| --- | --- |
+| A reading is missing | Open Settings and check the module and its widgets. On macOS 26 or later, also check System Settings → Menu Bar → MacStats. |
+| Desktop widgets are blank | Enable macOS widgets in MacStats Settings. The app and extension need a matching app group. |
+| Wi-Fi name shows Unknown | Check System Settings → Privacy & Security → Location Services if you want the network name displayed. |
+| A temperature sensor is missing | The chip and Mac model determine which readings are available. A sensor can cover a cluster of cores. |
 
-Glassline includes the upstream legacy fan controls. The personal build is ad hoc signed. Privileged operations require a separately configured signed helper.
+## Data and permissions
 
-### Sensors show incorrect CPU/GPU core count
-CPU/GPU sensors are simply thermal zones (sensors) on the CPU/GPU. They have no relation to the number of cores or specific cores.
-For example, a CPU is typically divided into two clusters: efficiency and performance. Each cluster contains multiple temperature sensors, and Glassline simply displays these sensors. However, "CPU Efficient Core 1" does not represent the temperature of a single efficient core—it only indicates one of the temperature sensors within the efficiency core cluster.
-Additionally, with each new SoC, Apple changes the sensor keys. As a result, it takes time to determine which SMC values correspond to the appropriate sensors. If anyone knows how to accurately match the sensors for Apple Silicon, please contact me.
+MacStats stores its local readings under `~/Library/Application Support/MacStats` and preferences under `vc.harshith.macstats`. The System Stats remote integration and public IP lookup are optional. The legacy fan helper requires separate signing and authorization.
 
-### External services
+## Contributing
 
-The optional System Stats integration and public IP lookup are upstream features. Donation links support the original Stats project.
+Open an [issue](https://github.com/harshith-vaddiparthy/MacStats/issues) with your macOS version, chip, module and reproduction steps. For interface changes, include a screenshot in both appearances with any private details hidden. Run the checks above before sending a pull request.
+
+## Credits
+
+MacStats is derived from [Stats 3.1.5](https://github.com/exelban/stats/tree/v3.1.5), originally developed by Serhiy Mytrovtsiy and contributors. This edition adds native glass panels, a neutral chart palette and a layered gauge icon. The original copyright and permission notice are in [LICENSE](LICENSE). Release bundles also include the [LevelDB](Kit/lldb/LICENSE.txt) and [Snappy](Kit/lldb/Snappy-LICENSE.txt) notices.
 
 ## Supported languages
 - English

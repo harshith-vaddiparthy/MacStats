@@ -51,7 +51,7 @@ open class Reader<T: Codable>: NSObject, ReaderInternal_p {
     public var log: NextLog {
         NextLog.shared.copy(category: "\(String(describing: self))")
     }
-    private let valueQueue = DispatchQueue(label: "com.glassline.monitor.readerActiveQueue")
+    private let valueQueue = DispatchQueue(label: "vc.harshith.macstats.readerActiveQueue")
     private var _value: T?
     public var value: T? {
         get { self.valueQueue.sync { self._value } }
@@ -78,7 +78,7 @@ open class Reader<T: Codable>: NSObject, ReaderInternal_p {
     private var locked: Bool = true
     private var initlizalized: Bool = false
     
-    private let activeQueue = DispatchQueue(label: "com.glassline.monitor.readerActiveQueue")
+    private let activeQueue = DispatchQueue(label: "vc.harshith.macstats.readerActiveQueue")
     private var _active: Bool = false
     public var active: Bool {
         get { self.activeQueue.sync { self._active } }
@@ -86,11 +86,11 @@ open class Reader<T: Codable>: NSObject, ReaderInternal_p {
     }
     
     private var lastDBWrite: Date? = nil
-    private let historyQueue = DispatchQueue(label: "com.glassline.monitor.readerHistoryQueue")
+    private let historyQueue = DispatchQueue(label: "vc.harshith.macstats.readerHistoryQueue")
     private var lastHistoryRead: (uptime: TimeInterval, date: Date)? = nil
     
     private var alignGeneration: UInt = 0
-    private let alignQueue = DispatchQueue(label: "com.glassline.monitor.readerAlignQueue")
+    private let alignQueue = DispatchQueue(label: "vc.harshith.macstats.readerAlignQueue")
     
     public init(_ module: ModuleType, popup: Bool = false, preview: Bool = false, history: Bool = false, callback: @escaping (T?) -> Void = {_ in }) {
         self.popup = popup

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Glassline</string>
+	<string>MacStats</string>
 	<key>CFBundleExecutable</key>
 	<string>WidgetsExtension</string>
 	<key>CFBundleIdentifier</key>
@@ -11,9 +11,9 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
@@ -22,6 +22,6 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2024 Serhiy Mytrovtsiy. All rights reserved.</string>
 	<key>WidgetSuite</key>
-	<string>$(TeamIdentifierPrefix)com.glassline.monitor.widgets</string>
+	<string>$(TeamIdentifierPrefix)vc.harshith.macstats.widgets</string>
 </dict>
 </plist>

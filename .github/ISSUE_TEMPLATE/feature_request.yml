@@ -14,18 +14,18 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I searched [open issues](https://github.com/harshith-vaddiparthy/glassline/issues?q=is%3Aissue%20is%3Aopen) and found no existing request for this feature.
+        - label: I searched [open issues](https://github.com/harshith-vaddiparthy/MacStats/issues?q=is%3Aissue%20is%3Aopen) and found no existing request for this feature.
           required: true
-        - label: I searched [closed issues](https://github.com/harshith-vaddiparthy/glassline/issues?q=is%3Aissue%20is%3Aclosed) and found no previous request or decision covering this feature.
+        - label: I searched [closed issues](https://github.com/harshith-vaddiparthy/MacStats/issues?q=is%3Aissue%20is%3Aclosed) and found no previous request or decision covering this feature.
           required: true
-        - label: I read the [README and FAQ](https://github.com/exelban/stats#readme) and checked that the feature is not already available in the [latest release](https://github.com/harshith-vaddiparthy/glassline).
+        - label: I read the [README and FAQ](https://github.com/exelban/stats#readme) and checked that the feature is not already available in the [latest release](https://github.com/harshith-vaddiparthy/MacStats).
           required: true
 
   - type: textarea
     id: problem
     attributes:
       label: Problem or use case
-      description: Describe what you are trying to accomplish and how Glassline currently falls short.
+      description: Describe what you are trying to accomplish and how MacStats currently falls short.
     validations:
       required: true
 
@@ -33,7 +33,7 @@ body:
     id: solution
     attributes:
       label: Proposed feature
-      description: Describe the behavior you want, where it would appear in Glassline, and how it would solve the problem.
+      description: Describe the behavior you want, where it would appear in MacStats, and how it would solve the problem.
     validations:
       required: true
 

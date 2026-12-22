@@ -20,7 +20,7 @@ public class Reachability {
     
     private var isRunning = false
     private var reachability: SCNetworkReachability?
-    private let reachabilitySerialQueue = DispatchQueue(label: "com.glassline.monitor.ReachabilityQueue")
+    private let reachabilitySerialQueue = DispatchQueue(label: "vc.harshith.macstats.ReachabilityQueue")
     
     public init(start: Bool = false) {
         var zeroAddress = sockaddr()

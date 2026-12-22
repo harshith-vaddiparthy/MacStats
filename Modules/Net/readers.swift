@@ -101,7 +101,7 @@ extension CWChannel {
 
 internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationManagerDelegate {
     private var reachability: Reachability = Reachability(start: true)
-    private let variablesQueue = DispatchQueue(label: "com.glassline.monitor.NetworkUsageReader")
+    private let variablesQueue = DispatchQueue(label: "vc.harshith.macstats.NetworkUsageReader")
     private var _usage: Network_Usage = Network_Usage()
     public var usage: Network_Usage {
         get { self.variablesQueue.sync { self._usage } }
@@ -209,7 +209,7 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
     
     private var lastDetailsReadTS: Date = .distantPast
     
-    private let detailsQueue = DispatchQueue(label: "com.glassline.monitor.NetworkDetailsReader")
+    private let detailsQueue = DispatchQueue(label: "vc.harshith.macstats.NetworkDetailsReader")
     private var _detailsInProgress: Bool = false
     private var detailsInProgress: Bool {
         get { self.variablesQueue.sync { self._detailsInProgress } }
@@ -507,7 +507,7 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
             }
         }
         
-        if let prefs = SCPreferencesCreate(nil, "Glassline" as CFString, nil), let services = SCNetworkServiceCopyAll(prefs) as? [SCNetworkService] {
+        if let prefs = SCPreferencesCreate(nil, "MacStats" as CFString, nil), let services = SCNetworkServiceCopyAll(prefs) as? [SCNetworkService] {
             for service in services {
                 if let interface = SCNetworkServiceGetInterface(service), let name = SCNetworkInterfaceGetBSDName(interface), name as String == interfaceID,
                    let serviceID = SCNetworkServiceGetServiceID(service) {
@@ -968,7 +968,7 @@ internal class ConnectivityReaderWrapper {
 
 // inspired by https://github.com/samiyr/SwiftyPing
 internal class ConnectivityReader: Reader<Network_Connectivity> {
-    private let variablesQueue = DispatchQueue(label: "com.glassline.monitor.ConnectivityReaderQueue")
+    private let variablesQueue = DispatchQueue(label: "vc.harshith.macstats.ConnectivityReaderQueue")
     
     private var httpTask: URLSessionDataTask?
     private var generation: UInt = 0

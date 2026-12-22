@@ -64,7 +64,7 @@ public struct GPU_Info: Codable {
 }
 
 public class GPUs: Codable, RemoteType, HistoryValues {
-    private var queue: DispatchQueue = DispatchQueue(label: "com.glassline.monitor.GPU.SynchronizedArray")
+    private var queue: DispatchQueue = DispatchQueue(label: "vc.harshith.macstats.GPU.SynchronizedArray")
     
     private var _list: [GPU_Info] = []
     public var list: [GPU_Info] {

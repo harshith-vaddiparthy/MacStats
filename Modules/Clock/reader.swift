@@ -15,8 +15,8 @@ import Kit
 internal class ClockReader: Reader<Date> {
     private let title: String = ModuleType.clock.stringValue
     
-    private let queue = DispatchQueue(label: "com.glassline.monitor.Clock.ntp.sync", qos: .default)
-    private let requestQueue = DispatchQueue(label: "com.glassline.monitor.Clock.ntp.request", qos: .utility)
+    private let queue = DispatchQueue(label: "vc.harshith.macstats.Clock.ntp.sync", qos: .default)
+    private let requestQueue = DispatchQueue(label: "vc.harshith.macstats.Clock.ntp.request", qos: .utility)
     private var _offset: TimeInterval = 0
     private var offset: TimeInterval {
         get { self.queue.sync { self._offset } }

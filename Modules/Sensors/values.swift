@@ -69,7 +69,7 @@ public protocol Sensor_p {
 }
 
 public class Sensors_List: Codable, RemoteType {
-    private var queue: DispatchQueue = DispatchQueue(label: "com.glassline.monitor.Sensors.SynchronizedArray", attributes: .concurrent)
+    private var queue: DispatchQueue = DispatchQueue(label: "vc.harshith.macstats.Sensors.SynchronizedArray", attributes: .concurrent)
     
     private var list: [Sensor_p] = []
     public var sensors: [Sensor_p] {

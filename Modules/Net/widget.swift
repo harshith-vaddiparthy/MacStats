@@ -19,7 +19,7 @@ public struct Network_entry: TimelineEntry {
     public static var snapshot: Network_entry = Network_entry(value: Network_Usage(
         bandwidth: Bandwidth(upload: 1_238_400, download: 18_732_000),
         raddr: Network_addr(v4: "192.168.0.1"),
-        interface: Network_interface(displayName: "Glassline"),
+        interface: Network_interface(displayName: "MacStats"),
         status: true
     ), isPreview: true)
     

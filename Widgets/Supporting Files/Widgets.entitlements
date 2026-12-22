@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>$(TeamIdentifierPrefix)com.glassline.monitor.widgets</string>
+		<string>$(TeamIdentifierPrefix)vc.harshith.macstats.widgets</string>
 	</array>
 </dict>
 </plist>
