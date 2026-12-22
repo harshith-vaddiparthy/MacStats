@@ -13,10 +13,6 @@ import Cocoa
 import Kit
 
 class ApplicationSettings: NSStackView {
-    private var updateIntervalValue: String {
-        Store.shared.string(key: "update-interval", defaultValue: AppUpdateInterval.never.rawValue)
-    }
-    
     private var temperatureUnitsValue: String {
         get { Store.shared.string(key: "temperature_units", defaultValue: "system") }
         set { Store.shared.set(key: "temperature_units", value: newValue) }
@@ -63,10 +59,8 @@ class ApplicationSettings: NSStackView {
         set { Store.shared.set(key: "keep_menubar_positions", value: newValue) }
     }
     
-    private var updateSelector: NSPopUpButton?
     private var startAtLoginBtn: NSSwitch?
     private var remoteControlBtn: NSSwitch?
-    private var remoteUpdatesBtn: NSSwitch?
     
     private var combinedModulesView: PreferencesSection?
     private var fanHelperView: PreferencesSection?
@@ -101,18 +95,12 @@ class ApplicationSettings: NSStackView {
         
         scrollView.stackView.addArrangedSubview(self.informationView())
         
-        self.updateSelector = self.selectView(
-            action: #selector(self.toggleUpdateInterval),
-            items: AppUpdateIntervals,
-            selected: self.updateIntervalValue
-        )
         self.startAtLoginBtn = self.switchView(
             action: #selector(self.toggleLaunchAtLogin),
             state: LaunchAtLogin.isEnabled
         )
         
         scrollView.stackView.addArrangedSubview(PreferencesSection([
-            PreferencesRow(localizedString("Check for updates"), component: self.updateSelector!),
             PreferencesRow(localizedString("Temperature"), component: self.selectView(
                 action: #selector(self.toggleTemperatureUnits),
                 items: TemperatureUnits,
@@ -174,10 +162,6 @@ class ApplicationSettings: NSStackView {
             action: #selector(self.toggleRemoteControlState),
             state: SystemStats.shared.control
         )
-        self.remoteUpdatesBtn = self.switchView(
-            action: #selector(self.toggleRemoteUpdateState),
-            state: SystemStats.shared.update
-        )
         self.planField = self.textView(SystemStats.shared.plan?.rawValue.capitalized ?? "Free")
         self.remoteView = PreferencesSection(title: "System Stats", [
             PreferencesRow(localizedString("Authorization"), component: self.buttonView(#selector(self.loginToRemote), text: localizedString("Sign in"))),
@@ -191,12 +175,11 @@ class ApplicationSettings: NSStackView {
                 #selector(self.selectRemoteMonitoringModules), text: localizedString("Modules")
             )),
             PreferencesRow(localizedString("Control"), component: self.remoteControlBtn!),
-            PreferencesRow(localizedString("Update"), component: self.remoteUpdatesBtn!),
             PreferencesRow(component: self.buttonView(#selector(self.logoutFromRemote), text: localizedString("Sign out"))),
             PreferencesRow(component: self.buttonView(#selector(self.deregisterFromRemote), text: localizedString("Deregister")))
         ])
         scrollView.stackView.addArrangedSubview(self.remoteView!)
-        for row in 1...8 {
+        for row in 1...7 {
             self.remoteView?.setRowVisibility(row, newState: false)
         }
         
@@ -274,16 +257,6 @@ class ApplicationSettings: NSStackView {
         
         self.planField?.stringValue = SystemStats.shared.plan?.rawValue.capitalized ?? "Free"
         self.setRemoteSettings(SystemStats.shared.isAuthorized)
-        
-        var idx = self.updateSelector?.indexOfSelectedItem ?? 0
-        if let items = self.updateSelector?.menu?.items {
-            for (i, item) in items.enumerated() {
-                if let obj = item.representedObject as? String, obj == self.updateIntervalValue {
-                    idx = i
-                }
-            }
-        }
-        self.updateSelector?.selectItem(at: idx)
     }
     
     private func informationView() -> NSView {
@@ -318,20 +291,19 @@ class ApplicationSettings: NSStackView {
         statsVersion.isSelectable = true
         statsVersion.toolTip = "\(localizedString("Build number")) \(buildNumber)"
         
-        let updateButton: NSButton = NSButton()
-        updateButton.title = localizedString("Check for update")
+        let updates = NSButton(title: localizedString("Check for update"), target: self, action: #selector(self.updateAction))
+        let privacy = NSButton(title: localizedString("Privacy"), target: self, action: #selector(self.openPrivacy))
+        let links = NSStackView(views: [updates, privacy])
+        links.spacing = 8
         if #available(macOS 26.0, *) {
-            updateButton.bezelStyle = .glass
-        } else {
-            updateButton.bezelStyle = .rounded
+            updates.bezelStyle = .glass
+            privacy.bezelStyle = .glass
         }
-        updateButton.target = self
-        updateButton.action = #selector(self.updateAction)
         
         container.addRow(with: [iconView])
         container.addRow(with: [statsName])
         container.addRow(with: [statsVersion])
-        container.addRow(with: [updateButton])
+        container.addRow(with: [links])
         
         container.row(at: 1).height = 22
         container.row(at: 2).height = 20
@@ -350,9 +322,10 @@ class ApplicationSettings: NSStackView {
         }
     }
     
-    @objc private func toggleUpdateInterval(_ sender: NSMenuItem) {
-        guard let key = sender.representedObject as? String else { return }
-        Store.shared.set(key: "update-interval", value: key)
+    @objc private func openPrivacy() {
+        if let policy = URL(string: "https://macstats.harshith.com/privacy.html") {
+            NSWorkspace.shared.open(policy)
+        }
     }
     
     @objc private func toggleTemperatureUnits(_ sender: NSMenuItem) {
@@ -371,6 +344,7 @@ class ApplicationSettings: NSStackView {
     
     @objc private func toggleLaunchAtLogin(_ sender: NSButton) {
         LaunchAtLogin.isEnabled = sender.state == NSControl.StateValue.on
+        sender.state = LaunchAtLogin.isEnabled ? .on : .off
         if !Store.shared.exist(key: "runAtLoginInitialized") {
             Store.shared.set(key: "runAtLoginInitialized", value: true)
         }
@@ -586,9 +560,6 @@ class ApplicationSettings: NSStackView {
             SystemStats.shared.control = false
         }
     }
-    @objc private func toggleRemoteUpdateState(_ sender: NSButton) {
-        SystemStats.shared.update = sender.state == NSControl.StateValue.on
-    }
     
     @objc private func handleRemoteState(_ notification: Notification) {
         guard let auth = notification.userInfo?["auth"] as? Bool else { return }
@@ -618,7 +589,7 @@ class ApplicationSettings: NSStackView {
     
     private func setRemoteSettings(_ auth: Bool) {
         DispatchQueue.main.async {
-            for row in 1...8 {
+            for row in 1...7 {
                 self.remoteView?.setRowVisibility(row, newState: auth)
             }
             self.remoteView?.setRowVisibility(0, newState: !auth)

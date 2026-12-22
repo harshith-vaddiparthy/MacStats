@@ -57,7 +57,7 @@ internal class Popup: PopupWrapper {
     private var publicIPv6Field: ValueField? = nil
     private var publicIPv4View: NSView? = nil
     private var publicIPv6View: NSView? = nil
-    private var publicIPState: Bool = true
+    private var publicIPState: Bool = false
     private var emojiCCState: Bool = true
     
     private var processesView: NSView? = nil
@@ -192,6 +192,7 @@ internal class Popup: PopupWrapper {
     }
     
     public override func appear() {
+        self.syncAddressVisibility()
         self.replay(self.processesCache, render: self.renderProcesses)
         self.replay(self.usageCache, render: self.renderUsage)
         self.replay(self.connectivityCache, render: self.renderConnectivity)
@@ -846,18 +847,24 @@ internal class Popup: PopupWrapper {
         self.display()
     }
     @objc private func togglePublicIP(_ sender: NSControl) {
-        self.publicIPState = controlState(sender)
-        Store.shared.set(key: "\(self.title)_publicIP", value: self.publicIPState)
-        
-        DispatchQueue.main.async(execute: {
-            if !self.publicIPState {
-                self.addressView?.removeFromSuperview()
-            } else if let view = self.addressView {
-                self.insertArrangedSubview(view, at: 4)
-            }
-            self.resizeToFitContent()
-        })
+        Store.shared.set(key: "\(self.title)_publicIP", value: controlState(sender))
+        self.syncAddressVisibility()
+        NotificationCenter.default.post(name: .refreshPublicIP, object: nil)
     }
+
+    private func syncAddressVisibility() {
+        let enabled = Store.shared.bool(key: "\(self.title)_publicIP", defaultValue: false)
+        guard enabled != self.publicIPState else { return }
+        self.publicIPState = enabled
+        guard let view = self.addressView, self.contentLoaded else { return }
+        if enabled {
+            self.insertArrangedSubview(view, at: min(5, self.arrangedSubviews.count))
+        } else {
+            view.removeFromSuperview()
+        }
+        self.resizeToFitContent()
+    }
+
     @objc private func toggleFixedScale(_ newValue: Int) {
         self.chart?.setScale(self.chartScale, Double(self.chartFixedScaleSize.toBytes(newValue)))
         Store.shared.set(key: "\(self.title)_chartFixedScale", value: newValue)

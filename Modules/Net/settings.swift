@@ -70,7 +70,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
     private var connectivityHTTPHost: String = "https://google.com"
     private var updateConnectivityIntervalValue: Int = 1
     private var connectivityMode: ConnectivityReader.ConnectivityMode = .icmp
-    private var publicIPState: Bool = true
+    private var publicIPState: Bool = false
     private var publicIPRefreshInterval: String = "never"
     private var baseValue: String = "byte"
     private var speedUnitValue: String = NetworkSpeedUnitAuto
@@ -239,7 +239,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
                 action: #selector(self.changeConnectivityMode),
                 items: [
                     KeyValue_t(key: "icmp", value: "ICMP"),
-                    KeyValue_t(key: "http", value: "HTTP")
+                    KeyValue_t(key: "http", value: "HTTPS")
                 ],
                 selected: self.connectivityMode.rawValue
             )),
@@ -363,6 +363,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
         self.publicIPState = controlState(sender)
         Store.shared.set(key: "\(self.title)_publicIP", value: self.publicIPState)
         self.section?.setRowVisibility(6, newState: self.publicIPState)
+        NotificationCenter.default.post(name: .refreshPublicIP, object: nil)
     }
     @objc private func toggleRefreshIPInterval(_ sender: NSMenuItem) {
         guard let key = sender.representedObject as? String else { return }

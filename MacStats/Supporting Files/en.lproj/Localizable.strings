@@ -105,21 +105,21 @@
 
 // Setup
 "Stats Setup" = "MacStats Setup";
-"Previous" = "Previous";
+"Previous" = "Back";
 "Previous page" = "Previous page";
-"Next" = "Next";
+"Next" = "Continue";
 "Next page" = "Next page";
 "Finish" = "Finish";
 "Finish setup" = "Finish setup";
 "Welcome to Stats" = "Welcome to MacStats";
-"welcome_message" = "Check CPU, memory and disk usage from your Mac’s menu bar.";
-"Select preset" = "Select preset";
-"select_preset_message" = "Choose a starting set of modules. You can customize everything later in the Settings.";
+"welcome_message" = "Click a widget in the menu bar for details.\nClick ⌘ in the pop-up to change its settings.";
+"Select preset" = "Menu bar widgets";
+"select_preset_message" = "Choose a layout for your menu bar. You can change any widget later in Settings.";
 "Default" = "Default";
 "Basic" = "Basic";
 "Recommended" = "Recommended";
 "Extended" = "Extended";
-"Start the application automatically when starting your Mac" = "Start the application automatically when starting your Mac";
+"Start the application automatically when starting your Mac" = "Open MacStats when I log in";
 "Do not start the application automatically when starting your Mac" = "Do not start the application automatically when starting your Mac";
 "Do everything silently in the background (recommended)" = "Do everything silently in the background (recommended)";
 "Check for a new version on startup" = "Check for a new version on startup";
@@ -127,8 +127,8 @@
 "Check for a new version every week (once a week)" = "Check for a new version every week (once a week)";
 "Check for a new version every month (once a month)" = "Check for a new version every month (once a month)";
 "Never check for updates (not recommended)" = "Never check for updates (not recommended)";
-"The configuration is completed" = "The configuration is completed";
-"finish_setup_message" = "MacStats is ready.\nThe links below support the original Stats project.";
+"The configuration is completed" = "Your menu bar is ready";
+"finish_setup_message" = "You can change your widgets in Settings.";
 
 // Alerts
 "New version available" = "New version available";

@@ -92,6 +92,10 @@ prepare-dmg:
 	"$(DMGBUILD)" -s Kit/scripts/dmg-settings.py -D app="$(DMG_APP)" "$(APP)" "$(APP).dmg"
 	hdiutil verify "$(APP).dmg"
 
+.PHONY: verify-distribution
+verify-distribution:
+	bash Kit/scripts/verify-distribution.sh "$(APP).dmg"
+
 prepare-dSYM:
 	echo "Zipping dSYMs..."
 	cd $(BUILD_PATH)/MacStats.xcarchive/dSYMs && zip -r $(PWD)/dSYMs.zip .

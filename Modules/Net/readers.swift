@@ -182,7 +182,7 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
         get { Store.shared.bool(key: "Network_VPNMode", defaultValue: false) }
     }
     private var publicIPState: Bool {
-        get { Store.shared.bool(key: "Network_publicIP", defaultValue: true) }
+        get { Store.shared.bool(key: "Network_publicIP", defaultValue: false) }
     }
     
     private var usageResetInterval: AppUpdateInterval? {
@@ -670,8 +670,8 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
         }
         
         DispatchQueue.global(qos: .userInitiated).async {
-            let response = syncShell("curl -s -4 https://ip.mac-stats.com")
-            if !response.isEmpty, let data = response.data(using: .utf8),
+            let response = syncShell("curl -fsS -4 --max-time 8 https://ip.mac-stats.com")
+            if self.publicIPState, !response.isEmpty, let data = response.data(using: .utf8),
                let addr = try? JSONDecoder().decode(Addr_s.self, from: data) {
                 if let ip = addr.ipv4, self.isIPv4(ip) {
                     self.usage.raddr.v4 = ip
@@ -682,8 +682,8 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
             }
         }
         DispatchQueue.global(qos: .userInitiated).async {
-            let response = syncShell("curl -s -6 https://ip.mac-stats.com")
-            if !response.isEmpty, let data = response.data(using: .utf8),
+            let response = syncShell("curl -fsS -6 --max-time 8 https://ip.mac-stats.com")
+            if self.publicIPState, !response.isEmpty, let data = response.data(using: .utf8),
                let addr = try? JSONDecoder().decode(Addr_s.self, from: data) {
                 if let ip = addr.ipv6, !self.isIPv4(ip) {
                     self.usage.raddr.v6 = ip
@@ -740,6 +740,8 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
     @objc func refreshPublicIP() {
         self.usage.raddr.v4 = nil
         self.usage.raddr.v6 = nil
+        self.usage.raddr.countryCode = nil
+        guard self.publicIPState else { return }
         
         DispatchQueue.global(qos: .background).async {
             self.getPublicIP()
@@ -1138,8 +1140,16 @@ internal class ConnectivityReader: Reader<Network_Connectivity> {
         guard !self.isPinging else { return }
         self.isPinging = true
         
-        let urlString = self.HTTPHost.hasPrefix("http://") || self.HTTPHost.hasPrefix("https://") ? self.HTTPHost : "https://\(self.HTTPHost)"
-        guard let url = URL(string: urlString) else {
+        let host = self.HTTPHost.trimmingCharacters(in: .whitespacesAndNewlines)
+        let urlString = host.contains("://") ? host : "https://\(host)"
+        guard var components = URLComponents(string: urlString), components.host?.isEmpty == false,
+              let scheme = components.scheme?.lowercased(), ["https", "http"].contains(scheme) else {
+            self.status = false
+            self.isPinging = false
+            return
+        }
+        components.scheme = "https"
+        guard let url = components.url else {
             self.status = false
             self.isPinging = false
             return

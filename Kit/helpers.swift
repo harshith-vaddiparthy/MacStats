@@ -35,6 +35,8 @@ public struct LaunchAtLogin {
         set {
             if #available(macOS 13, *) {
                 isEnabledNext = newValue
+                // An explicit choice on modern macOS takes precedence over the old login helper.
+                Store.shared.set(key: "LaunchAtLoginNext", value: true)
             } else {
                 isEnabledLegacy = newValue
             }
@@ -46,7 +48,7 @@ public struct LaunchAtLogin {
             guard let jobs = (LaunchAtLogin.self as DeprecationWarningWorkaround.Type).jobsDict else {
                 return false
             }
-            let job = jobs.first { $0["Label"] as! String == id }
+            let job = jobs.first { $0["Label"] as? String == id }
             return job?["OnDemand"] as? Bool ?? false
         }
         set {
@@ -59,12 +61,10 @@ public struct LaunchAtLogin {
         get { SMAppService.mainApp.status == .enabled }
         set {
             do {
-                if newValue {
-                    if SMAppService.mainApp.status == .enabled {
-                        try? SMAppService.mainApp.unregister()
-                    }
+                let status = SMAppService.mainApp.status
+                if newValue && status != .enabled && status != .requiresApproval {
                     try SMAppService.mainApp.register()
-                } else {
+                } else if !newValue && (status == .enabled || status == .requiresApproval) {
                     try SMAppService.mainApp.unregister()
                 }
             } catch {
@@ -78,10 +78,13 @@ public struct LaunchAtLogin {
             return
         }
         
+        if isEnabledLegacy {
+            isEnabledNext = true
+            guard isEnabledNext || SMAppService.mainApp.status == .requiresApproval else { return }
+            isEnabledLegacy = false
+            try? SMAppService.loginItem(identifier: id).unregister()
+        }
         Store.shared.set(key: "LaunchAtLoginNext", value: true)
-        isEnabledNext = isEnabledLegacy
-        isEnabledLegacy = false
-        try? SMAppService.loginItem(identifier: id).unregister()
     }
 }
 
