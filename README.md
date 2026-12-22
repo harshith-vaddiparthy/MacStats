@@ -19,7 +19,7 @@ I built MacStats on top of [Stats](https://github.com/exelban/stats) and use it 
 
 ## Install MacStats
 
-The [MacStats 1.1.0 disk image](https://github.com/harshith-vaddiparthy/MacStats/releases/download/v1.1.0/MacStats-1.1.0.dmg) contains a universal build for Apple silicon and Intel. Open the DMG, drag MacStats onto Applications, eject the disk image and open the app from Applications.
+The [MacStats 1.1.0 disk image](https://github.com/harshith-vaddiparthy/MacStats/releases/download/v1.1.0/MacStats.dmg) contains a universal build for Apple silicon and Intel. Open the DMG, drag MacStats onto Applications, eject the disk image and open the app from Applications.
 
 This build is locally signed and lacks Apple notarization. Gatekeeper rejected it during verification. If macOS blocks launch, [build from source](#build-and-run).
 
