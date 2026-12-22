@@ -2179,6 +2179,14 @@ public final class SystemWidgetUpdates {
         }
     }
     
+    // Serialize privacy revocation with delayed writes so an old sample cannot reappear.
+    public func discard(key: String, kind: String, defaults: UserDefaults) {
+        self.queue.async {
+            self.pending.removeValue(forKey: key)
+            defaults.removeObject(forKey: key)
+            WidgetCenter.shared.reloadTimelines(ofKind: kind)
+        }
+    }
     private func activeKinds(_ kinds: [String], defaults: UserDefaults) -> [String] {
         kinds.filter { self.configuredKinds.contains($0) || SystemWidgetUpdates.isWidgetActive(defaults, [$0]) }
     }

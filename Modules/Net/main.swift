@@ -78,8 +78,8 @@ enum WiFiLocationAuthorization: String, Codable {
 public struct Network_Usage: Codable, RemoteType, HistoryValues {
     static var publicIPEnabled: Bool { Store.shared.bool(key: "Network_publicIP", defaultValue: false) }
     // Readers can replay a cached sample before their setup method runs.
-    func respectingPublicIPChoice() -> Network_Usage {
-        guard !Self.publicIPEnabled else { return self }
+    func respectingPublicIPChoice(_ enabled: Bool = Self.publicIPEnabled) -> Network_Usage {
+        guard !enabled else { return self }
         var sample = self
         sample.raddr = Network_addr()
         return sample
@@ -199,6 +199,7 @@ public class Network: Module {
             notifications: self.notificationsView,
             preview: self.previewView
         )
+        self.syncWidgetPrivacy()
         guard self.available else { return }
         
         self.usageReader = UsageReader(.network, history: true) { [weak self] value in
@@ -247,6 +248,7 @@ public class Network: Module {
             self?.connectivityReader?.setInterval(value)
         }
         self.settingsView.publicIPRefreshIntervalCallback = { [weak self] in
+            self?.syncWidgetPrivacy()
             self?.setIPUpdater()
         }
         
@@ -367,7 +369,7 @@ public class Network: Module {
         }
         
         if self.systemWidgetsUpdatesState {
-            SystemWidgetUpdates.shared.update(value, key: "Network@UsageReader", kinds: [Network_entry.kind], defaults: self.userDefaults)
+            SystemWidgetUpdates.shared.update(value, key: Network_entry.cacheKey, kinds: [Network_entry.kind], defaults: self.userDefaults)
         }
     }
     
@@ -388,6 +390,16 @@ public class Network: Module {
         }
     }
     
+    private func syncWidgetPrivacy() {
+        guard let defaults = self.userDefaults else { return }
+        let enabled = Network_Usage.publicIPEnabled
+        let oldChoice = defaults.object(forKey: Network_entry.sharingKey) as? Bool
+        guard oldChoice != enabled else { return }
+        defaults.set(enabled, forKey: Network_entry.sharingKey)
+        if !enabled {
+            SystemWidgetUpdates.shared.discard(key: Network_entry.cacheKey, kind: Network_entry.kind, defaults: defaults)
+        }
+    }
     private func setIPUpdater() {
         self.ipUpdater.invalidate()
         guard Network_Usage.publicIPEnabled else { return }
