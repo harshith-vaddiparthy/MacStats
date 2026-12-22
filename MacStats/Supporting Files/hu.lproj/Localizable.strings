@@ -37,7 +37,6 @@
 "Graphics" = "Grafika";
 "Close" = "Bezár";
 "Download" = "Letöltés";
-"Install" = "Telepítés";
 "Cancel" = "Mégsem";
 "Unavailable" = "Nem elérhető";
 "Yes" = "Igen";
@@ -120,26 +119,14 @@
 "Recommended" = "Ajánlott"; // gemma4:31b
 "Extended" = "Bővített"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Az alkalmazás indítása a rendszer indulásakor";
-"Do not start the application automatically when starting your Mac" = "Ne indítsa az alkalmazást a rendszer indulásakor";
-"Do everything silently in the background (recommended)" = "Végezzen mindent csendben a háttérben (ajánlott)";
-"Check for a new version on startup" = "Új verzió keresése indításkor";
-"Check for a new version every day (once a day)" = "Új verzió keresése minden nap (napi egyszer)";
-"Check for a new version every week (once a week)" = "Új verzió keresése minden héten (heti egyszer)";
-"Check for a new version every month (once a month)" = "Új verzió keresése minden hónapban (havi egyszer)";
-"Never check for updates (not recommended)" = "Ne keressen frissítéseket (nem ajánlott)";
 "The configuration is completed" = "A konfiguráció befejezve";
-"finish_setup_message" = "Minden beállítva!\nA MacStats egy nyílt forráskódú eszköz, ami ingyenes és az is marad.\nHa hasznosnak találod, támogathatod a fejlesztését, mindig nagyra értékeljük!";
 
 // Alerts
-"New version available" = "Új verzió érhető el";
-"Click to install the new version of Stats" = "Kattintson a MacStats új verziójának telepítéséhez";
-"Successfully updated" = "Sikeres frissítés";
-"Stats was updated to v" = "A MacStats sikeresen frissítve lett a(z) v%0 verzióra";
 "Reset settings text" = "Minden alkalmazásbeállítás alaphelyzetbe fog állni, és az alkalmazás újra fog indulni. Biztosan ezt szeretné?";
 "Deregister text" = "A gépet törlik a System Stats regisztrációjából, és kijelentkeztetik. Biztosan szeretné ezt megtenni?"; // gemma4:31b-it-qat
-"Support text" = "Köszönjük, hogy használja a MacStats-t!\n\n A nyílt forráskódú projekt fenntartása és fejlesztése időt és erőforrásokat igényel. Az Ön támogatása segít nekünk abban, hogy továbbra is ingyenes és megbízható alkalmazást nyújtsunk mindenkinek.\n\nHa hasznosnak találja a MacStats-t, kérjük, fontolja meg, hogy hozzájáruljon. Minden kis aprócska összeg segít!";
 
 // Settings
+"Privacy" = "Adatvédelem";
 "Open Activity Monitor" = "Tevékenységfigyelő megnyitása";
 "Report a bug" = "Probléma jelentése";
 "Support the application" = "Támogasd az alkalmazás fejlesztését";
@@ -154,7 +141,6 @@
 "Close module settings" = "Modulbeállítások bezárása"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Frissítések keresése";
 "At start" = "Induláskor";
 "Once per day" = "Naponta";
 "Once per week" = "Hetente";
@@ -197,14 +183,9 @@
 "Display" = "Kijelző"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "A MacStats legújabb verziója van telepítve";
-"Downloading..." = "Letöltés...";
-"Installing..." = "Telepítés..."; // qwen3.8:27b
 "Updating..." = "Frissítés..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats automatikusan újraindul"; // qwen3.8:27b
 "Current version: " = "Jelenlegi verzió:  ";
 "Latest version: " = "Legújabb verzió:    ";
-"Changelog" = "Változások"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Szín";
@@ -568,7 +549,6 @@
 "Monitoring" = "Figyelés"; // qwen3.8:27b
 "Modules" = "Modulok";
 "Control" = "Vezérlés"; // qwen3.8:27b
-"Update" = "Frissítés"; // qwen3.8:27b
 "Sign in" = "Bejelentkezés"; // qwen3.8:27b
 "Sign out" = "Kijelentkezés"; // qwen3.8:27b
 "Deregister" = "Regisztráció törlése"; // qwen3.8:27b

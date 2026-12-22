@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | MacStats</title>
+    <meta name="description" content="How MacStats stores system readings, what the network monitor sends, and how to control optional connections." />
+    <link rel="canonical" href="https://macstats.harshith.com/privacy.html" />
+    <link rel="icon" href="icon.png" type="image/png" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="mast shell">
+      <a class="brand" href="./"><img src="icon.png" width="42" height="42" alt="" />MacStats</a>
+      <a class="plain-action" href="./">Back to the app</a>
+    </header>
+    <main class="shell article">
+      <h1>Privacy in MacStats</h1>
+      <p>For MacStats 1.2, published <time datetime="2026-12-22">22 December 2026</time>. MacStats is an independent, open-source macOS app maintained by Harshith Vaddiparthy. You don’t need an account for the menu bar monitor.</p>
+      <h2>On this website</h2>
+      <p>The demo uses sample readings rendered by the app. It can’t see your Mac’s activity. These pages use no analytics scripts, advertising cookies or third-party fonts. GitHub hosts the website and downloads and processes requests under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
+      <h2>On your Mac</h2>
+      <p>Depending on the modules you enable, MacStats reads system usage, hardware and battery information, running processes, storage and network details. It stores preferences on your Mac and uses a local database for readings and history. Desktop widgets can share readings with the app through a local app group.</p>
+      <p>You can turn off individual modules in Settings. You can also revoke access in System Settings under Privacy &amp; Security. Bluetooth is used for accessory readings, location for protected Wi-Fi details and Calendar automation to open the selected date. Some features won’t work without the corresponding permission.</p>
+      <h2>Network checks</h2>
+      <p>When the Network module runs, it can check reachability and latency by contacting a configured host. The default is an ICMP check to 1.1.1.1. You can choose an HTTPS endpoint instead. Version 1.2 pauses checks for saved plain HTTP URLs. Enter a working HTTPS URL in Network settings to resume, or clear the connectivity host to stop the check. The destination can see your IP address.</p>
+      <p>Public IP lookup is off by default in 1.2. If enabled, it contacts <code>ip.mac-stats.com</code> for your public address and country code. Earlier builds had this on by default. Check the setting if you are upgrading, as saved choices are retained.</p>
+      <h2>Optional remote features</h2>
+      <p>Signing in to <a href="https://www.system-stats.com/">System Stats</a> connects to a separate service operated by the original project. It receives account and device information including a device identifier, hardware details and app version. Monitoring can send readings from the selected modules. Remote control is a separate option. You can disable these options, deregister the Mac and sign out in Settings.</p>
+      <p>MacStats doesn’t control the retention practices of external services. Contact the relevant operator for account or server-side deletion requests. Checking for updates opens GitHub Releases in your browser. The app doesn’t install updates in the background.</p>
+      <h2>Removing local data</h2>
+      <p>Reset settings in the app to clear its preferences. To remove the local history, quit MacStats and move its folder at <code>~/Library/Application Support/MacStats</code> to the Trash. Removing the app alone may leave preferences, cached data or history on your Mac.</p>
+      <h2>Questions</h2>
+      <p>For privacy questions, contact <a href="mailto:hi@harshith.com">hi@harshith.com</a>. Don’t post serial numbers, addresses or private process lists in public issue reports.</p>
+    </main>
+  </body>
+</html>

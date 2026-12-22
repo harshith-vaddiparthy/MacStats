@@ -76,6 +76,14 @@ enum WiFiLocationAuthorization: String, Codable {
 }
 
 public struct Network_Usage: Codable, RemoteType, HistoryValues {
+    static var publicIPEnabled: Bool { Store.shared.bool(key: "Network_publicIP", defaultValue: false) }
+    // Readers can replay a cached sample before their setup method runs.
+    func respectingPublicIPChoice(_ enabled: Bool = Self.publicIPEnabled) -> Network_Usage {
+        guard !enabled else { return self }
+        var sample = self
+        sample.raddr = Network_addr()
+        return sample
+    }
     var bandwidth: Bandwidth = Bandwidth()
     var total: Bandwidth = Bandwidth()
     var lastReset: Date? = Date()
@@ -111,7 +119,8 @@ public struct Network_Usage: Codable, RemoteType, HistoryValues {
     }
     
     public func remote() -> String? {
-        let addr = "\(self.laddr.v4 ?? ""),\(self.laddr.v6 ?? ""),\(self.raddr.v4 ?? ""),\(self.raddr.v6 ?? "")"
+        let publicAddress = self.respectingPublicIPChoice().raddr
+        let addr = "\(self.laddr.v4 ?? ""),\(self.laddr.v6 ?? ""),\(publicAddress.v4 ?? ""),\(publicAddress.v6 ?? "")"
         let string = "1,\(self.interface?.BSDName ?? ""),1,\(self.bandwidth.download),\(self.bandwidth.upload),\(addr)$"
         return string
     }
@@ -190,6 +199,7 @@ public class Network: Module {
             notifications: self.notificationsView,
             preview: self.previewView
         )
+        self.syncWidgetPrivacy()
         guard self.available else { return }
         
         self.usageReader = UsageReader(.network, history: true) { [weak self] value in
@@ -229,14 +239,16 @@ public class Network: Module {
         self.settingsView.connectivityHostCallback = { [weak self] isDisabled in
             self?.connectivityReader?.closeConn()
             if isDisabled {
-                self?.popupView.resetConnectivityView()
-                self?.connectivityCallback(Network_Connectivity(status: false))
+                self?.popupView.connectivityCallback(nil)
+                self?.previewView.connectivityCallback(nil)
+                self?.menuBar.widgets.forEach { ($0.item as? DotWidget)?.setValue(.systemGray) }
             }
         }
         self.settingsView.setInterval = { [weak self] value in
             self?.connectivityReader?.setInterval(value)
         }
         self.settingsView.publicIPRefreshIntervalCallback = { [weak self] in
+            self?.syncWidgetPrivacy()
             self?.setIPUpdater()
         }
         
@@ -257,7 +269,7 @@ public class Network: Module {
     }
     
     private func usageCallback(_ raw: Network_Usage?) {
-        guard let value = raw, self.enabled else { return }
+        guard let value = raw?.respectingPublicIPChoice(), self.enabled else { return }
         
         self.popupView.usageCallback(value)
         self.portalView.usageCallback(value)
@@ -357,7 +369,7 @@ public class Network: Module {
         }
         
         if self.systemWidgetsUpdatesState {
-            SystemWidgetUpdates.shared.update(raw, key: "Network@UsageReader", kinds: [Network_entry.kind], defaults: self.userDefaults)
+            SystemWidgetUpdates.shared.update(value, key: Network_entry.cacheKey, kinds: [Network_entry.kind], defaults: self.userDefaults)
         }
     }
     
@@ -378,8 +390,19 @@ public class Network: Module {
         }
     }
     
+    private func syncWidgetPrivacy() {
+        guard let defaults = self.userDefaults else { return }
+        let enabled = Network_Usage.publicIPEnabled
+        let oldChoice = defaults.object(forKey: Network_entry.sharingKey) as? Bool
+        guard oldChoice != enabled else { return }
+        defaults.set(enabled, forKey: Network_entry.sharingKey)
+        if !enabled {
+            SystemWidgetUpdates.shared.discard(key: Network_entry.cacheKey, kind: Network_entry.kind, defaults: defaults)
+        }
+    }
     private func setIPUpdater() {
         self.ipUpdater.invalidate()
+        guard Network_Usage.publicIPEnabled else { return }
         
         switch self.publicIPRefreshInterval {
         case "hour":
@@ -393,10 +416,9 @@ public class Network: Module {
         
         self.ipUpdater.repeats = true
         self.ipUpdater.schedule { (completion: @escaping NSBackgroundActivityScheduler.CompletionHandler) in
-            guard self.enabled && self.isAvailable() else { return }
-            debug("going to automatically refresh IP address...")
+            defer { completion(.finished) }
+            guard self.enabled && self.isAvailable() && Network_Usage.publicIPEnabled else { return }
             NotificationCenter.default.post(name: .refreshPublicIP, object: nil, userInfo: nil)
-            completion(NSBackgroundActivityScheduler.Result.finished)
         }
     }
     

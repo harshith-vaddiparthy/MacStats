@@ -37,7 +37,6 @@
 "Graphics" = "Grafis";
 "Close" = "Tutup";
 "Download" = "Unduh";
-"Install" = "Pasang";
 "Cancel" = "Batal";
 "Unavailable" = "Tidak tersedia";
 "Yes" = "Ya";
@@ -120,26 +119,14 @@
 "Recommended" = "Direkomendasikan"; // gemma4:31b
 "Extended" = "Diperluas"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Jalankan aplikasi secara otomatis saat memulai Mac Anda"; // gemma4:31b
-"Do not start the application automatically when starting your Mac" = "Jangan jalankan aplikasi secara otomatis saat memulai Mac Anda"; // gemma4:31b
-"Do everything silently in the background (recommended)" = "Lakukan semuanya secara senyap di latar belakang (direkomendasikan)"; // gemma4:31b
-"Check for a new version on startup" = "Periksa versi baru saat startup"; // gemma4:31b
-"Check for a new version every day (once a day)" = "Periksa versi baru setiap hari (sekali sehari)"; // gemma4:31b
-"Check for a new version every week (once a week)" = "Periksa versi baru setiap minggu (sekali seminggu)"; // gemma4:31b
-"Check for a new version every month (once a month)" = "Periksa versi baru setiap bulan (sekali sebulan)"; // gemma4:31b
-"Never check for updates (not recommended)" = "Jangan pernah periksa pembaruan (tidak direkomendasikan)"; // gemma4:31b
 "The configuration is completed" = "Konfigurasi telah selesai"; // gemma4:31b
-"finish_setup_message" = "Semuanya sudah siap!\nMacStats adalah alat sumber terbuka, gratis dan akan selalu gratis.\nJika Anda menyukainya, Anda dapat mendukung proyek ini, hal ini selalu dihargai!"; // gemma4:31b
 
 // Alerts
-"New version available" = "Versi baru tersedia";
-"Click to install the new version of Stats" = "Klik untuk memasang versi baru dari MacStats";
-"Successfully updated" = "Pembaruan berhasil";
-"Stats was updated to v" = "MacStats telah diperbarui ke v%0";
 "Reset settings text" = "Semua pengaturan aplikasi akan diatur ulang, dan aplikasi akan mengulang kembali. Anda yakin untuk melakukan ini?";
 "Deregister text" = "Komputer akan dideregistrasi dari System Stats dan Anda akan keluar. Apakah Anda yakin ingin melakukan ini?"; // gemma4:31b-it-qat
-"Support text" = "Terima kasih telah menggunakan MacStats!\n\nMemelihara dan meningkatkan proyek sumber terbuka ini membutuhkan waktu dan sumber daya. Dukungan Anda membantu kami untuk terus menyediakan aplikasi yang gratis dan dapat diandalkan untuk semua orang.\n\nJika Anda merasa MacStats bermanfaat, mohon pertimbangkan untuk memberikan kontribusi. Setiap hal kecil akan sangat membantu!";
 
 // Settings
+"Privacy" = "Privasi";
 "Open Activity Monitor" = "Buka Monitor Aktivitas";
 "Report a bug" = "Laporkan bug";
 "Support the application" = "Dukung aplikasi ini";
@@ -154,7 +141,6 @@
 "Close module settings" = "Tutup pengaturan modul"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Periksa pembaruan";
 "At start" = "Saat memulai";
 "Once per day" = "Sekali setiap hari";
 "Once per week" = "Sekali setiap minggu";
@@ -197,14 +183,9 @@
 "Display" = "Layar"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "Versi terbaru dari MacStats telah dipasang";
-"Downloading..." = "Mengunduh...";
-"Installing..." = "Menginstal..."; // qwen3.8:27b
 "Updating..." = "Memperbarui..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats akan dimulai ulang secara otomatis"; // qwen3.8:27b
 "Current version: " = "Versi sekarang:  ";
 "Latest version: " = "Versi terbaru:    ";
-"Changelog" = "Catatan Perubahan"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Warna";
@@ -568,7 +549,6 @@
 "Monitoring" = "Pemantauan"; // qwen3.8:27b
 "Modules" = "Modul";
 "Control" = "Kontrol"; // qwen3.8:27b
-"Update" = "Perbarui"; // qwen3.8:27b
 "Sign in" = "Masuk"; // qwen3.8:27b
 "Sign out" = "Keluar"; // qwen3.8:27b
 "Deregister" = "Batalkan pendaftaran"; // qwen3.8:27b

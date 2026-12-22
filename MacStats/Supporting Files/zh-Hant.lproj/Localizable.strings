@@ -37,7 +37,6 @@
 "Graphics" = "顯示卡";
 "Close" = "關閉";
 "Download" = "下載";
-"Install" = "安裝";
 "Cancel" = "取消";
 "Unavailable" = "不可用";
 "Yes" = "是";
@@ -120,26 +119,14 @@
 "Recommended" = "推薦"; // gemma4:31b
 "Extended" = "擴展"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "啟動 Mac 時自動打開Stats";
-"Do not start the application automatically when starting your Mac" = "不要在啟動Mac時自動打開Stats";
-"Do everything silently in the background (recommended)" = "在背景寧靜執行（建議）";
-"Check for a new version on startup" = "當 Stats 打開時自動檢查新版本";
-"Check for a new version every day (once a day)" = "每天檢查是否有新版本（1天1次）";
-"Check for a new version every week (once a week)" = "每週檢查是否有新版本（1週1次）";
-"Check for a new version every month (once a month)" = "每月檢查是否有新版本（1個月1次）";
-"Never check for updates (not recommended)" = "不要檢查更新（不建議）";
 "The configuration is completed" = "組態設定完成！";
-"finish_setup_message" = "所有設定均已大功告成！\n MacStats是一款開源且永久免費的工具程式。\n 由衷地感謝您喜歡與愛用MacStats，也歡迎您支持這個專案！";
 
 // Alerts
-"New version available" = "有新版本可用";
-"Click to install the new version of Stats" = "安裝MacStats的新版本";
-"Successfully updated" = "更新成功";
-"Stats was updated to v" = "MacStats已更新到 v%0";
 "Reset settings text" = "應用程式的所有設定將會重置，並會重新打開此應用程式。您確定要這樣做嗎？";
 "Deregister text" = "這台電腦將從 System Stats 取消註冊，且您將被登出。您確定要這樣做嗎？"; // gemma4:31b-it-qat
-"Support text" = "感謝您使用MacStats！維護並改進此開放原始碼專案需要花費時間與資源。如果覺得MacStats對您有所幫助，歡迎贊助我們。您的一分一毫都帶給我們莫大的幫助！";
 
 // Settings
+"Privacy" = "隱私權";
 "Open Activity Monitor" = "打開活動監視器";
 "Report a bug" = "回報錯誤";
 "Support the application" = "贊助此應用程式";
@@ -154,7 +141,6 @@
 "Close module settings" = "關閉模組設定"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "檢查更新";
 "At start" = "打開時檢查";
 "Once per day" = "每天1次";
 "Once per week" = "每週1次";
@@ -197,14 +183,9 @@
 "Display" = "顯示器";
 
 // Update
-"The latest version of Stats installed" = "已安裝最新版本";
-"Downloading..." = "下載中⋯";
-"Installing..." = "安裝中..."; // qwen3.8:27b
 "Updating..." = "更新中..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats 將自動重新啟動"; // qwen3.8:27b
 "Current version: " = "目前版本：";
 "Latest version: " = "最新版本：";
-"Changelog" = "變更記錄"; // qwen3.8:27b
 
 // Widgets
 "Color" = "色彩";
@@ -568,7 +549,6 @@
 "Monitoring" = "監控"; // qwen3.8:27b
 "Modules" = "模組";
 "Control" = "控制"; // qwen3.8:27b
-"Update" = "更新"; // qwen3.8:27b
 "Sign in" = "登入"; // qwen3.8:27b
 "Sign out" = "登出"; // qwen3.8:27b
 "Deregister" = "取消註冊"; // qwen3.8:27b

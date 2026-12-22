@@ -44,7 +44,7 @@ public class SystemStats {
             if newValue {
                 self.start()
                 self.registerDevice(omitCooldown: true)
-            } else if !self.control && !self.update {
+            } else if !self.control {
                 self.stop()
             }
         }
@@ -56,25 +56,13 @@ public class SystemStats {
             if newValue {
                 self.start()
                 self.registerDevice(omitCooldown: true)
-            } else if !self.monitoring && !self.update {
-                self.stop()
-            }
-        }
-    }
-    public var update: Bool {
-        get { Store.shared.bool(key: "remote_update", defaultValue: false) }
-        set {
-            Store.shared.set(key: "remote_update", value: newValue)
-            if newValue {
-                self.start()
-                self.registerDevice(omitCooldown: true)
-            } else if !self.monitoring && !self.control {
+            } else if !self.monitoring {
                 self.stop()
             }
         }
     }
     fileprivate var remoteEnabled: Bool {
-        self.monitoring || self.control || self.update
+        self.monitoring || self.control
     }
     public let id: UUID
     public var isAuthorized: Bool = false
@@ -441,7 +429,7 @@ public class SystemStats {
                 client: Client(
                     version: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown",
                     control: SystemStats.shared.control,
-                    update: SystemStats.shared.update,
+                    update: false,
                 ),
                 system: SystemStats.System(
                     platform: "macOS",
@@ -495,14 +483,6 @@ public class SystemStats {
     }
     
     private func command(cmd: String, payload: Data?) {
-        if cmd == "update" {
-            guard self.update else { return }
-            debug("received update command", log: self.log)
-            self.triggerUpdate()
-            self.mqtt.controlAck(cmd)
-            return
-        }
-        
         guard self.control else { return }
         
         debug("received command '\(cmd)' with payload: \(String(data: payload ?? Data(), encoding: .utf8) ?? "")", log: self.log)
@@ -577,11 +557,6 @@ public class SystemStats {
 extension SystemStats {
     func disableControl() {
         self.control = false
-    }
-    
-    func triggerUpdate() {
-        debug("received remote update command, checking for a new version...", log: self.log)
-        NotificationCenter.default.post(name: .remoteUpdate, object: nil)
     }
     
     func sleep() {

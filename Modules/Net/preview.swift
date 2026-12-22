@@ -505,6 +505,10 @@ internal class Preview: PreviewWrapper {
                 self.connectivityField?.setStatus(value.status)
                 self.latencyField?.stringValue = "\(Int(value.latency)) ms"
                 self.jitterField?.stringValue = "\(Int(value.jitter)) ms"
+            } else {
+                self.connectivityField?.setStatus(nil)
+                self.latencyField?.stringValue = localizedString("Unavailable")
+                self.jitterField?.stringValue = localizedString("Unavailable")
             }
             self.connectionInitialized = true
         }

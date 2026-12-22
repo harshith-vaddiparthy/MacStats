@@ -16,6 +16,8 @@ import Kit
 
 public struct Network_entry: TimelineEntry {
     public static let kind = "NetworkWidget"
+    static let cacheKey = "Network@UsageReader"
+    static let sharingKey = "NetworkWidget_publicIP"
     public static var snapshot: Network_entry = Network_entry(value: Network_Usage(
         bandwidth: Bandwidth(upload: 1_238_400, download: 18_732_000),
         raddr: Network_addr(v4: "192.168.0.1"),
@@ -50,8 +52,9 @@ public struct Provider: TimelineProvider {
     public func getTimeline(in context: Context, completion: @escaping (Timeline<Network_entry>) -> Void) {
         self.userDefaults?.set(Date().timeIntervalSince1970, forKey: Network_entry.kind)
         var entry = Network_entry()
-        if let raw = self.userDefaults?.data(forKey: "Network@UsageReader"), let load = try? JSONDecoder().decode(Network_Usage.self, from: raw) {
-            entry.value = load
+        if let raw = self.userDefaults?.data(forKey: Network_entry.cacheKey), let load = try? JSONDecoder().decode(Network_Usage.self, from: raw) {
+            // Older installations have no shared choice. Never infer consent from the cached address.
+            entry.value = load.respectingPublicIPChoice(self.userDefaults?.bool(forKey: Network_entry.sharingKey) ?? false)
         }
         let entries: [Network_entry] = [entry]
         completion(Timeline(entries: entries, policy: .atEnd))

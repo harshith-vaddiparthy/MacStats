@@ -37,7 +37,6 @@
 "Graphics" = "Grafika";
 "Close" = "Zamknij";
 "Download" = "Pobierz";
-"Install" = "Zainstaluj";
 "Cancel" = "Anuluj";
 "Unavailable" = "Niedostępny";
 "Yes" = "Tak";
@@ -120,26 +119,14 @@
 "Recommended" = "Zalecony";
 "Extended" = "Rozszerzony";
 "Start the application automatically when starting your Mac" = "Uruchomiaj aplikację automatycznie podczas uruchamiania komputera";
-"Do not start the application automatically when starting your Mac" = "Nie uruchamiaj aplikacji automatycznie podczas uruchamiania komputera";
-"Do everything silently in the background (recommended)" = "Rób wszystko w tle (zalecane)";
-"Check for a new version on startup" = "Sprawdzaj nową wersję podczas uruchamiania";
-"Check for a new version every day (once a day)" = "Sprawdzaj codziennie nową wersję (raz dziennie)";
-"Check for a new version every week (once a week)" = "Sprawdzaj nową wersję co tydzień (raz w tygodniu)";
-"Check for a new version every month (once a month)" = "Sprawdzaj nową wersję co miesiąc (raz w miesiącu)";
-"Never check for updates (not recommended)" = "Nigdy nie sprawdzaj czy są aktualizacje (niezalecane)";
 "The configuration is completed" = "Konfiguracja zakończona";
-"finish_setup_message" = "Wszystko gotowe! \n MacStats to narzędzie open source, które jest bezpłatne i zawsze takie będzie. \n Jeśli Ci się spodoba, możesz wesprzeć projekt, to jest zawsze mile widziane!";
 
 // Alerts
-"New version available" = "Dostępna nowa wersja";
-"Click to install the new version of Stats" = "Kliknij, aby zainstalować nową wersję";
-"Successfully updated" = "Zaktualizowano pomyślnie";
-"Stats was updated to v" = "MacStats został zaktualizowany do v%0";
 "Reset settings text" = "Wszystkie ustawienia aplikacji zostaną zresetowane, a aplikacja zostanie uruchomiona ponownie. Czy na pewno chcesz to zrobić?";
 "Deregister text" = "Komputer zostanie wyrejestrowany ze System Stats, a Ty zostaniesz wylogowany. Czy na pewno chcesz to zrobić?";
-"Support text" = "Dziękujemy za korzystanie ze MacStats! \n\n Utrzymanie i ulepszanie tego open-source projektu wymaga czasu i zasobów. Twoje wsparcie pomaga nam nadal dostarczać bezpłatną i niezawodną aplikację dla każdego.\n\nJeśli uważasz, że MacStats jest pomocny, rozważ dokonanie wpłaty. Każda drobnostka pomaga!";
 
 // Settings
+"Privacy" = "Prywatność";
 "Open Activity Monitor" = "Otwórz Monitor Aktywności";
 "Report a bug" = "Zgłoś problem";
 "Support the application" = "Wesprzyj rozwój programu";
@@ -154,7 +141,6 @@
 "Close module settings" = "Zamknij ustawienia modułu";
 
 // Application settings
-"Check for updates" = "Sprawdzaj aktualizacje";
 "At start" = "Przy uruchomieniu";
 "Once per day" = "Raz dziennie";
 "Once per week" = "Raz w tygodniu";
@@ -197,14 +183,9 @@
 "Display" = "Wyświetlacz";
 
 // Update
-"The latest version of Stats installed" = "Najnowsza wersja MacStats zainstalowana";
-"Downloading..." = "Pobieranie...";
-"Installing..." = "Instalowanie...";
 "Updating..." = "Aktualizowanie...";
-"Stats will restart automatically" = "MacStats zostanie automatycznie uruchomiony ponownie";
 "Current version: " = "Aktualna wersja: ";
 "Latest version: " = "Najnowsza wersja: ";
-"Changelog" = "Dziennik zmian";
 
 // Widgets
 "Color" = "Kolor";
@@ -568,7 +549,6 @@
 "Monitoring" = "Monitorowanie"; // qwen3.8:27b
 "Modules" = "Moduły";
 "Control" = "Sterowanie"; // qwen3.8:27b
-"Update" = "Aktualizuj"; // qwen3.8:27b
 "Sign in" = "Zaloguj się"; // qwen3.8:27b
 "Sign out" = "Wyloguj się"; // qwen3.8:27b
 "Deregister" = "Wyrejestruj";

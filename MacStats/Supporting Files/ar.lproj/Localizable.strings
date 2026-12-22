@@ -37,7 +37,6 @@
 "Graphics" = "الرسومات";
 "Close" = "إغلاق";
 "Download" = "تحميل";
-"Install" = "تثبيت";
 "Cancel" = "إلغاء";
 "Unavailable" = "غير متوفر";
 "Yes" = "نعم";
@@ -120,26 +119,14 @@
 "Recommended" = "موصى به"; // gemma4:31b
 "Extended" = "موسع"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "بدء تشغيل التطبيق تلقائيًا عند بدء تشغيل Mac الخاص بك";
-"Do not start the application automatically when starting your Mac" = "عدم بدء تشغيل التطبيق تلقائيًا عند بدء تشغيل Mac الخاص بك";
-"Do everything silently in the background (recommended)" = "قم بعمل كل شيء بصمت في الخلفية (موصى به)";
-"Check for a new version on startup" = "التحقق من وجود إصدار جديد عند التشغيل";
-"Check for a new version every day (once a day)" = "التحقق من وجود إصدار جديد كل يوم (مرة واحدة في اليوم)";
-"Check for a new version every week (once a week)" = "التحقق من وجود إصدار جديد كل أسبوع (مرة واحدة في الأسبوع)";
-"Check for a new version every month (once a month)" = "التحقق من وجود إصدار جديد كل شهر (مرة واحدة في الشهر)";
-"Never check for updates (not recommended)" = "عدم التحقق من وجود تحديثات (غير موصى به)";
 "The configuration is completed" = "تم الانتهاء من التكوين";
-"finish_setup_message" = "كل شيء مُعدّ، الإحصاءات هي أداة مفتوحة المصدر، مجانية وستظل دائمًا كذلك. إذا كنت تستمتع بها يمكنك دعم المشروع، دائمًا محل تقدير!";
 
 // Alerts
-"New version available" = "إصدار جديد متاح";
-"Click to install the new version of Stats" = "انقر لتثبيت الإصدار الجديد من الإحصاءات";
-"Successfully updated" = "تم التحديث بنجاح";
-"Stats was updated to v" = "تم تحديث الإحصاءات إلى الإصدار v%0";
 "Reset settings text" = "سيتم إعادة ضبط جميع إعدادات التطبيق وسيتم إعادة تشغيل التطبيق. هل تريد المتابعة؟";
 "Deregister text" = "سيتم إلغاء تسجيل الجهاز من System Stats وسيتم تسجيل خروجك. هل أنت متأكد أنك تريد القيام بذلك؟"; // gemma4:31b-it-qat
-"Support text" = "شكرًا لك على استخدامك ل MacStats! \n\nيستغرق الحفاظ على هذا المشروع مفتوح المصدر وتحسينه وقتًا وموارد. دعمكم يساعدنا على الاستمرار في توفير تطبيق مجاني وموثوق للجميع. كل جزء صغير يساعدنا!";
 
 // Settings
+"Privacy" = "الخصوصية";
 "Open Activity Monitor" = "فتح مراقب النشاط";
 "Report a bug" = "الإبلاغ عن خطأ";
 "Support the application" = "دعم التطبيق";
@@ -154,7 +141,6 @@
 "Close module settings" = "إغلاق إعدادات الوحدة"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "التحقق من وجود تحديثات";
 "At start" = "عند البدء";
 "Once per day" = "مرة يوميًا";
 "Once per week" = "مرة أسبوعيًا";
@@ -197,14 +183,9 @@
 "Display" = "شاشة"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "تم تثبيت أحدث إصدار من الإحصاءات";
-"Downloading..." = "جار التحميل...";
-"Installing..." = "جارٍ التثبيت..."; // qwen3.8:27b
 "Updating..." = "جارٍ التحديث..."; // qwen3.8:27b
-"Stats will restart automatically" = "سيتم إعادة تشغيل MacStats تلقائيًا"; // qwen3.8:27b
 "Current version: " = "الإصدار الحالي:  ";
 "Latest version: " = "الإصدار الأحدث:    ";
-"Changelog" = "سجل التغييرات"; // qwen3.8:27b
 
 // Widgets
 "Color" = "لون";
@@ -568,7 +549,6 @@
 "Monitoring" = "المراقبة"; // qwen3.8:27b
 "Modules" = "الوحدات";
 "Control" = "التحكم"; // qwen3.8:27b
-"Update" = "تحديث"; // qwen3.8:27b
 "Sign in" = "تسجيل الدخول"; // qwen3.8:27b
 "Sign out" = "تسجيل الخروج"; // qwen3.8:27b
 "Deregister" = "إلغاء التسجيل"; // qwen3.8:27b

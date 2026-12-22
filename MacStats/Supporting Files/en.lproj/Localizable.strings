@@ -37,7 +37,6 @@
 "Graphics" = "Graphics";
 "Close" = "Close";
 "Download" = "Download";
-"Install" = "Install";
 "Cancel" = "Cancel";
 "Unavailable" = "Unavailable";
 "Yes" = "Yes";
@@ -105,41 +104,29 @@
 
 // Setup
 "Stats Setup" = "MacStats Setup";
-"Previous" = "Previous";
+"Previous" = "Back";
 "Previous page" = "Previous page";
-"Next" = "Next";
+"Next" = "Continue";
 "Next page" = "Next page";
 "Finish" = "Finish";
 "Finish setup" = "Finish setup";
 "Welcome to Stats" = "Welcome to MacStats";
-"welcome_message" = "Check CPU, memory and disk usage from your Mac’s menu bar.";
-"Select preset" = "Select preset";
-"select_preset_message" = "Choose a starting set of modules. You can customize everything later in the Settings.";
+"welcome_message" = "Click a widget in the menu bar for details.\nClick ⌘ in the pop-up to change its settings.";
+"Select preset" = "Menu bar widgets";
+"select_preset_message" = "Choose a layout for your menu bar. You can change any widget later in Settings.";
 "Default" = "Default";
 "Basic" = "Basic";
 "Recommended" = "Recommended";
 "Extended" = "Extended";
-"Start the application automatically when starting your Mac" = "Start the application automatically when starting your Mac";
-"Do not start the application automatically when starting your Mac" = "Do not start the application automatically when starting your Mac";
-"Do everything silently in the background (recommended)" = "Do everything silently in the background (recommended)";
-"Check for a new version on startup" = "Check for a new version on startup";
-"Check for a new version every day (once a day)" = "Check for a new version every day (once a day)";
-"Check for a new version every week (once a week)" = "Check for a new version every week (once a week)";
-"Check for a new version every month (once a month)" = "Check for a new version every month (once a month)";
-"Never check for updates (not recommended)" = "Never check for updates (not recommended)";
-"The configuration is completed" = "The configuration is completed";
-"finish_setup_message" = "MacStats is ready.\nThe links below support the original Stats project.";
+"Start the application automatically when starting your Mac" = "Open MacStats when I log in";
+"The configuration is completed" = "Your menu bar is ready";
 
 // Alerts
-"New version available" = "New version available";
-"Click to install the new version of Stats" = "Click to install the new version of MacStats";
-"Successfully updated" = "Successfully updated";
-"Stats was updated to v" = "MacStats was updated to v%0";
 "Reset settings text" = "All application settings will be reset and the application will be restarted. Are you sure you want to do this?";
 "Deregister text" = "The machine will be deregistered from System Stats and you will be logged out. Are you sure you want to do this?";
-"Support text" = "MacStats is built on Stats by Serhiy Mytrovtsiy.\nThese links support the original Stats project.";
 
 // Settings
+"Privacy" = "Privacy";
 "Open Activity Monitor" = "Open Activity Monitor";
 "Report a bug" = "Report a bug";
 "Support the application" = "Support the original Stats project";
@@ -154,7 +141,6 @@
 "Close module settings" = "Close module settings";
 
 // Application settings
-"Check for updates" = "Check for updates";
 "At start" = "At start";
 "Once per day" = "Once per day";
 "Once per week" = "Once per week";
@@ -197,14 +183,9 @@
 "Display" = "Display";
 
 // Update
-"The latest version of Stats installed" = "The latest version of MacStats is installed";
-"Downloading..." = "Downloading...";
-"Installing..." = "Installing...";
 "Updating..." = "Updating...";
-"Stats will restart automatically" = "MacStats will restart automatically";
 "Current version: " = "Current version:  ";
 "Latest version: " = "Latest version:    ";
-"Changelog" = "Changelog";
 
 // Widgets
 "Color" = "Color";
@@ -568,7 +549,6 @@
 "Monitoring" = "Monitoring";
 "Modules" = "Modules";
 "Control" = "Control";
-"Update" = "Update";
 "Sign in" = "Sign in";
 "Sign out" = "Sign out";
 "Deregister" = "Deregister";

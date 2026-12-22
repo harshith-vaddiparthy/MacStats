@@ -37,7 +37,6 @@
 "Graphics" = "গ্রাফিক্স";
 "Close" = "বন্ধ করুন";
 "Download" = "ডাউনলোড";
-"Install" = "ইনস্টল করুন";
 "Cancel" = "বাতিল";
 "Unavailable" = "অনুপলব্ধ";
 "Yes" = "হ্যাঁ";
@@ -120,26 +119,14 @@
 "Recommended" = "সুপারিশকৃত"; // gemma4:31b
 "Extended" = "বর্ধিত"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Mac চালুর সময় অ্যাপটি স্বয়ংক্রিয়ভাবে শুরু করুন";
-"Do not start the application automatically when starting your Mac" = "Mac চালুর সময় অ্যাপটি স্বয়ংক্রিয়ভাবে শুরু করবেন না";
-"Do everything silently in the background (recommended)" = "পটভূমিতে নীরবে সবকিছু চালান (প্রস্তাবিত)";
-"Check for a new version on startup" = "শুরুতে নতুন সংস্করণ পরীক্ষা করুন";
-"Check for a new version every day (once a day)" = "প্রতিদিন নতুন সংস্করণ পরীক্ষা করুন (দিনে একবার)";
-"Check for a new version every week (once a week)" = "প্রতি সপ্তাহে নতুন সংস্করণ পরীক্ষা করুন (সপ্তাহে একবার)";
-"Check for a new version every month (once a month)" = "প্রতি মাসে নতুন সংস্করণ পরীক্ষা করুন (মাসে একবার)";
-"Never check for updates (not recommended)" = "আপডেট কখনো পরীক্ষা করবেন না (প্রস্তাবিত নয়)";
 "The configuration is completed" = "সেটআপ সম্পন্ন হয়েছে";
-"finish_setup_message" = "সবকিছু প্রস্তুত! \n MacStats একটি ওপেন-সোর্স টুল; এটি বিনামূল্যে এবং সবসময়ই থাকবে। \n আপনি যদি এটি পছন্দ করেন, তাহলে প্রকল্পটিকে সমর্থন করতে পারেন। প্রতিটি সহায়তাই মূল্যবান!";
 
 // Alerts
-"New version available" = "নতুন সংস্করণ পাওয়া গেছে";
-"Click to install the new version of Stats" = "MacStats-এর নতুন সংস্করণ ইনস্টল করতে ক্লিক করুন";
-"Successfully updated" = "সফলভাবে আপডেট হয়েছে";
-"Stats was updated to v" = "MacStats v%0 তে আপডেট হয়েছে";
 "Reset settings text" = "এই অ্যাপের সব সেটিংস পুনরায় সেট হয়ে যাবে এবং অ্যাপটি পুনরায় চালু হবে। আপনি কি এটি করতে চান?";
 "Deregister text" = "কম্পিউটারটি System Stats থেকে ডি-রেজিস্টার করা হবে এবং আপনি লগ আউট হয়ে যাবেন। আপনি কি নিশ্চিত যে আপনি এটি করতে চান?"; // gemma4:31b-it-qat
-"Support text" = "MacStats ব্যবহার করার জন্য ধন্যবাদ!\n\nএই ওপেন-সোর্স প্রকল্পটি রক্ষণাবেক্ষণ ও উন্নত করতে সময় ও সম্পদ লাগে। আপনার সহায়তা আমাদের সবার জন্য একটি বিনামূল্যের ও নির্ভরযোগ্য অ্যাপ দিতে সাহায্য করে।\n\nMacStats যদি আপনার কাজে লাগে, তাহলে অবদান রাখার কথা বিবেচনা করুন। প্রতিটি ছোট অবদানই কাজে আসে!";
 
 // Settings
+"Privacy" = "গোপনীয়তা";
 "Open Activity Monitor" = "Activity Monitor খুলুন";
 "Report a bug" = "বাগ রিপোর্ট করুন";
 "Support the application" = "অ্যাপটিকে সমর্থন করুন";
@@ -154,7 +141,6 @@
 "Close module settings" = "মডিউল সেটিংস বন্ধ করুন"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "আপডেট পরীক্ষা করুন";
 "At start" = "শুরুতে";
 "Once per day" = "প্রতিদিন একবার";
 "Once per week" = "প্রতি সপ্তাহে একবার";
@@ -197,14 +183,9 @@
 "Display" = "ডিসপ্লে";
 
 // Update
-"The latest version of Stats installed" = "MacStats-এর সর্বশেষ সংস্করণ ইনস্টল করা আছে";
-"Downloading..." = "ডাউনলোড হচ্ছে...";
-"Installing..." = "ইনস্টল হচ্ছে..."; // qwen3.8:27b
 "Updating..." = "হালনাগাদ হচ্ছে..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats স্বয়ংক্রিয়ভাবে পুনরায় শুরু হবে"; // qwen3.8:27b
 "Current version: " = "বর্তমান সংস্করণ:  ";
 "Latest version: " = "সর্বশেষ সংস্করণ:    ";
-"Changelog" = "পরিবর্তন তালিকা"; // qwen3.8:27b
 
 // Widgets
 "Color" = "রঙ";
@@ -568,7 +549,6 @@
 "Monitoring" = "নিরীক্ষণ"; // qwen3.8:27b
 "Modules" = "মডিউল";
 "Control" = "নিয়ন্ত্রণ"; // qwen3.8:27b
-"Update" = "হালনাগাদ"; // qwen3.8:27b
 "Sign in" = "সাইন ইন"; // qwen3.8:27b
 "Sign out" = "সাইন আউট"; // qwen3.8:27b
 "Deregister" = "নিবন্ধন বাতিল"; // qwen3.8:27b
