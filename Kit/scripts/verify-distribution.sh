@@ -74,6 +74,12 @@ info() { /usr/libexec/PlistBuddy -c "Print :$1" "$plist"; }
 [[ $(info CFBundleShortVersionString) == "$expected" ]] || fail "App version does not match $expected."
 build=$(info CFBundleVersion) || fail "Missing build number."
 [[ $build =~ ^[0-9]+([.][0-9]+){0,2}$ ]] || fail "Invalid build number."
+widget=$app/Contents/PlugIns/WidgetsExtension.appex
+[[ -d $widget && ! -L $widget ]] || fail "Missing or linked widget extension."
+widget_plist=$widget/Contents/Info.plist
+[[ -f $widget_plist && ! -L $widget_plist ]] || fail "Missing or linked widget Info.plist."
+[[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$widget_plist") == "$expected" &&
+   $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$widget_plist") == "$build" ]] || fail "Widget and app version or build differ."
 architectures=$(lipo -archs "$binary") || fail "Cannot inspect executable architectures."
 for arch in arm64 x86_64; do
     [[ " $architectures " == *" $arch "* ]] || fail "Missing $arch in universal executable."

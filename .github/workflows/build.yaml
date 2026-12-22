@@ -7,6 +7,10 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: build-${{ github.ref }}
@@ -31,3 +35,30 @@ jobs:
 
       - run: xcodebuild -scheme MacStats -destination 'platform=macOS' -configuration Release archive CODE_SIGNING_ALLOWED=NO
         if: steps.release.outputs.skip != 'true'
+
+      # Produce a reviewable artifact without signing credentials or release permissions.
+      - name: Package local preview for Intel and Apple silicon
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -scheme MacStats -project MacStats.xcodeproj -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath "$RUNNER_TEMP/Preview" \
+            ONLY_ACTIVE_ARCH=NO 'ARCHS=arm64 x86_64' build
+          products="$RUNNER_TEMP/Preview/Build/Products/Release"
+          make verify BUILD_PATH="$products"
+          python3 -m venv "$RUNNER_TEMP/dmg-tools"
+          "$RUNNER_TEMP/dmg-tools/bin/python" -m pip install --disable-pip-version-check dmgbuild==1.6.5
+          make prepare-dmg DMG_APP="$products/MacStats.app" DMGBUILD="$RUNNER_TEMP/dmg-tools/bin/dmgbuild"
+          bash Kit/scripts/verify-distribution.sh --local MacStats.dmg
+          shasum -a 256 MacStats.dmg
+
+      - name: Save locally signed preview for review (not notarized)
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MacStats-local-preview
+          path: MacStats.dmg
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

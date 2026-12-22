@@ -102,6 +102,7 @@ The smoke test covers 320 to 1440 px, both appearances, all four panels, the gui
 | Desktop widgets are blank | Enable macOS widgets in MacStats Settings. The app and extension need a matching app group. |
 | Wi-Fi name shows Unknown | Check System Settings → Privacy & Security → Location Services if you want the network name displayed. |
 | A temperature sensor is missing | The chip and Mac model determine which readings are available. A sensor can cover a cluster of cores. |
+| Web connectivity checks are paused | Version 1.2 requires HTTPS. If your saved URL starts with `http://`, set a valid HTTPS URL and port in Network → Connectivity host. Clear the field to disable checking. |
 
 ## Data and permissions
 

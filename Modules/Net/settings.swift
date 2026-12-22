@@ -98,6 +98,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
     }
     
     private var connectivityHostField: NSTextField? = nil
+    private let hostWarning = NSTextField(wrappingLabelWithString: "\(localizedString("Connectivity host")): https://example.com")
     
     public init(_ module: ModuleType) {
         self.title = module.stringValue
@@ -112,7 +113,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
         self.connectivityHTTPHost = Store.shared.string(key: "\(self.title)_HTTPHost", defaultValue: self.connectivityHTTPHost)
         self.updateConnectivityIntervalValue = Store.shared.int(key: "\(self.title)_updateICMPInterval", defaultValue: self.updateConnectivityIntervalValue)
         self.connectivityMode = ConnectivityReader.ConnectivityMode(rawValue: Store.shared.string(key: "\(self.title)_connectivityMode", defaultValue: "icmp")) ?? .icmp
-        self.publicIPState = Store.shared.bool(key: "\(self.title)_publicIP", defaultValue: self.publicIPState)
+        self.publicIPState = Network_Usage.publicIPEnabled
         self.publicIPRefreshInterval = Store.shared.string(key: "\(self.title)_publicIPRefreshInterval", defaultValue: self.publicIPRefreshInterval)
         self.baseValue = Store.shared.string(key: "\(self.title)_base", defaultValue: self.baseValue)
         self.speedUnitValue = networkSpeedUnit(from: Store.shared.string(key: "\(self.title)_speedUnit", defaultValue: self.speedUnitValue)).key
@@ -234,6 +235,8 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
         
         let ICMPField = self.inputField(id: "ICMP", value: connectivityHost, placeholder: localizedString("Leave empty to disable the check"))
         self.connectivityHostField = ICMPField
+        self.hostWarning.textColor = .secondaryLabelColor
+        self.hostWarning.font = .systemFont(ofSize: 12)
         self.addArrangedSubview(PreferencesSection([
             PreferencesRow(localizedString("Reader type"), component: self.selectView(
                 action: #selector(self.changeConnectivityMode),
@@ -253,6 +256,8 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
             ))
         ]))
         
+        self.addArrangedSubview(self.hostWarning)
+        self.updateHostWarning()
         if widgets.contains(where: { $0 == .text }) {
             let textField = self.inputField(id: "text", value: self.textValue, placeholder: localizedString("This will be visible in the text widget"))
             self.addArrangedSubview(PreferencesSection([
@@ -334,13 +339,19 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
         self.display()
     }
     
+    private func updateHostWarning() {
+        let invalid = self.connectivityMode == .http && !self.connectivityHTTPHost.isEmpty && ConnectivityReader.endpoint(self.connectivityHTTPHost) == nil
+        self.hostWarning.isHidden = !invalid
+        self.connectivityHostField?.textColor = invalid ? .systemRed : .labelColor
+    }
     func controlTextDidChange(_ notification: Notification) {
         if let field = notification.object as? NSTextField {
             if field.identifier == NSUserInterfaceItemIdentifier("ICMP") {
                 if self.connectivityMode == .http {
                     self.connectivityHTTPHost = field.stringValue
                     Store.shared.set(key: "\(self.title)_HTTPHost", value: self.connectivityHTTPHost)
-                    self.connectivityHostCallback(self.connectivityHTTPHost.isEmpty)
+                    self.updateHostWarning()
+                    self.connectivityHostCallback(ConnectivityReader.endpoint(self.connectivityHTTPHost) == nil)
                 } else {
                     self.connectivityICMPHost = field.stringValue
                     Store.shared.set(key: "\(self.title)_ICMPHost", value: self.connectivityICMPHost)
@@ -363,6 +374,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
         self.publicIPState = controlState(sender)
         Store.shared.set(key: "\(self.title)_publicIP", value: self.publicIPState)
         self.section?.setRowVisibility(6, newState: self.publicIPState)
+        self.publicIPRefreshIntervalCallback()
         NotificationCenter.default.post(name: .refreshPublicIP, object: nil)
     }
     @objc private func toggleRefreshIPInterval(_ sender: NSMenuItem) {
@@ -387,6 +399,7 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
         Store.shared.set(key: "\(self.title)_connectivityMode", value: self.connectivityMode.rawValue)
         let host = self.connectivityMode == .http ? self.connectivityHTTPHost : self.connectivityICMPHost
         self.connectivityHostField?.stringValue = host
-        self.connectivityHostCallback(host.isEmpty)
+        self.updateHostWarning()
+        self.connectivityHostCallback(host.isEmpty || !self.hostWarning.isHidden)
     }
 }

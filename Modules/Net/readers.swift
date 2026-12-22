@@ -181,9 +181,7 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
     private var VPNMode: Bool {
         get { Store.shared.bool(key: "Network_VPNMode", defaultValue: false) }
     }
-    private var publicIPState: Bool {
-        get { Store.shared.bool(key: "Network_publicIP", defaultValue: false) }
-    }
+    private var publicIPState: Bool { Network_Usage.publicIPEnabled }
     
     private var usageResetInterval: AppUpdateInterval? {
         AppUpdateInterval(rawValue: Store.shared.string(key: "Network_usageReset", defaultValue: AppUpdateInterval.never.rawValue))
@@ -249,9 +247,14 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
             }
         }
         
-        if let usage = self.value {
+        if let stored = self.value {
+            var usage = stored.respectingPublicIPChoice()
+            usage.bandwidth = Bandwidth()
+            self.value = usage
             self.usage = usage
-            self.usage.bandwidth = Bandwidth()
+            if !self.publicIPState && (stored.raddr.v4 != nil || stored.raddr.v6 != nil || stored.raddr.countryCode != nil) {
+                self.save(usage)
+            }
         }
         
         self.checkUsageReset()
@@ -338,7 +341,7 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
             }
             self._usage.bandwidth = delta
             self._usage.status = reachable
-            return self._usage
+            return self._usage.respectingPublicIPChoice()
         }
         self.callback(usage)
     }
@@ -633,7 +636,7 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
             guard changed else { return }
             self.resetWiFiDetails()
             self.getWiFiDetails()
-            self.callback(self.usage)
+            self.callback(self.usage.respectingPublicIPChoice())
         }
     }
     
@@ -738,10 +741,16 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
     }
     
     @objc func refreshPublicIP() {
-        self.usage.raddr.v4 = nil
-        self.usage.raddr.v6 = nil
-        self.usage.raddr.countryCode = nil
-        guard self.publicIPState else { return }
+        let sample = self.variablesQueue.sync {
+            self._usage.raddr = Network_addr()
+            return self._usage
+        }
+        self.value = sample
+        guard self.publicIPState else {
+            self.save(sample)
+            self.callbackHandler(sample)
+            return
+        }
         
         DispatchQueue.global(qos: .background).async {
             self.getPublicIP()
@@ -787,7 +796,7 @@ internal class UsageReader: Reader<Network_Usage>, CWEventDelegate, CLLocationMa
             self._usage.lastReset = date
             return self._usage
         }
-        self.save(usage)
+        self.save(usage.respectingPublicIPChoice())
         self.nextUsageResetDate = self.nextUsageReset(after: date)
     }
     
@@ -1111,8 +1120,8 @@ internal class ConnectivityReader: Reader<Network_Connectivity> {
         guard self.active else { return }
         if self.connectivityMode == .http {
             if self.socket != nil { self.closeConn() }
-            guard !self.HTTPHost.isEmpty else { return }
-            self.httpCheck()
+            guard let url = Self.endpoint(self.HTTPHost) else { return }
+            self.httpCheck(url)
         } else {
             guard !self.ICMPHost.isEmpty else {
                 if self.socket != nil {
@@ -1136,24 +1145,17 @@ internal class ConnectivityReader: Reader<Network_Connectivity> {
         }
     }
     
-    private func httpCheck() {
+    // Never change a saved destination or report an invalid configuration as an outage.
+    static func endpoint(_ input: String) -> URL? {
+        let host = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        let urlString = host.contains("://") ? host : "https://\(host)"
+        guard let parts = URLComponents(string: urlString), parts.scheme?.lowercased() == "https",
+              parts.host?.isEmpty == false, parts.user == nil, parts.password == nil else { return nil }
+        return parts.url
+    }
+    private func httpCheck(_ url: URL) {
         guard !self.isPinging else { return }
         self.isPinging = true
-        
-        let host = self.HTTPHost.trimmingCharacters(in: .whitespacesAndNewlines)
-        let urlString = host.contains("://") ? host : "https://\(host)"
-        guard var components = URLComponents(string: urlString), components.host?.isEmpty == false,
-              let scheme = components.scheme?.lowercased(), ["https", "http"].contains(scheme) else {
-            self.status = false
-            self.isPinging = false
-            return
-        }
-        components.scheme = "https"
-        guard let url = components.url else {
-            self.status = false
-            self.isPinging = false
-            return
-        }
         
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: self.timeout)
         request.httpMethod = "HEAD"
