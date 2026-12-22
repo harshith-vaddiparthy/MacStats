@@ -83,25 +83,14 @@ verify:
 
 	echo "Widget extension verified successfully"
 
+# Point DMG_APP at a local Release build to package without exporting an archive.
+DMG_APP ?= $(BUILD_PATH)/$(APP).app
+DMGBUILD ?= dmgbuild
+
 prepare-dmg:
-	if [ ! -d $(PWD)/create-dmg ]; then \
-	    git clone https://github.com/create-dmg/create-dmg; \
-	fi
-
-	./create-dmg/create-dmg \
-	    --volname $(APP) \
-	    --background "./MacStats/Supporting Files/background.png" \
-	    --window-pos 200 120 \
-	    --window-size 500 320 \
-	    --icon-size 80 \
-	    --icon "MacStats.app" 125 175 \
-	    --hide-extension "MacStats.app" \
-	    --app-drop-link 375 175 \
-	    --no-internet-enable \
-	    $(PWD)/$(APP).dmg \
-	    $(APP_PATH)
-
-	rm -rf ./create-dmg
+	codesign --verify --deep --strict "$(DMG_APP)"
+	"$(DMGBUILD)" -s Kit/scripts/dmg-settings.py -D app="$(DMG_APP)" "$(APP)" "$(APP).dmg"
+	hdiutil verify "$(APP).dmg"
 
 prepare-dSYM:
 	echo "Zipping dSYMs..."

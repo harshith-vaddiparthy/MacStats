@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MacStats — Free, open-source macOS menu bar monitor</title>
+    <meta
+      name="description"
+      content="See CPU, memory, disk and network usage in your Mac’s menu bar. Preview the light and dark panels, download the Mac disk image or build from Swift source."
+    />
+    <link rel="canonical" href="https://macstats.harshith.com/" />
+    <meta name="theme-color" content="#f6f9fe" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MacStats — What’s using your Mac?" />
+    <meta
+      property="og:description"
+      content="A free, open-source macOS menu bar monitor with native Liquid Glass panels."
+    />
+    <meta property="og:url" content="https://macstats.harshith.com/" />
+    <meta property="og:image" content="https://macstats.harshith.com/social.png" />
+    <meta property="og:image:alt" content="MacStats gauge icon against a blue backdrop" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.png" type="image/png" />
+    <link
+      rel="preload"
+      href="fonts/archivo-normal-100-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="preview.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "MacStats",
+        "url": "https://macstats.harshith.com/",
+        "image": "https://macstats.harshith.com/social.png",
+        "codeRepository": "https://github.com/harshith-vaddiparthy/MacStats",
+        "programmingLanguage": "Swift",
+        "runtimePlatform": "macOS 12 or later",
+        "license": "https://github.com/harshith-vaddiparthy/MacStats/blob/main/LICENSE",
+        "isBasedOn": "https://github.com/exelban/stats/tree/v3.1.5",
+        "author": {
+          "@type": "Person",
+          "name": "Harshith Vaddiparthy",
+          "url": "https://www.harshith.com/"
+        },
+        "isAccessibleForFree": true
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="./" aria-label="MacStats home"
+        ><img src="icon.png" width="35" height="35" alt="" />MacStats</a
+      >
+      <nav aria-label="MacStats">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#changelog">Changelog</a>
+        <a href="https://github.com/harshith-vaddiparthy/MacStats"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <img src="icon.png" width="100" height="100" alt="" />
+        <h1 id="title">Your Mac at a glance.</h1>
+        <p class="intro">MacStats puts CPU, memory, disk and network activity right in your menu bar.</p>
+        <div class="actions">
+          <a
+            class="download"
+            href="https://github.com/harshith-vaddiparthy/MacStats/releases/download/v1.1.0/MacStats-1.1.0.dmg"
+            aria-describedby="signing"
+            >Download for Mac <span aria-hidden="true">↓</span></a
+          >
+          <a class="secondary" href="#build">Build from source</a>
+        </div>
+        <p class="meta">v1.1.0 · 12.7 MB · Apple silicon and Intel</p>
+        <p class="notice" id="signing">
+          Locally signed, without Apple notarization. <a href="#install">macOS may block launch.</a>
+        </p>
+      </section>
+      <section id="features" class="split">
+        <div class="details">
+          <h2>What’s using your Mac?</h2>
+          <p>Click a reading in the menu bar to see what’s behind it.</p>
+          <dl>
+            <div>
+              <dt>CPU</dt>
+              <dd>
+                Check whether a spike has passed. See which cores are busy and which apps are doing the
+                work.
+              </dd>
+            </div>
+            <div>
+              <dt>Memory</dt>
+              <dd>
+                Compare memory pressure with how much RAM apps use and how much macOS has compressed.
+              </dd>
+            </div>
+            <div>
+              <dt>Disk and network</dt>
+              <dd>
+                Check free space before an export, then watch disk writes and upload speed as it runs.
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="ms-demo" aria-label="MacStats CPU panel">
+          <div class="ms-instrument">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="dark.png" />
+              <img
+                class="ms-panel"
+                width="592"
+                height="1356"
+                src="light.png"
+                fetchpriority="high"
+                alt="MacStats CPU panel showing load history, per-core usage, frequency, temperature and load averages"
+              />
+            </picture>
+          </div>
+          <figcaption>
+            <span class="caption">CPU preview</span>
+            <div role="group" aria-label="Preview appearance" hidden>
+              <button type="button" data-mode="light">Light</button>
+              <button type="button" data-mode="dark">Dark</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="install" class="split">
+        <div class="details">
+          <h2>Install MacStats</h2>
+          <p>For macOS 12 and later. Native Liquid Glass appears on macOS 26 and newer.</p>
+        </div>
+        <div class="instructions">
+          <ol>
+            <li>
+              Open
+              <a
+                href="https://github.com/harshith-vaddiparthy/MacStats/releases/download/v1.1.0/MacStats-1.1.0.dmg"
+                >MacStats-1.1.0.dmg</a
+              >.
+            </li>
+            <li>Drag the MacStats icon onto the Applications folder in the same window.</li>
+            <li>
+              Eject the disk image. Open MacStats from Applications and choose your menu bar readings.
+            </li>
+          </ol>
+          <p>
+            The v1.1.0 disk image contains a locally signed app. It failed Apple’s Gatekeeper assessment.
+            If macOS blocks it, build from the published source.
+          </p>
+          <div id="build">
+            <h3>Build from source</h3>
+            <p>
+              Unpack the
+              <a href="https://github.com/harshith-vaddiparthy/MacStats/archive/refs/tags/v1.1.0.zip"
+                >Swift source ZIP</a
+              >. Open <code>MacStats.xcodeproj</code> in Xcode 26 or later with Icon Composer. Select the
+              MacStats scheme and My Mac, then press <kbd>⌘</kbd> <kbd>R</kbd>.
+            </p>
+            <a href="https://github.com/harshith-vaddiparthy/MacStats#troubleshooting"
+              >Troubleshooting ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="changelog" class="split">
+        <h2>Changelog</h2>
+        <div>
+          <h3>
+            <a href="https://github.com/harshith-vaddiparthy/MacStats/releases/tag/v1.1.0"
+              >MacStats v1.1.0 ↗</a
+            >
+          </h3>
+          <time datetime="2026-12-22">December 22, 2026</time>
+          <p>
+            Native glass panels, graphite charts and a new gauge icon. The panels follow your Mac’s light
+            or dark appearance.
+          </p>
+          <a href="https://github.com/harshith-vaddiparthy/MacStats/releases">All releases ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Made by <a href="https://www.harshith.com/">Harshith</a>. Based on
+        <a href="https://github.com/exelban/stats/tree/v3.1.5"
+          >Stats by Serhiy Mytrovtsiy and contributors</a
+        >.
+      </p>
+      <a href="https://github.com/harshith-vaddiparthy/MacStats/blob/main/LICENSE">MIT license</a>
+      <a href="https://www.harshith.com/open-source">More open-source projects ↗</a>
+    </footer>
+  </body>
+</html>

@@ -7,7 +7,7 @@
 <p align="center">CPU load, memory use and free disk space in the Mac menu bar.</p>
 
 <p align="center">
-  <a href="https://www.harshith.com/macstats">Explore MacStats</a> · <a href="#build-and-run">Build and run</a> · <a href="#using-macstats">Using MacStats</a> · <a href="LICENSE">MIT license</a>
+  <a href="https://macstats.harshith.com/">Explore MacStats</a> · <a href="#build-and-run">Build and run</a> · <a href="#using-macstats">Using MacStats</a> · <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
@@ -16,6 +16,12 @@
 </p>
 
 I built MacStats on top of [Stats](https://github.com/exelban/stats) and use it to keep an eye on my Mac during builds. You can use, modify and share it under the [MIT license](LICENSE). Choose the readings you want in the menu bar. Click a reading to see the history, the processes behind it, and the controls for that module. The CPU panels above show two separate samples with the process list hidden.
+
+## Install MacStats
+
+The [MacStats 1.1.0 disk image](https://github.com/harshith-vaddiparthy/MacStats/releases/download/v1.1.0/MacStats-1.1.0.dmg) contains a universal build for Apple silicon and Intel. Open the DMG, drag MacStats onto Applications, eject the disk image and open the app from Applications.
+
+This build is locally signed and lacks Apple notarization. Gatekeeper rejected it during verification. If macOS blocks launch, [build from source](#build-and-run).
 
 ## Using MacStats
 
@@ -51,6 +57,16 @@ open build/Build/Products/Release/MacStats.app
 For development, open [MacStats.xcodeproj](MacStats.xcodeproj), select the **MacStats** scheme and **My Mac**, then press **⌘R**. For everyday use, copy the built app into Applications before enabling launch at login.
 
 The default build is signed locally. Manual update checks open [this repository’s releases](https://github.com/harshith-vaddiparthy/MacStats/releases). Automatic checks default to off.
+
+### Package a disk image
+
+After `make build`, install `dmgbuild==1.6.5` in a Python virtual environment and activate it. Run the following from the repository root.
+
+```sh
+make prepare-dmg DMG_APP="$PWD/build/Build/Products/Release/MacStats.app"
+```
+
+The default packaging input is the exported `build/MacStats.app`. The disk image preserves the input app’s signature and places an Applications shortcut beside it.
 
 ## Test
 
