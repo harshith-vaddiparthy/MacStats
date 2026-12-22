@@ -71,7 +71,6 @@ private class SetupContainer: NSStackView {
     private enum Step: Int, CaseIterable {
         case widgets, login
     }
-
     private let presets = SetupView_preset()
     private let login = SetupView_startAtLogin()
     private let main = NSView()
@@ -80,16 +79,13 @@ private class SetupContainer: NSStackView {
     private let prevBtn = NSButton()
     private let nextBtn = NSButton()
     private var step: Step = .widgets
-
     fileprivate var initialResponder: NSButton? {
         self.step == .widgets ? self.presets.selectedButton : self.login.checkbox
     }
-
     init() {
         super.init(frame: NSRect(origin: .zero, size: setupSize))
         self.orientation = .vertical
         self.spacing = 0
-
         let divider = NSBox()
         divider.boxType = .separator
         let footer = self.footerView()
@@ -102,7 +98,6 @@ private class SetupContainer: NSStackView {
             footer.widthAnchor.constraint(equalTo: self.widthAnchor),
             footer.heightAnchor.constraint(equalToConstant: 64)
         ])
-
         self.show(.widgets)
     }
     
@@ -119,25 +114,21 @@ private class SetupContainer: NSStackView {
         self.prevBtn.keyEquivalent = "\u{1b}"
         self.nextBtn.action = #selector(self.next)
         self.nextBtn.keyEquivalent = "\r"
-
         for button in [self.prevBtn, self.nextBtn] {
             button.target = self
             button.bezelStyle = .rounded
             button.controlSize = .large
             button.widthAnchor.constraint(greaterThanOrEqualToConstant: 88).isActive = true
         }
-
         let footer = NSStackView(views: [self.progress, self.stepTitle, NSView(), self.prevBtn, self.nextBtn])
         footer.alignment = .centerY
         footer.spacing = 10
         footer.edgeInsets = NSEdgeInsets(top: 0, left: 32, bottom: 0, right: 32)
         return footer
     }
-
     @objc private func prev() {
         self.show(.widgets)
     }
-
     @objc private func next() {
         if self.step == .widgets {
             self.show(.login)
@@ -145,7 +136,6 @@ private class SetupContainer: NSStackView {
             (self.window as? SetupWindow)?.hide()
         }
     }
-
     private func show(_ step: Step) {
         self.step = step
         let last = step == .login
@@ -155,7 +145,6 @@ private class SetupContainer: NSStackView {
         self.prevBtn.isEnabled = last
         self.nextBtn.title = last ? localizedString("Finish") : localizedString("Next")
         self.nextBtn.toolTip = last ? localizedString("Finish setup") : localizedString("Next page")
-
         if last {
             self.login.refresh()
         }
@@ -168,7 +157,6 @@ private class SetupContainer: NSStackView {
             page.trailingAnchor.constraint(equalTo: self.main.trailingAnchor, constant: -32),
             page.centerYAnchor.constraint(equalTo: self.main.centerYAnchor)
         ])
-
         if let window = self.window {
             window.recalculateKeyViewLoop()
             window.makeFirstResponder(self.initialResponder)
@@ -230,13 +218,11 @@ private class SetupView_preset: NSStackView {
     private var radios: [NSButton] = []
     private var bars: [NSView] = []
     fileprivate var selectedButton: NSButton? { self.radios.first { $0.state == .on } }
-
     init() {
         super.init(frame: .zero)
         self.orientation = .vertical
         self.alignment = .leading
         self.spacing = 18
-
         let icon = NSImageView(image: NSApp.applicationIconImage)
         icon.setAccessibilityElement(false)
         let title = NSTextField(wrappingLabelWithString: localizedString("Welcome to Stats"))
@@ -273,7 +259,6 @@ private class SetupView_preset: NSStackView {
         options.rowSpacing = 8
         options.yPlacement = .center
         options.setAccessibilityLabel(localizedString("Select preset"))
-
         for (i, preset) in self.presets.enumerated() {
             let widgets = preset.items.compactMap { item in
                 modules.first { $0.moduleType == item.module && $0.available }?.menuBar.widgets.first { $0.type == item.widget }
@@ -286,7 +271,6 @@ private class SetupView_preset: NSStackView {
             button.toolTip = details
             button.setAccessibilityHelp(details)
             self.radios.append(button)
-
             let bar = self.menuBarPreview(widgets)
             bar.addGestureRecognizer(NSClickGestureRecognizer(target: self, action: #selector(self.boxClicked)))
             self.bars.append(bar)
@@ -297,14 +281,12 @@ private class SetupView_preset: NSStackView {
         options.column(at: 1).xPlacement = .fill
         return options
     }
-
     override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
         for (button, bar) in zip(self.radios, self.bars) {
             self.setSelected(bar, button.state == .on)
         }
     }
-
     private func setSelected(_ bar: NSView, _ selected: Bool) {
         self.effectiveAppearance.performAsCurrentDrawingAppearance {
             let accent = NSColor.controlAccentColor
@@ -313,13 +295,11 @@ private class SetupView_preset: NSStackView {
             bar.layer?.borderColor = accent.cgColor
         }
     }
-
     private func menuBarPreview(_ widgets: [SWidget]) -> NSView {
         let names = widgets.map { localizedString($0.module) }
         let summary = NSTextField(wrappingLabelWithString: names.isEmpty ? localizedString("Unavailable") : ListFormatter.localizedString(byJoining: names))
         summary.font = .systemFont(ofSize: 12)
         summary.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-
         let bar = NSStackView(views: [summary, NSView()])
         bar.alignment = .centerY
         bar.spacing = Constants.Widget.spacing * 3
@@ -391,13 +371,11 @@ private class SetupView_startAtLogin: NSStackView {
     private let title = NSTextField(wrappingLabelWithString: "")
     private let message = NSTextField(wrappingLabelWithString: "")
     private let loginError = NSTextField(labelWithString: localizedString("Unavailable"))
-
     init() {
         super.init(frame: .zero)
         self.orientation = .vertical
         self.alignment = .centerX
         self.spacing = 24
-
         self.title.font = .systemFont(ofSize: 24, weight: .semibold)
         self.title.alignment = .center
         self.preview.alignment = .centerY
@@ -409,7 +387,6 @@ private class SetupView_startAtLogin: NSStackView {
         self.checkbox.cell?.wraps = true
         self.loginError.isHidden = true
         self.loginError.textColor = .secondaryLabelColor
-
         self.addArrangedSubview(self.title)
         self.addArrangedSubview(self.preview)
         self.addArrangedSubview(self.message)
@@ -422,11 +399,9 @@ private class SetupView_startAtLogin: NSStackView {
             self.checkbox.widthAnchor.constraint(lessThanOrEqualTo: self.widthAnchor)
         ])
     }
-
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-
     fileprivate func refresh() {
         // Read the actual choices, including hardware availability, without applying a preset on navigation.
         self.preview.arrangedSubviews.forEach { $0.removeFromSuperview() }
@@ -448,7 +423,6 @@ private class SetupView_startAtLogin: NSStackView {
         self.checkbox.state = LaunchAtLogin.isEnabled ? .on : .off
         self.loginError.isHidden = true
     }
-
     @objc private func toggle(_ sender: NSButton) {
         let requested = sender.state == .on
         LaunchAtLogin.isEnabled = requested

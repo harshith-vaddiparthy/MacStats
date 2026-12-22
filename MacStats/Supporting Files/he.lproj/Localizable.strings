@@ -37,7 +37,6 @@
 "Graphics" = "גרפיקה";
 "Close" = "סגירה";
 "Download" = "הורדה";
-"Install" = "התקנה";
 "Cancel" = "בטל";
 "Unavailable" = "לא זמין";
 "Yes" = "כן";
@@ -120,26 +119,14 @@
 "Recommended" = "מומלץ"; // gemma4:31b
 "Extended" = "מורחב"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "הפעל את האפליקציה באופן אוטומטי בעת הפעלת ה-Mac שלך"; // gemma4:31b
-"Do not start the application automatically when starting your Mac" = "אל תפעיל את האפליקציה באופן אוטומטי בעת הפעלת ה-Mac שלך"; // gemma4:31b
-"Do everything silently in the background (recommended)" = "לבצע הכל בשקט ברקע (מומלץ)"; // gemma4:31b
-"Check for a new version on startup" = "בדוק אם קיימת גרסה חדשה בעת ההפעלה"; // gemma4:31b
-"Check for a new version every day (once a day)" = "בדוק אם קיימת גרסה חדשה מדי יום (פעם ביום)"; // gemma4:31b
-"Check for a new version every week (once a week)" = "בדוק אם קיימת גרסה חדשה בכל שבוע (פעם בשבוע)"; // gemma4:31b
-"Check for a new version every month (once a month)" = "בדוק אם קיימת גרסה חדשה בכל חודש (פעם בחודש)"; // gemma4:31b
-"Never check for updates (not recommended)" = "לעולם לא לבדוק עדכונים (לא מומלץ)"; // gemma4:31b
 "The configuration is completed" = "ההגדרה הושלמה"; // translategemma:4b
-"finish_setup_message" = "הכל מוכן! \n MacStats הוא כלי קוד פתוח, הוא בחינם ותמיד יישאר כך. \n אם אתם נהנים ממנו, תוכלו לתמוך בפרויקט, זה תמיד מוערך!"; // gemma4:31b
 
 // Alerts
-"New version available" = "גרסא חדשה זמינה";
-"Click to install the new version of Stats" = "לחץ כדי להתקין את גרסת ה-MacStats החדשה";
-"Successfully updated" = "עודכן בהצלחה";
-"Stats was updated to v" = "MacStats עודכן לגרסה v%0";
 "Reset settings text" = "?כל הגדרות התוכנה יתאפסו והתוכנה תופעל מחדש. האם אתם בטוחים שאתם רוצים לעשות את זה";
 "Deregister text" = "המחשב יבוטל רישומו מ-System Stats ותתנתק מהמערכת. האם אתה בטוח שברצונך לעשות זאת?"; // gemma4:31b-it-qat
-"Support text" = "תודה על השימוש בסטטיסטיקה!\n\n תחזוקה ושיפור של פרויקט קוד פתוח זה דורש זמן ומשאבים. התמיכה שלך עוזרת לנו להמשיך לספק אפליקציה חינמית ומהימנה לכולם.\n\nאם אתה מוצא שסטטיסטיקות מועילות, שקול לתרום. כל טיפה עוזרת!";
 
 // Settings
+"Privacy" = "פרטיות";
 "Open Activity Monitor" = "פתח/י את מעקב הפעילות";
 "Report a bug" = "דווחו על באג";
 "Support the application" = "תתמכו באפליקציה";
@@ -154,7 +141,6 @@
 "Close module settings" = "סגור את הגדרות המודול"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "בדוק עדכונים";
 "At start" = "בעלייה";
 "Once per day" = "בכל יום";
 "Once per week" = "בכל שבוע";
@@ -197,14 +183,9 @@
 "Display" = "תצוגה"; // translategemma:4b
 
 // Update
-"The latest version of Stats installed" = "גרסת ה-MacStats האחרונה מותקנת";
-"Downloading..." = "...מוריד";
-"Installing..." = "מתקין..."; // qwen3.8:27b
 "Updating..." = "מעדכן..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats יתחיל מחדש אוטומטית"; // qwen3.8:27b
 "Current version: " = "  :גרסא נוכחית";
 "Latest version: " = "    :גרסא אחרונה";
-"Changelog" = "יומן שינויים"; // qwen3.8:27b
 
 // Widgets
 "Color" = "צבע";
@@ -568,7 +549,6 @@
 "Monitoring" = "ניטור"; // qwen3.8:27b
 "Modules" = "מודולים";
 "Control" = "בקרה"; // qwen3.8:27b
-"Update" = "עדכון"; // qwen3.8:27b
 "Sign in" = "התחבר"; // qwen3.8:27b
 "Sign out" = "התנתקות"; // qwen3.8:27b
 "Deregister" = "ביטול רישום"; // qwen3.8:27b

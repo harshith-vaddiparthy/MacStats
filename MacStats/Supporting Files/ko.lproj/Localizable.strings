@@ -37,7 +37,6 @@
 "Graphics" = "그래픽";
 "Close" = "닫기";
 "Download" = "다운로드";
-"Install" = "설치";
 "Cancel" = "취소";
 "Unavailable" = "사용할 수 없음";
 "Yes" = "예";
@@ -120,26 +119,14 @@
 "Recommended" = "권장"; // gemma4:31b
 "Extended" = "확장"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Mac 시동 시 애플리케이션 자동 시작";
-"Do not start the application automatically when starting your Mac" = "Mac 시동 시 애플리케이션 자동 시작 안 함";
-"Do everything silently in the background (recommended)" = "모든 것을 백그라운드에서 조용하게 처리 (권장)";
-"Check for a new version on startup" = "시작할 때 새 버전 확인";
-"Check for a new version every day (once a day)" = "매일 새 버전 확인 (하루에 한 번)";
-"Check for a new version every week (once a week)" = "주마다 새 버전 확인 (일주일에 한 번)";
-"Check for a new version every month (once a month)" = "달마다 새 버전 확인 (한 달에 한 번)";
-"Never check for updates (not recommended)" = "업데이트 확인 안 함 (추천하지 않음)";
 "The configuration is completed" = "설정이 완료되었습니다";
-"finish_setup_message" = "모든 것이 설정되었습니다! \n MacStats는 무료 오픈 소스 도구이며 앞으로도 그럴 것입니다. \n 이 애플리케이션이 마음에 드셨다면 프로젝트를 후원 하실 수 있습니다. 늘 감사합니다!";
 
 // Alerts
-"New version available" = "새로운 버전을 이용할 수 있습니다";
-"Click to install the new version of Stats" = "클릭하여 새 버전의 MacStats 설치";
-"Successfully updated" = "성공적으로 업데이트되었습니다";
-"Stats was updated to v" = "MacStats가 v%0 버전으로 업데이트되었습니다";
 "Reset settings text" = "모든 애플리케이션 설정이 재설정되고 다시 시작됩니다. 계속 진행하시겠습니까?";
 "Deregister text" = "기기가 System Stats에서 등록 해제되며 로그아웃됩니다. 정말로 진행하시겠습니까?"; // gemma4:31b-it-qat
-"Support text" = "MacStats를 사용해 주셔서 감사합니다!\n\n 이 오픈 소스 프로젝트를 유지 관리하고 개선하는 데는 시간과 리소스가 필요합니다. 여러분의 지원은 모든 사람에게 신뢰할 수 있는 무료 애플리케이션을 계속 제공하는 데 도움이 됩니다.\n\nMacStats가 도움이 된다면 기여를 고려해 주세요. 여러분의 작은 도움이 큰 힘이 됩니다!";
 
 // Settings
+"Privacy" = "개인정보 보호";
 "Open Activity Monitor" = "활동 모니터 열기";
 "Report a bug" = "버그 보고";
 "Support the application" = "애플리케이션 후원";
@@ -154,7 +141,6 @@
 "Close module settings" = "모듈 설정 닫기"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "업데이트 확인";
 "At start" = "시작할 때";
 "Once per day" = "하루에 한 번";
 "Once per week" = "일주일에 한 번";
@@ -197,14 +183,9 @@
 "Display" = "디스플레이";
 
 // Update
-"The latest version of Stats installed" = "최신 버전의 MacStats가 설치되어 있습니다";
-"Downloading..." = "다운로드 중...";
-"Installing..." = "설치 중..."; // qwen3.8:27b
 "Updating..." = "업데이트 중..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats가 자동으로 다시 시작됩니다"; // qwen3.8:27b
 "Current version: " = "현재 버전:  ";
 "Latest version: " = "최신 버전:    ";
-"Changelog" = "변경 사항"; // qwen3.8:27b
 
 // Widgets
 "Color" = "색상";
@@ -568,7 +549,6 @@
 "Monitoring" = "모니터링"; // qwen3.8:27b
 "Modules" = "모듈";
 "Control" = "제어"; // qwen3.8:27b
-"Update" = "업데이트"; // qwen3.8:27b
 "Sign in" = "로그인"; // qwen3.8:27b
 "Sign out" = "로그아웃"; // qwen3.8:27b
 "Deregister" = "등록 해제"; // qwen3.8:27b

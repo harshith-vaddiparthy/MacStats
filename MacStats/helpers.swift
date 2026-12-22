@@ -18,7 +18,6 @@ extension AppDelegate {
         if args.contains("--reset") {
             Store.shared.reset()
         }
-
         if let index = args.firstIndex(of: "--disable"), args.indices.contains(index + 1) {
             let names = Set(args[index + 1].lowercased().split(separator: ",").map(String.init))
             for module in modules where names.contains(module.config.name.lowercased()) {
@@ -26,20 +25,23 @@ extension AppDelegate {
             }
         }
     }
+}
 
+// MARK: - First launch
+
+extension AppDelegate {
     internal func defaultValues() {
         if Store.shared.exist(key: "runAtLoginInitialized") {
             LaunchAtLogin.migrate()
         }
         self.updateDockIcon()
     }
-
+    // Reopening the app before setup finishes should bring this same window forward.
     internal func setup(completion: @escaping () -> Void) {
         if Store.shared.exist(key: "setupProcess") || Store.shared.exist(key: "runAtLoginInitialized") {
             completion()
             return
         }
-
         let window = self.ensureSetupWindow()
         window.finishHandler = {
             Store.shared.set(key: "setupProcess", value: true)
@@ -47,7 +49,11 @@ extension AppDelegate {
         }
         window.show()
     }
+}
 
+// MARK: - Menu bar
+
+extension AppDelegate {
     @objc internal func listenForAppPause() {
         for module in modules {
             if self.pauseState && module.enabled {
@@ -58,7 +64,7 @@ extension AppDelegate {
         }
         self.icon()
     }
-
+    // Keep a way back to Settings while all module widgets are paused.
     internal func icon() {
         if self.pauseState {
             guard self.menuBarItem == nil else { return }
@@ -75,7 +81,6 @@ extension AppDelegate {
             self.menuBarItem = nil
         }
     }
-
     @objc internal func openSettings() {
         NotificationCenter.default.post(name: .toggleSettings, object: nil, userInfo: ["module": "Dashboard"])
     }

@@ -37,7 +37,6 @@
 "Graphics" = "Графика";
 "Close" = "Закрыть";
 "Download" = "Скачать";
-"Install" = "Установить";
 "Cancel" = "Отменить";
 "Unavailable" = "Недоступно";
 "Yes" = "Да";
@@ -120,26 +119,14 @@
 "Recommended" = "Рекомендованный";
 "Extended" = "Расширенный";
 "Start the application automatically when starting your Mac" = "Запуск приложения автоматически при запуске Mac";
-"Do not start the application automatically when starting your Mac" = "Не запускать приложение автоматически при запуске Mac";
-"Do everything silently in the background (recommended)" = "Делать все тихо в фоновом режиме (рекомендуется)";
-"Check for a new version on startup" = "Проверять наличие новой версии при запуске";
-"Check for a new version every day (once a day)" = "Проверять наличие новой версии каждый день (один раз в день)";
-"Check for a new version every week (once a week)" = "Проверять наличие новой версии каждую неделю (раз в неделю)";
-"Check for a new version every month (once a month)" = "Проверять наличие новой версии каждый месяц (раз в месяц)";
-"Never check for updates (not recommended)" = "Никогда не проверять наличие обновлений (не рекомендуется)";
 "The configuration is completed" = "Настройка завершена";
-"finish_setup_message" = "Все готово! \n MacStats — это инструмент с открытым исходным кодом, он бесплатный и всегда будет бесплатным. \n Если вам нравится, вы можете поддержать проект, это всегда ценно!";
 
 // Alerts
-"New version available" = "Доступна новая версия";
-"Click to install the new version of Stats" = "Нажмите, чтобы установить новую версию MacStats";
-"Successfully updated" = "Успешно обновлено";
-"Stats was updated to v" = "MacStats обновлено до v%0";
 "Reset settings text" = "Все настройки приложения будут сброшены, и приложение будет перезапущено. Вы уверены, что хотите это сделать?";
 "Deregister text" = "Компьютер будет удален из System Stats, и вы выйдете из системы. Вы уверены, что хотите это сделать?";
-"Support text" = "Спасибо за использование MacStats.\n\n Поддержание и улучшение этого проекта с открытым исходным кодом требует времени и ресурсов. Ваша поддержка помогает нам продолжать предоставлять бесплатное и надежное приложение для всех.\n\nЕсли вы находите MacStats полезным, пожалуйста, подумайте о том, чтобы сделать взнос. Каждый маленький кусочек помогает!";
 
 // Settings
+"Privacy" = "Конфиденциальность";
 "Open Activity Monitor" = "Открыть Мониторинг системы";
 "Report a bug" = "Сообщить об ошибке";
 "Support the application" = "Поддержите приложение";
@@ -154,7 +141,6 @@
 "Close module settings" = "Закрыть настройки модуля"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Проверять обновления";
 "At start" = "При включении";
 "Once per day" = "Раз в день";
 "Once per week" = "Раз в неделю";
@@ -197,14 +183,9 @@
 "Display" = "Монитор";
 
 // Update
-"The latest version of Stats installed" = "Установлена последняя версия";
-"Downloading..." = "Скачивание...";
-"Installing..." = "Установка..."; // qwen3.8:27b
 "Updating..." = "Обновление..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats будет автоматически перезапущен"; // qwen3.8:27b
 "Current version: " = "Текущая версия:      ";
 "Latest version: " = "Последняя версия:  ";
-"Changelog" = "Журнал изменений"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Цвет";
@@ -568,7 +549,6 @@
 "Monitoring" = "Мониторинг"; // qwen3.8:27b
 "Modules" = "Модули";
 "Control" = "Управление"; // qwen3.8:27b
-"Update" = "Обновить"; // qwen3.8:27b
 "Sign in" = "Войти"; // qwen3.8:27b
 "Sign out" = "Выйти"; // qwen3.8:27b
 "Deregister" = "Отменить регистрацию"; // qwen3.8:27b

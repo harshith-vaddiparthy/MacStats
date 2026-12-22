@@ -37,7 +37,6 @@
 "Graphics" = "Grafičke kartice";
 "Close" = "Zatvori";
 "Download" = "Preuzmi";
-"Install" = "Instaliraj";
 "Cancel" = "Odustani";
 "Unavailable" = "Nedostupno";
 "Yes" = "Da";
@@ -120,26 +119,14 @@
 "Recommended" = "Preporučeno"; // gemma4:31b
 "Extended" = "Prošireno"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Pokreni program automatski pri pokretanju računala";
-"Do not start the application automatically when starting your Mac" = "Nemoj pokrenuti program automatski pri pokretanju računala";
-"Do everything silently in the background (recommended)" = "Obavi sve tiho u pozadini (preporučuje se)";
-"Check for a new version on startup" = "Traži nove verzije pri pokretanju programa";
-"Check for a new version every day (once a day)" = "Traži nove verzije svaki dan (jednom dnevno)";
-"Check for a new version every week (once a week)" = "Traži nove verzije svaki tjedan (jednom tjedno)";
-"Check for a new version every month (once a month)" = "Traži nove verzije svaki mjesec (jednom mjesečno)";
-"Never check for updates (not recommended)" = "Nikada nemoj tražiti nove verzije (ne preporučuje se)";
 "The configuration is completed" = "Konfiguracija je završena";
-"finish_setup_message" = "Sve je postavljeno! \n MacStats je alat otvorenog koda, besplatan je i uvijek će takav biti. \n Ako ti se program sviđa, možeš podržati projekt. Zahvalni smo za svaku vrstu podrške!!";
 
 // Alerts
-"New version available" = "Dostupna je nova verzija";
-"Click to install the new version of Stats" = "Pritisni za instaliranje nove verzije programa MacStats";
-"Successfully updated" = "Aktualiziranje je uspjelo";
-"Stats was updated to v" = "MacStats je aktualiziran na v%0";
 "Reset settings text" = "Sve postavke programa će se resetirati i program će se ponovo pokrenuti. Stvarno to želiš učiniti?";
 "Deregister text" = "Računalo će biti odregistrirano iz System Statsa i bit ćete odjavljeni. Jeste li sigurni da to želite učiniti?"; // gemma4:31b-it-qat
-"Support text" = "Hvala vam što koristite MacStats!\n\nOdržavanje i poboljšanje ovog projekta otvorenog koda zahtijeva vrijeme i resurse. Vaša nam podrška pomaže da nastavimo pružati besplatnu i pouzdanu aplikaciju za sve.\n\nAko smatrate da je MacStats koristan, razmislite o davanju doprinosa. Svako malo pomaže!";
 
 // Settings
+"Privacy" = "Privatnost";
 "Open Activity Monitor" = "Otvori program „Praćenje aktivnosti”";
 "Report a bug" = "Prijavi grešku";
 "Support the application" = "Podrži program";
@@ -154,7 +141,6 @@
 "Close module settings" = "Zatvori postavke modula"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Traži nove verzije";
 "At start" = "Prilikom pokretanja programa";
 "Once per day" = "Jednom dnevno";
 "Once per week" = "Jednom tjedno";
@@ -197,14 +183,9 @@
 "Display" = "Zaslon"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "Instalirana je najnovija verzija programa MacStats";
-"Downloading..." = "Preuzimanje...";
-"Installing..." = "Instaliranje..."; // qwen3.8:27b
 "Updating..." = "Ažuriranje..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats će se automatski ponovno pokrenuti"; // qwen3.8:27b
 "Current version: " = "Trenutačna verzija:  ";
 "Latest version: " = "Najnovija verzija:    ";
-"Changelog" = "Izmjene"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Boja";
@@ -568,7 +549,6 @@
 "Monitoring" = "Praćenje"; // qwen3.8:27b
 "Modules" = "Moduli";
 "Control" = "Upravljanje"; // qwen3.8:27b
-"Update" = "Ažuriraj"; // qwen3.8:27b
 "Sign in" = "Prijava"; // qwen3.8:27b
 "Sign out" = "Odjava"; // qwen3.8:27b
 "Deregister" = "Odjaviti"; // qwen3.8:27b

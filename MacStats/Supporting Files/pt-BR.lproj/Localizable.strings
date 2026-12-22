@@ -37,7 +37,6 @@
 "Graphics" = "Gráficos";
 "Close" = "Fechar";
 "Download" = "Baixar";
-"Install" = "Instalar";
 "Cancel" = "Cancelar";
 "Unavailable" = "Indisponível";
 "Yes" = "Sim";
@@ -120,26 +119,14 @@
 "Recommended" = "Recomendado"; // gemma4:31b
 "Extended" = "Estendido"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Iniciar o aplicativo automaticamente ao iniciar seu Mac";
-"Do not start the application automatically when starting your Mac" = "Não iniciar o aplicativo automaticamente ao iniciar seu Mac";
-"Do everything silently in the background (recommended)" = "Faça tudo silenciosamente em segundo plano (recomendado)";
-"Check for a new version on startup" = "Verifique se há uma nova versão ao iniciar";
-"Check for a new version every day (once a day)" = "Verifique se há uma nova versão todos os dias (uma vez por dia)";
-"Check for a new version every week (once a week)" = "Verifique se há uma nova versão toda semana (uma vez por semana)";
-"Check for a new version every month (once a month)" = "Verifique se há uma nova versão todos os meses (uma vez por mês)";
-"Never check for updates (not recommended)" = "Nunca verifique se há atualizações (não recomendado)";
 "The configuration is completed" = "A configuração está concluída";
-"finish_setup_message" = "Tudo pronto! \n O MacStats é uma ferramenta de código aberto, é gratuita e sempre será. \n Se você gostou, você pode apoiar o projeto, sua ajuda sempre será bem vinda!";
 
 // Alerts
-"New version available" = "Nova versão disponível";
-"Click to install the new version of Stats" = "Clique para instalar a nova versão do MacStats";
-"Successfully updated" = "Atualizado com sucesso";
-"Stats was updated to v" = "MacStats foi atualizado para v%0";
 "Reset settings text" = "Todas as configurações do aplicativo serão redefinidas e o aplicativo será reiniciado. Tem certeza de que deseja fazer isso?";
 "Deregister text" = "O computador será desregistrado do System Stats e você será desconectado. Tem certeza de que deseja fazer isso?"; // gemma4:31b-it-qat
-"Support text" = "Obrigado por usar o MacStats!\n\nA manutenção e o aprimoramento deste projeto de código aberto exigem tempo e recursos. Seu apoio nos ajuda a continuar fornecendo um aplicativo gratuito e confiável para todos.\n\nSe você acha o MacStats útil, considere fazer uma contribuição. Cada pedacinho ajuda!";
 
 // Settings
+"Privacy" = "Privacidade";
 "Open Activity Monitor" = "Abrir Monitor de Atividades";
 "Report a bug" = "Reportar um erro";
 "Support the application" = "Apoie o aplicativo";
@@ -154,7 +141,6 @@
 "Close module settings" = "Fechar configurações do módulo"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Verificar se há atualizações";
 "At start" = "Ao iniciar";
 "Once per day" = "Uma vez por dia";
 "Once per week" = "Uma vez por semana";
@@ -197,14 +183,9 @@
 "Display" = "Tela"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "A versão mais recente do MacStats está instalada";
-"Downloading..." = "Baixando...";
-"Installing..." = "Instalando..."; // qwen3.8:27b
 "Updating..." = "Atualizando..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats será reiniciado automaticamente"; // qwen3.8:27b
 "Current version: " = "Versão atual: ";
 "Latest version: " = "Última versão: ";
-"Changelog" = "Registro de alterações"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Cor";
@@ -568,7 +549,6 @@
 "Monitoring" = "Monitoramento"; // qwen3.8:27b
 "Modules" = "Módulos";
 "Control" = "Controle"; // qwen3.8:27b
-"Update" = "Atualizar"; // qwen3.8:27b
 "Sign in" = "Entrar"; // qwen3.8:27b
 "Sign out" = "Sair"; // qwen3.8:27b
 "Deregister" = "Desregistrar"; // qwen3.8:27b

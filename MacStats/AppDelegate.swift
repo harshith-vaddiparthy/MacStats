@@ -7,8 +7,6 @@
 //
 
 import Cocoa
-
-import Cocoa
 import Kit
 
 import CPU

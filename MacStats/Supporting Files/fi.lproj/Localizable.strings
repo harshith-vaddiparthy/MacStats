@@ -37,7 +37,6 @@
 "Graphics" = "Grafiikka";
 "Close" = "Sulje";
 "Download" = "Lataa";
-"Install" = "Asenna";
 "Cancel" = "Peruuta";
 "Unavailable" = "Ei saatavilla";
 "Yes" = "Kyllä";
@@ -120,26 +119,14 @@
 "Recommended" = "Suositeltu"; // gemma4:31b
 "Extended" = "Laajennettu"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Käynnistä sovellus automaattisesti, kun käynnistät Macin";
-"Do not start the application automatically when starting your Mac" = "Älä käynnistä sovellusta automaattisesti, kun käynnistät Macin";
-"Do everything silently in the background (recommended)" = "Tee kaikki hiljaisesti taustalla (suositeltu)";
-"Check for a new version on startup" = "Tarkista uusi versio käynnistyksen yhteydessä";
-"Check for a new version every day (once a day)" = "Tarkista uusi versio päivittäin (kerran päivässä)";
-"Check for a new version every week (once a week)" = "Tarkista uusi versio viikoittain (kerran viikossa)";
-"Check for a new version every month (once a month)" = "Tarkista uusi versio kuukausittain (kerran kuukaudessa)";
-"Never check for updates (not recommended)" = "Älä koskaan tarkista päivityksiä (ei suositeltu)";
 "The configuration is completed" = "Määritys on valmis";
-"finish_setup_message" = "Kaikki on valmista! \n MacStats on avoimen lähdekoodin työkalu, se on ilmainen ja tulee aina olemaan. \n Jos pidät siitä, voit tukea projektia, mikä on aina arvostettua!";
 
 // Alerts
-"New version available" = "Uusi versio saatavilla";
-"Click to install the new version of Stats" = "Klikkaa asentaaksesi uuden version MacStatsista";
-"Successfully updated" = "Päivitys onnistui";
-"Stats was updated to v" = "MacStats päivitettiin versioon v%0";
 "Reset settings text" = "Kaikki sovelluksen asetukset nollataan, ja sovellus käynnistetään uudelleen. Haluatko varmasti tehdä tämän?";
 "Deregister text" = "Laite poistetaan rekisteröinnistä System Statsista ja sinut kirjataan ulos. Oletko varma, että haluat tehdä tämän?"; // gemma4:31b-it-qat
-"Support text" = "Kiitos, että käytät MacStatsia!\n\n Tämän avoimen lähdekoodin projektin ylläpitäminen ja parantaminen vie aikaa ja resursseja. Tukesi auttaa meitä jatkossakin tarjoamaan ilmaisen ja luotettavan sovelluksen kaikille.\n\nJos MacStats on mielestäsi hyödyllinen, harkitse lahjoituksen tekemistä. Jokainen pieni osa auttaa!";
 
 // Settings
+"Privacy" = "Tietosuoja";
 "Open Activity Monitor" = "Avaa Aktiviteettimonitori";
 "Report a bug" = "Ilmoita virheestä";
 "Support the application" = "Tue sovellusta";
@@ -154,7 +141,6 @@
 "Close module settings" = "Sulje moduulin asetukset"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Tarkista päivitykset";
 "At start" = "Käynnistyksessä";
 "Once per day" = "Kerran päivässä";
 "Once per week" = "Kerran viikossa";
@@ -197,14 +183,9 @@
 "Display" = "Näyttö"; // translategemma:4b
 
 // Update
-"The latest version of Stats installed" = "MacStats on päivitetty viimeisimpään versioon";
-"Downloading..." = "Ladataan...";
-"Installing..." = "Asennetaan..."; // qwen3.8:27b
 "Updating..." = "Päivitetään..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats käynnistyy uudelleen automaattisesti"; // qwen3.8:27b
 "Current version: " = "Nykyinen versio:  ";
 "Latest version: " = "Viimeisin versio:    ";
-"Changelog" = "Muutosloki"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Väri";
@@ -568,7 +549,6 @@
 "Monitoring" = "Seuranta"; // qwen3.8:27b
 "Modules" = "Moduulit";
 "Control" = "Hallinta"; // qwen3.8:27b
-"Update" = "Päivitä"; // qwen3.8:27b
 "Sign in" = "Kirjaudu sisään"; // qwen3.8:27b
 "Sign out" = "Kirjaudu ulos"; // qwen3.8:27b
 "Deregister" = "Poista rekisteröinti"; // qwen3.8:27b

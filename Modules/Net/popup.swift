@@ -851,7 +851,6 @@ internal class Popup: PopupWrapper {
         self.syncAddressVisibility()
         NotificationCenter.default.post(name: .refreshPublicIP, object: nil)
     }
-
     private func syncAddressVisibility() {
         let enabled = Store.shared.bool(key: "\(self.title)_publicIP", defaultValue: false)
         guard enabled != self.publicIPState else { return }
@@ -864,7 +863,6 @@ internal class Popup: PopupWrapper {
         }
         self.resizeToFitContent()
     }
-
     @objc private func toggleFixedScale(_ newValue: Int) {
         self.chart?.setScale(self.chartScale, Double(self.chartFixedScaleSize.toBytes(newValue)))
         Store.shared.set(key: "\(self.title)_chartFixedScale", value: newValue)

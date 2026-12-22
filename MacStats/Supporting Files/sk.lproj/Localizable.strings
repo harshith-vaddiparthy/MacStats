@@ -37,7 +37,6 @@
 "Graphics" = "Grafika";
 "Close" = "Zavrieť";
 "Download" = "Stiahnuť";
-"Install" = "Inštalovať";
 "Cancel" = "Zrušiť";
 "Unavailable" = "Nedostupné";
 "Yes" = "Áno";
@@ -120,26 +119,14 @@
 "Recommended" = "Odporúčané"; // gemma4:31b
 "Extended" = "Rozšírené"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Automaticky spustiť aplikáciu pri štarte systému";
-"Do not start the application automatically when starting your Mac" = "Nespúšťať aplikáciu automaticky pri štarte systému";
-"Do everything silently in the background (recommended)" = "Vykonávať všetko v tichosti na pozadí (odporúčané)";
-"Check for a new version on startup" = "Kontrola novej verzie pri spustení";
-"Check for a new version every day (once a day)" = "Kontrola novej verzie každý deň (raz denne)";
-"Check for a new version every week (once a week)" = "Kontrola novej verzie každý týždeň (raz týždenne)";
-"Check for a new version every month (once a month)" = "Kontrola novej verzie každý mesiac (raz mesačne)";
-"Never check for updates (not recommended)" = "Nikdy nekontrolovať aktualizácie (neodporúča sa)";
 "The configuration is completed" = "Konfigurácia je dokončená";
-"finish_setup_message" = "Všetko je pripravené! \n MacStats je open source nástroj, který je zadarmo a vždy bude. \n Ak sa vám páči, môžete projekt podporiť, ceníme si to!";
 
 // Alerts
-"New version available" = "Je k dispozícii nová verzia";
-"Click to install the new version of Stats" = "Inštalovať novú verziu MacStats";
-"Successfully updated" = "Úspešne aktualizované";
-"Stats was updated to v" = "MacStats bol aktualizovaný na v%0";
 "Reset settings text" = "Všetky nastavenia aplikácie budú zresetované a aplikácia bude reštartovaná. Ste si istý, že chcete pokračovať?";
 "Deregister text" = "Počítač bude odregistrovaný zo System Stats a vy budete odhlásení. Ste si istí, že to chcete urobiť?"; // gemma4:31b-it-qat
-"Support text" = "Ďakujeme, že používate MacStats!\n\n Udržiavanie a zlepšovanie tohto open-source projektu si vyžaduje čas a zdroje. Vaša podpora nám pomáha pokračovať v poskytovaní bezplatnej a spoľahlivej aplikácie pre každého.\n\nAk považujete MacStats za užitočné, zvážte prosím možnosť prispieť. Každý malý kúsok pomôže!";
 
 // Settings
+"Privacy" = "Súkromie";
 "Open Activity Monitor" = "Otvoriť Monitor aktivity";
 "Report a bug" = "Nahlásiť chybu";
 "Support the application" = "Podporte aplikáciu";
@@ -154,7 +141,6 @@
 "Close module settings" = "Zavrieť nastavenia modulu"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Skontrolovať aktualizácie";
 "At start" = "Pri štarte";
 "Once per day" = "Raz denne";
 "Once per week" = "Raz týždenne";
@@ -197,14 +183,9 @@
 "Display" = "Displej"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "Bola nainštalovaná najnovšia verzia MacStats";
-"Downloading..." = "Sťahovanie...";
-"Installing..." = "Inštalácia..."; // qwen3.8:27b
 "Updating..." = "Aktualizovanie..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats sa automaticky reštartuje"; // qwen3.8:27b
 "Current version: " = "Aktuálna verzia: ";
 "Latest version: " = "Najnovšia verzia: ";
-"Changelog" = "Zoznam zmien"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Farba";
@@ -568,7 +549,6 @@
 "Monitoring" = "Monitorovanie"; // qwen3.8:27b
 "Modules" = "Moduly";
 "Control" = "Ovládanie"; // qwen3.8:27b
-"Update" = "Aktualizovať"; // qwen3.8:27b
 "Sign in" = "Prihlásiť sa"; // qwen3.8:27b
 "Sign out" = "Odhlásiť sa"; // qwen3.8:27b
 "Deregister" = "Odhlásiť"; // qwen3.8:27b

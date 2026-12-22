@@ -37,7 +37,6 @@
 "Graphics" = "Grafică";
 "Close" = "Închide";
 "Download" = "Descarcă";
-"Install" = "Instalează";
 "Cancel" = "Anulează";
 "Unavailable" = "Indisponibil";
 "Yes" = "Da";
@@ -120,26 +119,14 @@
 "Recommended" = "Recomandat"; // gemma4:31b
 "Extended" = "Extins"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Porniți aplicația automat la pornirea Mac-ului"; // gemma4:31b
-"Do not start the application automatically when starting your Mac" = "Nu lansați aplicația automat la pornirea Mac-ului"; // gemma4:31b
-"Do everything silently in the background (recommended)" = "Execută totul silențios în fundal (recomandat)"; // gemma4:31b
-"Check for a new version on startup" = "Verifică dacă există o versiune nouă la pornire"; // gemma4:31b
-"Check for a new version every day (once a day)" = "Verifică dacă există o versiune nouă în fiecare zi (o dată pe zi)"; // gemma4:31b
-"Check for a new version every week (once a week)" = "Verifică dacă există o versiune nouă în fiecare săptămână (o dată pe săptămână)"; // gemma4:31b
-"Check for a new version every month (once a month)" = "Verifică dacă există o versiune nouă în fiecare lună (o dată pe lună)"; // gemma4:31b
-"Never check for updates (not recommended)" = "Nu verifica niciodată actualizările (nu este recomandat)"; // gemma4:31b
 "The configuration is completed" = "Configurarea este finalizată"; // gemma4:31b
-"finish_setup_message" = "Totul este configurat! \n MacStats este un instrument open source, este gratuit și va rămâne așa. \n Dacă vă place, puteți susține proiectul, este întotdeauna apreciat!"; // gemma4:31b
 
 // Alerts
-"New version available" = "Versiune nouă disponibilă";
-"Click to install the new version of Stats" = "Click aici pentru a instala noua versiune MacStats";
-"Successfully updated" = "Actualizat cu succes";
-"Stats was updated to v" = "MacStats a fost actualizat la v%0";
 "Reset settings text" = "Toate setările aplicației vor fi resetate și aplicația va fi repornită. Sunteți sigur că doriți să faceți acest lucru?"; // gemma4:31b
 "Deregister text" = "Calculatorul va fi dezînregistrat din System Stats și veți fi deconectat. Sunteți sigur că doriți să faceți acest lucru?"; // gemma4:31b-it-qat
-"Support text" = "Vă mulțumim pentru utilizarea MacStats!\n\n Menținerea și îmbunătățirea acestui proiect open-source necesită timp și resurse. Sprijinul dumneavoastră ne ajută să continuăm să oferim o aplicație gratuită și fiabilă pentru toată lumea.\n\nDacă MacStats vă este util, vă rugăm să luați în considerare posibilitatea de a face o contribuție. Fiecare bănuț ajută!";
 
 // Settings
+"Privacy" = "Confidențialitate";
 "Open Activity Monitor" = "Deschide Monitorul de Activitate";
 "Report a bug" = "Raportează o eroare";
 "Support the application" = "Susține aplicația";
@@ -154,7 +141,6 @@
 "Close module settings" = "Închide setările modulului"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Verifică pentru actualizări";
 "At start" = "La pornire";
 "Once per day" = "Odată pe zi";
 "Once per week" = "Odată pe săptămână";
@@ -197,14 +183,9 @@
 "Display" = "Ecran"; // translategemma:4b
 
 // Update
-"The latest version of Stats installed" = "Cea mai recentă versiune de MacStats instalată";
-"Downloading..." = "Se descarcă...";
-"Installing..." = "Se instalează..."; // qwen3.8:27b
 "Updating..." = "Se actualizează..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats se va reporni automat"; // qwen3.8:27b
 "Current version: " = "Versiunea curentă: ";
 "Latest version: " = "Versiunea cea mai recentă: ";
-"Changelog" = "Jurnalul modificărilor"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Culoare";
@@ -568,7 +549,6 @@
 "Monitoring" = "Monitorizare"; // qwen3.8:27b
 "Modules" = "Module";
 "Control" = "Control";
-"Update" = "Actualizare"; // qwen3.8:27b
 "Sign in" = "Autentificare"; // qwen3.8:27b
 "Sign out" = "Deconectare"; // qwen3.8:27b
 "Deregister" = "Deregistrare"; // qwen3.8:27b

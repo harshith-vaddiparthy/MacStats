@@ -16,7 +16,6 @@ import Foundation
 internal struct Version {
     let number: (major: Int, minor: Int, patch: Int)
     let beta: Int?
-
     init(_ value: String) {
         let parts = value.replacingOccurrences(of: "v", with: "").condenseWhitespace().components(separatedBy: "-")
         let numbers = parts[0].split(separator: ".").map { Int($0) ?? 0 }

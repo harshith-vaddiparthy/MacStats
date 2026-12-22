@@ -37,7 +37,6 @@
 "Graphics" = "Графіка";
 "Close" = "Закрити";
 "Download" = "Завантажити";
-"Install" = "Встановити";
 "Cancel" = "Скасувати";
 "Unavailable" = "Недоступно";
 "Yes" = "Так";
@@ -120,26 +119,14 @@
 "Recommended" = "Рекомендований";
 "Extended" = "Розширений";
 "Start the application automatically when starting your Mac" = "Запускати програму автоматично під час запуску Mac";
-"Do not start the application automatically when starting your Mac" = "Не запускати програму автоматично під час запуску Mac";
-"Do everything silently in the background (recommended)" = "Робити усе у фоновому режимі (рекомендовано)";
-"Check for a new version on startup" = "Перевірти наявність нової версії під час запуску програми";
-"Check for a new version every day (once a day)" = "Щодня перевіряти наявність нової версії (один раз на день)";
-"Check for a new version every week (once a week)" = "Щотижня перевіряти наявність нової версії (раз на тиждень)";
-"Check for a new version every month (once a month)" = "Перевіряти наявність нової версії щомісяця (раз на місяць)";
-"Never check for updates (not recommended)" = "Ніколи не перевіряти наявність оновлень (не рекомендовано)";
 "The configuration is completed" = "Налаштування завершено";
-"finish_setup_message" = "Все налаштовано! \n MacStats — це інструмент з відкритим вихідним кодом, він безкоштовний і таким завжди буде. \n Якщо вам це подобається ви можете підтримати проект, це завжди цінується!";
 
 // Alerts
-"New version available" = "Доступна нова версія";
-"Click to install the new version of Stats" = "Натисніть щоб встановити нову версію MacStats";
-"Successfully updated" = "Успішно оновленно";
-"Stats was updated to v" = "MacStats оновлено до v%0";
 "Reset settings text" = "Усі налаштування програми буде скинуто, і програма буде перезапущена. Ви впевнені, що хочете це зробити?";
 "Deregister text" = "Реєстрацію програми буде скасовано в System Stats, і ви вийдете з неї. Ви впевнені, що хочете це зробити?";
-"Support text" = "Дякуємо за використання MacStats!\n\n Підтримка і вдосконалення цього проекту з відкритим вихідним кодом вимагає часу і ресурсів. Ваша підтримка допомагає нам продовжувати надавати безкоштовну і надійну програму для всіх.\n\nЯкщо ви вважаєте MacStats корисною, будь ласка, зробіть свій внесок. Кожна копійка допомагає!";
 
 // Settings
+"Privacy" = "Приватність";
 "Open Activity Monitor" = "Відкрити Монітор активності";
 "Report a bug" = "Повідомити про помилку";
 "Support the application" = "Підтримати програму";
@@ -154,7 +141,6 @@
 "Close module settings" = "Закрити налаштування модуля"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Перевіряти оновлення";
 "At start" = "При включенні";
 "Once per day" = "Раз на день";
 "Once per week" = "Раз на тиждень";
@@ -197,14 +183,9 @@
 "Display" = "Монітор";
 
 // Update
-"The latest version of Stats installed" = "Встановлено останню версію";
-"Downloading..." = "Завантаження...";
-"Installing..." = "Встановлюється..."; // qwen3.8:27b
 "Updating..." = "Оновлення..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats автоматично перезапуститься"; // qwen3.8:27b
 "Current version: " = "Поточна версія:  ";
 "Latest version: " = "Остання версія:  ";
-"Changelog" = "Журнал змін"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Колір";
@@ -568,7 +549,6 @@
 "Monitoring" = "Моніторинг"; // qwen3.8:27b
 "Modules" = "Модулі";
 "Control" = "Керування"; // qwen3.8:27b
-"Update" = "Оновити"; // qwen3.8:27b
 "Sign in" = "Увійти"; // qwen3.8:27b
 "Sign out" = "Вийти"; // qwen3.8:27b
 "Deregister" = "Зняти з реєстрації"; // qwen3.8:27b

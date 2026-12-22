@@ -37,7 +37,6 @@
 "Graphics" = "Γραφικά";
 "Close" = "Κλειστό";
 "Download" = "Λήψη";
-"Install" = "Εγκατάσταση";
 "Cancel" = "Ακύρωση";
 "Unavailable" = "Μη Διαθέσιμο";
 "Yes" = "Ναι";
@@ -120,26 +119,14 @@
 "Recommended" = "Προτεινόμενο"; // gemma4:31b
 "Extended" = "Εκτεταμένη"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "Εκκίνηση της εφαρμογής αυτόματα κατά την εκκίνηση του Mac σας"; // gemma4:31b
-"Do not start the application automatically when starting your Mac" = "Μην εκκινείτε την εφαρμογή αυτόματα κατά την εκκίνηση του Mac σας"; // gemma4:31b
-"Do everything silently in the background (recommended)" = "Κάντε τα πάντα αθόρυβα στο παρασκήνιο (συνιστάται)"; // translategemma:4b
-"Check for a new version on startup" = "Έλεγχος για νέα έκδοση κατά την εκκίνηση"; // gemma4:31b
-"Check for a new version every day (once a day)" = "Έλεγχος για νέα έκδοση κάθε μέρα (μία φορά την ημέρα)"; // gemma4:31b
-"Check for a new version every week (once a week)" = "Έλεγχος για νέα έκδοση κάθε εβδομάδα (μία φορά την εβδομάδα)"; // gemma4:31b
-"Check for a new version every month (once a month)" = "Έλεγχος για νέα έκδοση κάθε μήνα (μία φορά τον μήνα)"; // gemma4:31b
-"Never check for updates (not recommended)" = "Ποτέ μην ελέγχετε για ενημερώσεις (δεν συνιστάται)"; // gemma4:31b
 "The configuration is completed" = "Η διαμόρφωση ολοκληρώθηκε"; // gemma4:31b
-"finish_setup_message" = "Όλα είναι έτοιμα! \n Το MacStats είναι ένα εργαλείο ανοιχτού κώδικα, είναι δωρεάν και θα παραμείνει έτσι. \n Αν σας αρέσει, μπορείτε να υποστηρίξετε το έργο, εκτιμάται πάντα!"; // gemma4:31b
 
 // Alerts
-"New version available" = "Νέα έκδοση διαθέσιμη";
-"Click to install the new version of Stats" = "Πάτησε εδώ για την εγκατάσταση της νέας έκδοσης του MacStats";
-"Successfully updated" = "Επιτυχής ενημέρωση";
-"Stats was updated to v" = "Το MacStats ενημερώθηκε στην έκδοση %0";
 "Reset settings text" = "Όλες οι ρυθμίσεις της εφαρμογής θα αρχικοποιηθούν και η εφαρμογή θα επανεκκινηθεί. Είστε σίγουροι;";
 "Deregister text" = "Ο υπολογιστής θα απαγραφεί από το System Stats και θα αποσυνδεθείτε. Είστε σίγουροι ότι θέλετε να το κάνετε αυτό;"; // gemma4:31b-it-qat
-"Support text" = "Σας ευχαριστούμε για τη χρήση των MacStats!\n\n Η συντήρηση και η βελτίωση αυτού του έργου ανοιχτού κώδικα απαιτεί χρόνο και πόρους. Η υποστήριξή σας μας βοηθά να συνεχίσουμε να παρέχουμε μια δωρεάν και αξιόπιστη εφαρμογή για όλους.\n\nΕάν βρίσκετε το MacStats χρήσιμο, παρακαλούμε σκεφτείτε να συνεισφέρετε. Κάθε μικρό ποσό βοηθάει!";
 
 // Settings
+"Privacy" = "Απόρρητο";
 "Open Activity Monitor" = "Άνοιγμα Παρακολούθησης Δραστηριότητας";
 "Report a bug" = "Αναφορά Προβλήματος";
 "Support the application" = "Στηρίξτε την εφαρμογή";
@@ -154,7 +141,6 @@
 "Close module settings" = "Κλείσιμο ρυθμίσεων μονάδας"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "Έλεγχος για ενημερώσεις";
 "At start" = "Κατά την έναρξη";
 "Once per day" = "Μια φορά την ημέρα";
 "Once per week" = "Μια φορά την εβδομάδα";
@@ -197,14 +183,9 @@
 "Display" = "Οθόνη"; // translategemma:4b
 
 // Update
-"The latest version of Stats installed" = "Η τελευταία έκδοση του MacStats είναι εγκατεστημένη";
-"Downloading..." = "Λήψη...";
-"Installing..." = "Εγκατάσταση..."; // qwen3.8:27b
 "Updating..." = "Ενημέρωση..."; // qwen3.8:27b
-"Stats will restart automatically" = "Το MacStats θα επανεκκινήσει αυτόματα"; // qwen3.8:27b
 "Current version: " = "Τρέχουσα έκδοση:  ";
 "Latest version: " = "Τελευταία έκδοση:    ";
-"Changelog" = "Ημερολόγιο αλλαγών"; // qwen3.8:27b
 
 // Widgets
 "Color" = "Χρώμα";
@@ -568,7 +549,6 @@
 "Monitoring" = "Παρακολούθηση"; // qwen3.8:27b
 "Modules" = "Ενότητες";
 "Control" = "Έλεγχος"; // qwen3.8:27b
-"Update" = "Ενημέρωση"; // qwen3.8:27b
 "Sign in" = "Σύνδεση"; // qwen3.8:27b
 "Sign out" = "Αποσύνδεση"; // qwen3.8:27b
 "Deregister" = "Αποεγγραφή"; // qwen3.8:27b

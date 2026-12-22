@@ -37,7 +37,6 @@
 "Graphics" = "图形"; // gemma4:31b
 "Close" = "关闭";
 "Download" = "下载";
-"Install" = "安装";
 "Cancel" = "取消";
 "Unavailable" = "不可用";
 "Yes" = "是";
@@ -120,26 +119,14 @@
 "Recommended" = "推荐"; // gemma4:31b
 "Extended" = "扩展"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "在启动你的Mac时自动开启应用程序";
-"Do not start the application automatically when starting your Mac" = "在启动你的Mac时不要自动开启应用程序";
-"Do everything silently in the background (recommended)" = "在后台静默运行（推荐）";
-"Check for a new version on startup" = "启动时检查新版本";
-"Check for a new version every day (once a day)" = "每天检查一次新版本（一天一次）";
-"Check for a new version every week (once a week)" = "每周检查一次新版本（一周一次）";
-"Check for a new version every month (once a month)" = "每月检查一次新版本（一月一次）";
-"Never check for updates (not recommended)" = "不要检查更新（不推荐）";
 "The configuration is completed" = "配置完成";
-"finish_setup_message" = "设置完成！MacStats是一个开源且永远免费的工具。如果你喜欢它，你可以支持这个项目，非常感谢!";
 
 // Alerts
-"New version available" = "新版本可用";
-"Click to install the new version of Stats" = "点击安装MacStats的新版本";
-"Successfully updated" = "更新成功";
-"Stats was updated to v" = "MacStats已更新到 v%0";
 "Reset settings text" = "应用程序的所有设置将会被重置，应用程序也将重新启动。你确定要这么做吗？";
 "Deregister text" = "这台机器将从 System Stats 中注销，并且您将被登出。您确定要这样做吗？"; // gemma4:31b-it-qat
-"Support text" = "感谢您使用MacStats！\n\n 维护和改进这个开源项目需要花费时间和资源。您的支持能帮助我们继续给每个人提供这样免费且可靠的应用程序。\n\n如果您觉得MacStats对您有帮助，请考虑给我们一份捐助。即使是一点一滴都有很大的帮助！";
 
 // Settings
+"Privacy" = "隐私";
 "Open Activity Monitor" = "打开活动监视器";
 "Report a bug" = "报告漏洞";
 "Support the application" = "支持本应用";
@@ -154,7 +141,6 @@
 "Close module settings" = "关闭模块设置"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "检查更新";
 "At start" = "启动时";
 "Once per day" = "每日一次";
 "Once per week" = "每周一次";
@@ -197,14 +183,9 @@
 "Display" = "显示器"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "已安装最新版MacStats";
-"Downloading..." = "下载中...";
-"Installing..." = "正在安装..."; // qwen3.8:27b
 "Updating..." = "正在更新..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats 将自动重启"; // qwen3.8:27b
 "Current version: " = "当前版本：";
 "Latest version: " = "最新版本：";
-"Changelog" = "更新日志"; // qwen3.8:27b
 
 // Widgets
 "Color" = "颜色";
@@ -568,7 +549,6 @@
 "Monitoring" = "监控"; // qwen3.8:27b
 "Modules" = "模块";
 "Control" = "控制"; // qwen3.8:27b
-"Update" = "更新"; // qwen3.8:27b
 "Sign in" = "登录"; // qwen3.8:27b
 "Sign out" = "退出登录"; // qwen3.8:27b
 "Deregister" = "注销"; // qwen3.8:27b

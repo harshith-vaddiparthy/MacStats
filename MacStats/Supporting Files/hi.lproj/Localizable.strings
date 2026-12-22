@@ -37,7 +37,6 @@
 "Graphics" = "ग्राफिक्स";
 "Close" = "बंद";
 "Download" = "डाउनलोड";
-"Install" = "स्थापित करें";
 "Cancel" = "रद्द करें";
 "Unavailable" = "अनुपलब्ध";
 "Yes" = "हाँ";
@@ -120,26 +119,14 @@
 "Recommended" = "अनुशंसित"; // gemma4:31b
 "Extended" = "विस्तृत"; // gemma4:31b
 "Start the application automatically when starting your Mac" = "अपना मैक शुरू करते समय एप्लिकेशन को स्वचालित रूप से शुरू करें";
-"Do not start the application automatically when starting your Mac" = "अपना मैक शुरू करते समय एप्लिकेशन को स्वचालित रूप से शुरू न करें";
-"Do everything silently in the background (recommended)" = "पृष्ठभूमि में चुपचाप सब कुछ करें (अनुशंसित)";
-"Check for a new version on startup" = "स्टार्टअप पर एक नए संस्करण की जांच करें";
-"Check for a new version every day (once a day)" = "हर दिन (दिन में एक बार) एक नए संस्करण की जांच करें";
-"Check for a new version every week (once a week)" = "हर हफ्ते (सप्ताह में एक बार) एक नए संस्करण की जांच करें";
-"Check for a new version every month (once a month)" = "हर महीने (महीने में एक बार) एक नए संस्करण की जांच करें";
-"Never check for updates (not recommended)" = "अपडेट की जांच कभी न करें (अनुशंसित नहीं)";
 "The configuration is completed" = "कॉन्फ़िगरेशन पूरा हो गया है";
-"finish_setup_message" = "सब कुछ सेट किया गया है! \n आँकड़े एक खुला स्रोत उपकरण है, यह मुफ़्त है और हमेशा रहेगा। \n यदि आप इसका आनंद लेते हैं तो आप एक परियोजना का समर्थन कर सकते हैं, यह हमेशा सराहना की जाती है!";
 
 // Alerts
-"New version available" = "नया संस्करण उपलब्ध है";
-"Click to install the new version of Stats" = "आँकड़े के नए संस्करण को स्थापित करने के लिए क्लिक करें";
-"Successfully updated" = "सफलतापूर्वक अपडेट किया गया";
-"Stats was updated to v" = "MacStats को v%0 पर अपडेट किया गया";
 "Reset settings text" = "सभी एप्लिकेशन सेटिंग्स रीसेट हो जाएंगी और एप्लिकेशन को पुनरारंभ किया जाएगा। क्या आप वाकई ऐसा करना चाहते हैं?";
 "Deregister text" = "मशीन को System Stats से डीरजिस्टर कर दिया जाएगा और आप लॉग आउट हो जाएंगे। क्या आप वाकई ऐसा करना चाहते हैं?"; // gemma4:31b-it-qat
-"Support text" = "MacStats का उपयोग करने के लिए धन्यवाद!\n\n इस ओपन-सोर्स प्रोजेक्ट को बनाए रखने और सुधारने में समय और संसाधन लगते हैं। आपका समर्थन हमें सभी के लिए एक निःशुल्क और विश्वसनीय एप्लिकेशन प्रदान करना जारी रखने में मदद करता है.\n\nयदि आपको MacStats मददगार लगता है, तो कृपया योगदान देने पर विचार करें। हर छोटी-छोटी मदद मददगार होती है!";
 
 // Settings
+"Privacy" = "गोपनीयता";
 "Open Activity Monitor" = "ओपन एक्टिविटी मॉनिटर";
 "Report a bug" = "बग की रिपोर्ट करें";
 "Support the application" = "एप्लिकेशन का समर्थन करें";
@@ -154,7 +141,6 @@
 "Close module settings" = "मॉड्यूल सेटिंग्स बंद करें"; // qwen3.8:27b
 
 // Application settings
-"Check for updates" = "अपडेट की जाँच करें";
 "At start" = "शुरुआत में";
 "Once per day" = "प्रति दिन एक बार";
 "Once per week" = "प्रति सप्ताह एक बार";
@@ -197,14 +183,9 @@
 "Display" = "डिस्प्ले"; // gemma4:31b
 
 // Update
-"The latest version of Stats installed" = "आँकड़े का नवीनतम संस्करण स्थापित है";
-"Downloading..." = "डाउनलोडिंग ...";
-"Installing..." = "स्थापना हो रही है..."; // qwen3.8:27b
 "Updating..." = "अपडेट हो रहा है..."; // qwen3.8:27b
-"Stats will restart automatically" = "MacStats स्वतः पुनः प्रारंभ होगा"; // qwen3.8:27b
 "Current version: " = "वर्तमान संस्करण: ";
 "Latest version: " = "नवीनतम संस्करण: ";
-"Changelog" = "चेंजलॉग"; // qwen3.8:27b
 
 // Widgets
 "Color" = "रंग";
@@ -568,7 +549,6 @@
 "Monitoring" = "निगरानी"; // qwen3.8:27b
 "Modules" = "मॉड्यूल";
 "Control" = "नियंत्रण"; // qwen3.8:27b
-"Update" = "अपडेट"; // qwen3.8:27b
 "Sign in" = "साइन इन करें"; // qwen3.8:27b
 "Sign out" = "साइन आउट"; // qwen3.8:27b
 "Deregister" = "अपंजीकृत करें"; // qwen3.8:27b
