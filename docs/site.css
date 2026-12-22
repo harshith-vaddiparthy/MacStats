@@ -102,6 +102,13 @@ nav a:hover,
   background: #e7f0ff;
   text-align: center;
 }
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 26rem 23% at 50% 69%, #eff6ffba, transparent);
+}
 .hero::before {
   content: "";
   position: absolute;
@@ -178,7 +185,7 @@ h1 {
 .notice {
   font-size: 0.91rem;
   line-height: 1.6;
-  color: #19283c;
+  color: #10141b;
 }
 .notice {
   margin-top: 0.2rem;
