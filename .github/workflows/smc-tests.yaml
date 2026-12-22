@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: macos-latest
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26-intel' || 'macos-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

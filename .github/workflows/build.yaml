@@ -18,7 +18,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Exercise the Intel host on review; main still archives on Apple silicon.
+    # The preview itself must contain both architectures regardless of the host.
+    runs-on: ${{ github.event_name == 'push' && 'macos-latest' || 'macos-26-intel' }}
 
     steps:
       - uses: actions/checkout@v7
